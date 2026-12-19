@@ -10,7 +10,7 @@ The following checks were run for 0.1.0. Counts refer to test cases in each run,
 
 | Target | Runtime used | Tests and coverage |
 | --- | --- | --- |
-| JVM | Linux, JDK 21, OkHttp | 53 common tests and 5 loopback tests. 12 additional public network tests. |
+| JVM | Linux, JDK 21, OkHttp | 53 common tests and 5 loopback tests. 14 additional public network tests. |
 | Android host | JVM, OkHttp | 53 common tests plus 2 public transport checks |
 | Android device | Android 14 emulator, API 34 | 53 common tests plus 2 public transport checks |
 | Linux x64 | Kotlin/Native, Curl | 53 common tests plus 2 public transport checks |
@@ -44,7 +44,7 @@ The [toolchain versions](../gradle/libs.versions.toml) and wrapper version are p
 ./gradlew streamSoakTest -PsoakSeconds=600
 ```
 
-- `publicApiTest` uses the JVM transport. It queries all 59 public REST routes, exercises the typed market helpers and waits for regularly changing USDⓈ-M and COIN-M streams. Additional checks include demo market data, a checkpoint replay, mark prices per active contract, depth reconstruction and a 50-symbol watchlist. Regional access, rate limits and quiet markets can affect results.
+- `publicApiTest` uses the JVM transport. It queries all 59 public REST routes, exercises the typed market helpers and waits for regularly changing USDⓈ-M and COIN-M streams. Additional checks include demo market data, a checkpoint replay, [interrupted trade and depth feeds](../src/jvmTest/kotlin/io/github/kaboom420/binance/PublicRecoveryTest.kt), mark prices per active contract, depth reconstruction and a 50-symbol watchlist. Regional access, rate limits and quiet markets can affect results.
 - `streamSoakTest` listens to aggregate trades and local depth for BTCUSDT and BTCUSD_PERP. It checks consecutive aggregate IDs, ten levels per side, increasing book IDs within each sequence and recent activity at the deadline. The duration defaults to 600 seconds and accepts 30 through 86,400. The report separates REST replays, in-place snapshot refreshes and socket reconnects.
 - Scheduled notifications and liquidations can remain silent for the entire test window. The common tests verify their route names. No claim is made that every rare event was observed live.
 
