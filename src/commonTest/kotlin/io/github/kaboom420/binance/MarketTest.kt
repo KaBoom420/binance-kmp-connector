@@ -11,7 +11,8 @@ class MarketTest {
     @Test
     fun mismatchedSymbolsCannotEnterSnapshotsOrReplayedPages() = runTest {
         val tape = Tape()
-        BinanceFutures(BinanceConfig(), tape).use { client ->
+        BinanceClient(ApiConfig(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val api = client.market
             fun respond(body: String) {
                 tape.reply = { Reply(200, body, emptyMap()) }
@@ -57,7 +58,8 @@ class MarketTest {
     @Test
     fun marketModelsPreservePrecisionAndIgnoreUnknownFields() = runTest {
         val tape = Tape()
-        BinanceFutures(BinanceConfig(), tape).use { client ->
+        BinanceClient(ApiConfig(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val api = client.market
             fun respond(body: String) {
                 tape.reply = { Reply(200, body, emptyMap()) }
@@ -96,7 +98,7 @@ class MarketTest {
             assertEquals(Trade(11, Decimal("42"), Decimal("3"), 22, false), api.trades(btc).data.single())
             respond("""[{"a":42,"p":"3","q":"1.0","f":1,"l":3,"T":4,"m":true}]""")
             assertTrue(api.aggregateTrades(btc, 1, 42).data.single().isBuyerMaker)
-            assertTrue(tape.requests.last().url.endsWith("limit=1&fromId=42"))
+            assertTrue(tape.requests.last().url.endsWith("fromId=42&limit=1"))
             respond("""[[100,"3","5","1","2.20","8",199,"14",12,"4","6","0"]]""")
             val c = api.candles(btc, Interval.MONTH, 2, 0, 200).data.single()
             assertEquals(100L, c.openTime)
@@ -104,7 +106,7 @@ class MarketTest {
             assertEquals("2.20", c.close.text)
             assertEquals(12L, c.trades)
             assertEquals("6", c.takerBuyTurnover.text)
-            assertTrue(tape.requests.last().url.endsWith("interval=1M&startTime=0&endTime=200"))
+            assertTrue(tape.requests.last().url.endsWith("interval=1M&startTime=0&endTime=200&limit=2"))
         }
         assertEquals(1, tape.closed)
     }
@@ -112,7 +114,8 @@ class MarketTest {
     @Test
     fun inverseTickersCanArriveAsSingleItemArrays() = runTest {
         val tape = Tape()
-        BinanceFutures(BinanceConfig(Product.COIN_M), tape).use { client ->
+        BinanceClient(ApiConfig(), tape).use { exchange ->
+            val client = exchange.coinFutures
             tape.reply = { Reply(200, """[{"symbol":"BTCUSD_PERP","price":"47.990","time":1}]""", emptyMap()) }
             assertEquals(Price(inverse, Decimal("47.990"), 1), client.market.price(inverse).data)
             assertEquals("https://dapi.binance.com/dapi/v1/ticker/price?symbol=BTCUSD_PERP", tape.requests.single().url)
@@ -125,7 +128,8 @@ class MarketTest {
     @Test
     fun invalidParametersDoNotGenerateNetworkTraffic() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val api = client.market
             for (s in listOf("", " BTC", "A/B", "X?y", "@bad", "..", "X\n", "A&b", "X#Y")) {
                 assertFailsWith<IllegalArgumentException> { Symbol(s) }
@@ -148,7 +152,8 @@ class MarketTest {
     @Test
     fun rejectMalformedCandleAndDepthOrMismatchedTypes() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             tape.reply = { Reply(200, "[[1]]", emptyMap()) }
             assertFailsWith<BinanceException.Protocol> { client.market.candles(btc, Interval.M1) }
             tape.reply = { Reply(200, """{"lastUpdateId":9,"bids":[["1"]],"asks":[]}""", emptyMap()) }

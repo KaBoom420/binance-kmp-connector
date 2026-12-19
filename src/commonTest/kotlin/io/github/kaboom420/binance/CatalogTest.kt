@@ -83,10 +83,7 @@ internal class CatalogTest {
             assertFalse(it.liveTradingEnabled)
         }
         BinanceClient.liveTrading(keys).use { assertTrue(it.liveTradingEnabled) }
-        BinanceFutures.demo(keys).use { assertFalse(it.liveTradingEnabled) }
-        BinanceFutures.liveTrading(keys).use { assertTrue(it.liveTradingEnabled) }
         assertFailsWith<IllegalArgumentException> { BinanceClient.liveTrading(Credentials("test-only")) }
-        assertFailsWith<IllegalArgumentException> { BinanceFutures.liveTrading(Credentials("test-only")) }
 
         val disabled = Tape()
         val enabled = Tape()

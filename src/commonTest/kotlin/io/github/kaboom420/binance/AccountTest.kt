@@ -13,7 +13,8 @@ class AccountTest {
     @Test
     fun queriesAndDemoOrdersStayOnTheSelectedHost() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { api ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val api = exchange.usdFutures
             val account = api.account
             account.information()
             account.balances()
@@ -24,7 +25,10 @@ class AccountTest {
             account.order(btc, 123)
             account.demoLimitOrder(btc, Side.BUY, Decimal("0.001"), Decimal("41000.00"), "sandbox:1")
             account.cancelDemoOrder(btc, 123)
-            val urls = tape.requests.map { it.url.substringBefore("recvWindow=").trimEnd('?', '&') }
+            val urls = tape.requests.map {
+                (it.url + (it.body?.let { body -> "?$body" } ?: "")).substringBefore("recvWindow=").trimEnd('?', '&')
+            }
+            assertEquals("application/x-www-form-urlencoded", tape.requests[7].headers["Content-Type"])
             assertEquals(
                 listOf(
                     "v3/account", "v3/balance", "v3/positionRisk", "v3/positionRisk?symbol=BTCUSDT",
@@ -52,7 +56,8 @@ class AccountTest {
     @Test
     fun listenKeyOperationsUseOnlyTheApiKey() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(Product.COIN_M), tape).use { api ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val api = exchange.coinFutures
             tape.reply = { Reply(200, """{"listenKey":"example-listen-key"}""", emptyMap()) }
             val key = api.account.startUserStream()
             assertEquals("example-listen-key", key.data.value)
@@ -71,10 +76,22 @@ class AccountTest {
     @Test
     fun concurrentQueriesHaveIndependentParameters() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { api ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val api = exchange.usdFutures
             (1L..16L).map { id -> async { api.account.order(btc, id) } }.awaitAll()
             val ids = tape.requests.map { it.url.substringAfter("orderId=").substringBefore('&').toLong() }
             assertEquals((1L..16L).toList(), ids.sorted())
+        }
+    }
+
+    @Test
+    fun inverseRiskUsesPairAndLinearRiskUsesSymbol() = runTest {
+        val tape = Tape()
+        BinanceClient(demo(), tape).use { client ->
+            client.coinFutures.account.positions(Symbol("BTCUSD"))
+            client.usdFutures.account.positions(btc)
+            assertTrue("/dapi/v1/positionRisk?pair=BTCUSD&" in tape.requests[0].url)
+            assertTrue("/fapi/v3/positionRisk?symbol=BTCUSDT&" in tape.requests[1].url)
         }
     }
 }

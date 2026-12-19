@@ -8,7 +8,7 @@ A batch is one request for several independent operations. Acknowledgment, execu
 
 ## Futures batches
 
-The following limits apply to the typed `BinanceFutures` helpers for USDⓈ-M and COIN-M.
+The following limits apply to the typed `client.usdFutures.batches` and `client.coinFutures.batches` helpers.
 
 | Operation | Typed API | Items | Identifier |
 | --- | --- | ---: | --- |
@@ -23,18 +23,18 @@ These are the connector's input limits. Before using a demo account, review the 
 The following snippets use `io.github.kaboom420.binance.*` and `kotlinx.coroutines.flow.*`. Provide demo credentials in a trusted process. Keep them out of source control, mobile applications, browser code, logs and exception reports.
 
 ```kotlin
-fun demoClient(credentials: Credentials): BinanceFutures =
-    BinanceFutures.demo(credentials)
+fun demoClient(credentials: Credentials): BinanceClient =
+    BinanceClient.demo(credentials)
 ```
 
-Use an API key and its matching HMAC secret for signed operations. Close the client when finished. The connector creates the timestamp, receive window, encoded query and signature. Keep the host clock synchronized. Raw parameter values must be unescaped.
+Use an API key and its matching HMAC secret for signed operations. Close the client when finished. The connector signs the encoded form body for placement and amendment. Cancellation uses a signed query. Timestamp and receive window are supplied automatically. Keep the host clock synchronized. Raw parameter values must be unescaped.
 
 ## Place and inspect every result
 
 The prices, quantities and client IDs below are fixtures from the [compiled examples](../src/commonTest/kotlin/io/github/kaboom420/binance/Examples.kt). Choose valid tick and lot increments from `market.exchangeInfo()` and fresh IDs before a demo request. A `Decimal` preserves text and trailing zeros. The helper validates syntax and positivity. The exchange enforces instrument filters and account permissions.
 
 ```kotlin
-suspend fun submitDemoBatch(demoClient: BinanceFutures) {
+suspend fun submitDemoBatch(demoClient: BinanceClient) {
     check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val symbol = Symbol("BTCUSDT")
     val order = BatchOrder.Limit(
@@ -42,7 +42,7 @@ suspend fun submitDemoBatch(demoClient: BinanceFutures) {
         quantity = Decimal("0.001"), price = Decimal("41000.00"),
     )
     val orders = listOf(order, order.copy(clientOrderId = "idea-42-b", price = Decimal("40990.00")))
-    val result = demoClient.batches.place(orders).data
+    val result = demoClient.usdFutures.batches.place(orders).data
     for (item in result.items) {
         val reference = orders[item.index].clientOrderId
         when (item) {
@@ -71,7 +71,7 @@ A top-level HTTP error, cancellation, timeout or malformed response can leave th
 Amendments use absolute replacement terms. The optional `modifyId` helps correlate subsequent amendments where the exchange echoes that field. A change can affect queue priority.
 
 ```kotlin
-suspend fun amendDemoBatch(demoClient: BinanceFutures, orderId: Long) {
+suspend fun amendDemoBatch(demoClient: BinanceClient, orderId: Long) {
     check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val replacement = Amendment(
         symbol = Symbol("BTCUSDT"),
@@ -81,7 +81,7 @@ suspend fun amendDemoBatch(demoClient: BinanceFutures, orderId: Long) {
         price = Decimal("41010.00"),
         modifyId = 12L,
     )
-    val result = demoClient.batches.modify(listOf(replacement)).data
+    val result = demoClient.usdFutures.batches.modify(listOf(replacement)).data
     println("Acknowledged: ${result.allAcknowledged}")
 }
 ```
@@ -89,27 +89,27 @@ suspend fun amendDemoBatch(demoClient: BinanceFutures, orderId: Long) {
 Use `OrderRef.Exchange(id)` for exchange IDs or `OrderRef.Client(id)` for caller-assigned IDs. A cancellation can race with a fill. Inspect the final status and cumulative executed quantity.
 
 ```kotlin
-suspend fun cancelDemoBatch(demoClient: BinanceFutures) {
+suspend fun cancelDemoBatch(demoClient: BinanceClient) {
     check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val ids = listOf(OrderRef.Client("idea-42-a"), OrderRef.Client("idea-42-b"))
-    val outcomes = demoClient.batches.cancel(Symbol("BTCUSDT"), ids).data
+    val outcomes = demoClient.usdFutures.batches.cancel(Symbol("BTCUSDT"), ids).data
     println("Needs reconciliation: ${outcomes.needsReconciliation}")
 }
 ```
 
 ## Options and other products
 
-For [Options batch placement](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-options/api/rest-api/trade#place-multiple-orders), `client.options.placeMultipleOrders(orders)` takes a `JsonArray` of 1–10 orders. It returns the original JSON and rate-limit counters. Inspect every result and reconcile ambiguous outcomes against the Options account. The `BatchItem` types and the Futures limits above apply only to `BinanceFutures.batches`.
+For [Options batch placement](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-options/api/rest-api/trade#place-multiple-orders), `client.options.placeMultipleOrders(orders)` takes a `JsonArray` of 1–10 orders. It returns the original JSON and rate-limit counters. Inspect every result and reconcile ambiguous outcomes against the Options account. The `BatchItem` types and the Futures limits above apply only to `BinanceClient.batches`.
 
 An aggregate trade event groups market executions. A batch groups order instructions. Never infer the status of an individual order from public aggregate trades. Use the [product catalogue](products.md) to find the appropriate order lookup and private stream.
 
 ## Watch execution
 
-Start the user stream with `client.account.startUserStream().data`. Keep the listen key private, renew it with `keepUserStream()` and call `closeUserStream()` when all users of that session are done. The connector does not schedule renewals. Coordinate the lifecycle across processes that share an API key.
+Start the user stream with `client.usdFutures.account.startUserStream().data`. Keep the listen key private, renew it with `keepUserStream()` and call `closeUserStream()` when all users of that session are done. The connector does not schedule renewals. Coordinate the lifecycle across processes that share an API key.
 
 ```kotlin
-suspend fun readOrderUpdates(client: BinanceFutures, key: ListenKey) {
-    val updates = client.streams.orderUpdates(key).take(2).toList()
+suspend fun readOrderUpdates(client: BinanceClient, key: ListenKey) {
+    val updates = client.usdFutures.streams.orderUpdates(key).take(2).toList()
     for (update in updates) {
         println("${update.symbol}  ${update.status}  cumulative ${update.filledQuantity}")
     }
@@ -121,13 +121,13 @@ suspend fun readOrderUpdates(client: BinanceFutures, key: ListenKey) {
 - `lastQuantity` and `lastPrice` describe the latest fill. `filledQuantity` is cumulative. Adding successive cumulative values overstates volume.
 - `execution` describes the current event. `status` describes the resulting order state. A partial fill can be followed by another fill or cancellation.
 - `ListenKeyExpired` ends the typed stream. Obtain a fresh session and compare known orders with REST after any interruption.
-- When the exchange ID is known, use `client.account.order(symbol, orderId)`. Otherwise, query the original client ID through `Endpoint.ORDER`.
+- When the exchange ID is known, use `client.usdFutures.account.order(symbol, orderId)`. Otherwise, query the original client ID through `queryOrder`.
 
 ```kotlin
-suspend fun reconcile(client: BinanceFutures, symbol: Symbol, clientId: String) =
-    client.request(
-        Endpoint.ORDER,
-        mapOf("symbol" to symbol.value, "origClientOrderId" to clientId),
+suspend fun reconcile(client: BinanceClient, symbol: Symbol, clientId: String) =
+    client.usdFutures.queryOrder(
+        symbol = symbol.value,
+        origClientOrderId = clientId,
     ).data
 ```
 

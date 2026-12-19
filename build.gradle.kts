@@ -12,7 +12,7 @@ plugins {
 }
 
 group = "io.github.kaboom420"
-version = "0.2.0"
+version = "0.3.0"
 
 kotlin {
     explicitApi()
@@ -92,6 +92,9 @@ dokka {
     moduleVersion.set(project.version.toString())
     dokkaPublications.configureEach {
         failOnWarning.set(true)
+        // Include shared typed services in both generated Futures product pages.
+        // Dokka can link inherited enum members to an unrelated enum entry.
+        // The two product pages link directly to the shared FuturesApi contract.
         suppressInheritedMembers.set(true)
         suppressObviousFunctions.set(true)
     }

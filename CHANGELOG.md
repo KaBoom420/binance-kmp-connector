@@ -1,10 +1,19 @@
 # Changelog
 
-## Unreleased
+## [0.3.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.3.0) · 2026-12-20
 
-- `tradeFeed` and `watchOrderBook` count consecutive reconnects. A connection that stays up for a minute restores the budget, so a long-running feed no longer ends after five outages spread over days.
-- A WebSocket API session that nobody collects `events` from keeps the newest 256 events and stays open. Once a collector starts, an overflow still closes the connection.
-- `BinanceException.DemoOnly.permission` names the missing production capability and is null for Demo-only helpers.
+### Breaking changes
+
+- One client owns the transport, the signer and production permissions for all 38 products. Access the typed helpers through `client.usdFutures` and `client.coinFutures` alongside generated JSON methods.
+- Removed the standalone `BinanceFutures` client, its configuration, endpoint enum and parallel stream factories. Typed requests call generated methods. `orderBookFlow` exposes a fail-fast local book. `orderBook` remains the REST snapshot.
+- Missing permissions name the required `BinanceException.AccessDenied.permission`. Demo-only helpers reject production hosts. Server rejections use `BinanceException.Rejected` across APIs.
+- The COIN-M typed position risk filter uses the underlying pair. Order placement and amendment use the signed form body specified by the catalogue.
+- Generated the [Futures index](docs/coverage.md) for all 165 REST bindings. The 1,139 generated bindings retain their product names and Binance reference links.
+
+### Reliability
+
+- `tradeFeed` and `watchOrderBook` count consecutive reconnects. A connection that has been open for a minute and delivers another event restores the budget.
+- Request-only WebSocket API sessions retain the latest 256 unsolicited events. After the first collector starts, an overflow terminates the connection. Starting collection and evicting an old event are synchronized.
 
 ## [0.2.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.2.0) · 2026-12-19
 

@@ -19,7 +19,8 @@ class MarkPriceTest {
     @Test
     fun supportsFundingAndMissingOptionalFields() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(Product.COIN_M), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.coinFutures
             tape.messages = { flowOf(payload) }
             val update = client.streams.markPrice(inverse).first()
             assertEquals(Decimal("5.01"), update.markPrice)
@@ -53,7 +54,8 @@ class MarkPriceTest {
                 awaitCancellation()
             }
         }
-        BinanceFutures(demo(Product.COIN_M), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.coinFutures
             val marks = client.pairMarkPrices(Symbol("BTCUSD"), PriceSpeed.S1)
             assertTrue(tape.requests.isEmpty())
             assertEquals(inverse, marks.first().symbol)

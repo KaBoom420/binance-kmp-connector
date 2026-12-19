@@ -29,31 +29,7 @@ public enum class BookIssue {
     CROSSED,
 }
 
-/**
- * Assemble a local book from an initial REST snapshot and WebSocket depth updates.
- * Each collector waits for the first socket event before starting the snapshot. Stale diffs
- * are ignored. The first usable diff must span the snapshot ID. Every subsequent diff must
- * reference the previously applied update. The implementation uses decimal price ordering.
- *
- * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly)
- *
- * @param symbol Exact contract name from the selected product.
- * @param levels Number of verified prices returned per side, starting at the best price.
- * @param snapshotLimit Initial REST levels per side. Accepted values match [MarketData.depth].
- * @param speed Requested depth diff cadence.
- * @return A cold sequence of independent top-of-book views. Quiet symbols may take time to start.
- * @throws IllegalArgumentException For invalid depth or snapshot limits.
- * @throws BinanceException.BookOutOfSync For a gap, crossed book or exhaustion of the verified price range.
- * @see watchOrderBook
- */
-public fun BinanceFutures.orderBook(
-    symbol: Symbol,
-    levels: Int = 20,
-    snapshotLimit: Int = 500,
-    speed: DepthSpeed = DepthSpeed.MS_250,
-): Flow<Depth> = bookFlow(symbol, levels, snapshotLimit, speed, onSnapshotRefresh = null)
-
-internal fun BinanceFutures.bookFlow(
+internal fun FuturesApi.bookFlow(
     symbol: Symbol,
     levels: Int,
     snapshotLimit: Int,

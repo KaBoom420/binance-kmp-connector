@@ -1,6 +1,7 @@
 package io.github.kaboom420.binance
 
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -245,7 +246,7 @@ public class BatchResult internal constructor(public val items: List<BatchItem>)
  *
  * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders)
  */
-public class BatchOrders internal constructor(private val client: BinanceFutures) {
+public class BatchOrders internal constructor(private val api: FuturesApi) {
     /**
      * Submit 1–5 limit or market orders as a single signed POST.
      * Never splits a request. Validate tick sizes, quantity increments and account mode at the call site.
@@ -264,7 +265,10 @@ public class BatchOrders internal constructor(private val client: BinanceFutures
         val expected = orders.map { Target(it.symbol, OrderRef.Client(it.clientOrderId)) }
         require(expected.map { it.ref }.distinct().size == expected.size) { "Duplicate client order ID" }
         val body = JsonArray(orders.map { it.payload() })
-        return submit(Endpoint.NEW_BATCH, mapOf("batchOrders" to body.toString()), expected)
+        return api.select(
+            usd = { placeMultipleOrders(body) },
+            coin = { placeMultipleOrders(body) },
+        ).reconcile(expected)
     }
 
     /**
@@ -283,7 +287,10 @@ public class BatchOrders internal constructor(private val client: BinanceFutures
         val expected = changes.map { Target(it.symbol, it.reference, it.modifyId) }
         require(expected.distinctBy { it.symbol to it.ref }.size == expected.size) { "Duplicate order reference" }
         val body = JsonArray(changes.map { it.payload() })
-        return submit(Endpoint.MODIFY_BATCH, mapOf("batchOrders" to body.toString()), expected)
+        return api.select(
+            usd = { modifyMultipleOrders(body) },
+            coin = { modifyMultipleOrders(body) },
+        ).reconcile(expected)
     }
 
     /**
@@ -303,25 +310,23 @@ public class BatchOrders internal constructor(private val client: BinanceFutures
         require(orders.distinct().size == orders.size) { "Duplicate order reference" }
         val exchange = orders.first() is OrderRef.Exchange
         require(orders.all { (it is OrderRef.Exchange) == exchange }) { "Choose one type of order ID" }
-        val field = if (exchange) "orderIdList" else "origClientOrderIdList"
         val ids = JsonArray(orders.map {
             when (it) {
                 is OrderRef.Exchange -> JsonPrimitive(it.id)
                 is OrderRef.Client -> JsonPrimitive(it.id)
             }
         })
-        return submit(
-            Endpoint.CANCEL_BATCH,
-            mapOf("symbol" to symbol.value, field to ids.toString()),
-            orders.map { Target(symbol, it) },
-        )
+        val orderIds = ids.takeIf { exchange }
+        val clientIds = ids.takeUnless { exchange }
+        return api.select(
+            usd = { cancelMultipleOrders(symbol.value, orderIds, clientIds) },
+            coin = { cancelMultipleOrders(symbol.value, orderIds, clientIds) },
+        ).reconcile(orders.map { Target(symbol, it) })
     }
 
-    private suspend fun submit(
-        endpoint: Endpoint,
-        params: Map<String, String>,
+    private fun BinanceResponse<JsonElement>.reconcile(
         targets: List<Target>,
-    ): BinanceResponse<BatchResult> = client.request(endpoint, params).map { raw ->
+    ): BinanceResponse<BatchResult> = map { raw ->
         // On a length mismatch, even a plausible per-item error can refer to a different index.
         val rows = (raw as? JsonArray)?.takeIf { it.size == targets.size }
         val items = targets.mapIndexed { index, target ->
@@ -401,17 +406,14 @@ private fun Amendment.payload(): JsonObject = buildJsonObject {
     }
 }
 
-internal fun validateBatch(endpoint: Endpoint, params: Map<String, String>) {
-    val cancel = endpoint == Endpoint.CANCEL_BATCH
+internal fun validateBatch(verb: Verb, params: JsonObject) {
+    require(verb == Verb.POST || verb == Verb.PUT || verb == Verb.DELETE) { "Unexpected batch verb" }
+    val cancel = verb == Verb.DELETE
     val values = if (cancel) {
         require(("orderIdList" in params) xor ("origClientOrderIdList" in params)) { "Choose one type of order ID" }
         params["orderIdList"] ?: params.getValue("origClientOrderIdList")
     } else params.getValue("batchOrders")
-    val rows = try {
-        json.parseToJsonElement(values) as? JsonArray
-    } catch (_: IllegalArgumentException) {
-        null
-    }
+    val rows = values as? JsonArray
     val max = if (cancel) 10 else 5
     require(rows != null && rows.size in 1..max) { "Expected a JSON array with 1–$max entries" }
     if (!cancel) {
@@ -422,7 +424,7 @@ internal fun validateBatch(endpoint: Endpoint, params: Map<String, String>) {
             val symbol = requireNotNull(text("symbol")) { "Missing order symbol" }
             Symbol(symbol)
             require(text("side") == "BUY" || text("side") == "SELL") { "Invalid order side" }
-            if (endpoint == Endpoint.NEW_BATCH) {
+            if (verb == Verb.POST) {
                 require(!text("type").isNullOrBlank()) { "Missing order type" }
                 if ("newClientOrderId" in row) {
                     val id = OrderRef.Client(requireNotNull(text("newClientOrderId")))

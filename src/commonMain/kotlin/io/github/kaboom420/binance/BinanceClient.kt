@@ -90,6 +90,22 @@ public class BinanceClient internal constructor(
     public val coinFutures: CoinFuturesApi = CoinFuturesApi(this)
 
     /**
+     * Select a Futures service at runtime. Both services belong to this client. Close the parent
+     * only after all consumers have finished. For a known product, [usdFutures] or [coinFutures]
+     * also exposes each product's generated REST methods and WebSocket API.
+     *
+     * @param product [BinanceProduct.USD_FUTURES] or [BinanceProduct.COIN_FUTURES].
+     * @throws IllegalArgumentException If a different product is selected.
+     * @see <a href="https://developers.binance.com/en/docs/catalog">Binance product catalogue</a>
+     */
+    public fun futures(product: BinanceProduct): FuturesApi = when (product) {
+        BinanceProduct.USD_FUTURES -> usdFutures
+        BinanceProduct.COIN_FUTURES -> coinFutures
+        else -> throw IllegalArgumentException("Expected a Futures product")
+    }
+
+
+    /**
      * Options operations.
      *
      * Binance documentation · [Options](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-options/api/rest-api)

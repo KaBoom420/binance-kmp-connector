@@ -36,7 +36,8 @@ class PublicRecoveryTest {
                 else -> throw IOException("Local interruption after a withheld event")
             }
         }
-        BinanceFutures(BinanceConfig(), wire).use { client ->
+        BinanceClient(ApiConfig(), wire).use { exchange ->
+            val client = exchange.usdFutures
             var last: Long? = null
             var recovered = false
             var reconnects = 0
@@ -80,7 +81,8 @@ class PublicRecoveryTest {
                 false
             } else true
         }
-        BinanceFutures(BinanceConfig(), wire).use { client ->
+        BinanceClient(ApiConfig(), wire).use { exchange ->
+            val client = exchange.usdFutures
             var reconnects = 0
             val rebuilt = withTimeout(45.seconds) {
                 client.watchOrderBook(btc, levels = 10, speed = DepthSpeed.MS_100, reconnect = ReconnectPolicy(1)) {

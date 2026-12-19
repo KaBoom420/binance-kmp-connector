@@ -23,19 +23,17 @@ class RestTest {
         val engine = MockEngine { request ->
             assertEquals("test-only-api-key", request.headers["X-MBX-APIKEY"])
             assertEquals("GET", request.method.value)
-            val payload = "symbol=BTCUSDT&newClientOrderId=alpha%2Fbeta%3A1&note=A%20B%2B%26%3D%25%C4%8D" +
+            val payload = "symbol=BTCUSDT&origClientOrderId=alpha%2Fbeta%3A1%20A%20B%2B%26%3D%25%C4%8D" +
                 "&recvWindow=5000&timestamp=1700000000123"
             // HMAC-SHA-256 of the UTF-8 bytes above, generated independently of the library.
-            val expected = "f2250623167cf850e67c20fc2064c1b540555bcd6aa9d2a98b0b463b5fd4f540"
-            assertEquals("https://demo-fapi.binance.com/fapi/v1/openOrders?$payload&signature=$expected", request.url.toString())
+            val expected = "95d64d9675a5a29999d697f95e45d82ffaacadbe2b4c5affec818cf78b09e6f0"
+            assertEquals("https://demo-fapi.binance.com/fapi/v1/order?$payload&signature=$expected", request.url.toString())
             respond("[]", headers = headersOf("X-MBX-USED-WEIGHT-1M", "13"))
         }
         val http = HttpClient(engine) { connectorDefaults() }
-        BinanceFutures(demo(), KtorTransport(http)).use { api ->
-            val reply = api.request(
-                Endpoint.OPEN_ORDERS,
-                linkedMapOf("symbol" to "BTCUSDT", "newClientOrderId" to "alpha/beta:1", "note" to "A B+&=%č"),
-            )
+        BinanceClient(demo(), KtorTransport(http)).use { exchange ->
+            val api = exchange.usdFutures
+            val reply = api.queryOrder("BTCUSDT", origClientOrderId = "alpha/beta:1 A B+&=%č")
             assertEquals(13L, reply.usage.weight["1m"])
         }
         engine.close()
@@ -48,8 +46,9 @@ class RestTest {
             requests++
             respond("", HttpStatusCode.Found, headersOf("Location", "https://example.invalid"))
         }
-        BinanceFutures(demo(), KtorTransport(HttpClient(engine) { connectorDefaults() })).use { client ->
-            val error = assertFailsWith<BinanceException.Api> { client.account.balances() }
+        BinanceClient(demo(), KtorTransport(HttpClient(engine) { connectorDefaults() })).use { exchange ->
+            val client = exchange.usdFutures
+            val error = assertFailsWith<BinanceException.Rejected> { client.account.balances() }
             assertEquals(302, error.status)
             assertEquals(1, requests)
         }
@@ -60,47 +59,49 @@ class RestTest {
     fun credentialsAreScopedAndNeverLogged() = runTest {
         val c = Credentials("only-key")
         val tape = Tape()
-        BinanceFutures(BinanceConfig(credentials = c), tape).use { client ->
+        BinanceClient(ApiConfig(credentials = c), tape).use { exchange ->
+            val client = exchange.usdFutures
             client.market.ping()
             assertEquals("https://fapi.binance.com/fapi/v1/ping", tape.requests.last().url)
             assertNull(tape.requests.last().key)
-            client.request(Endpoint.HISTORICAL_TRADES, mapOf("symbol" to "BTCUSDT"))
+            client.oldTradesLookup("BTCUSDT")
             assertEquals("only-key", tape.requests.last().key)
             assertFalse("only-key" in tape.requests.last().toString())
             assertFalse("only-key" in c.toString())
             assertFailsWith<IllegalArgumentException> { client.account.information() }
             for (name in listOf("TIMESTAMP", "signature", "recvWindow", "a&b", "apiKey", "secret", "")) {
-                assertFailsWith<IllegalArgumentException> { client.request(Endpoint.PING, mapOf(name to "1")) }
+                assertFailsWith<IllegalArgumentException> { exchange.request(usdRest("testConnectivity"), arguments(name to "1")) }
             }
             assertEquals(2, tape.requests.size)
         }
         assertFailsWith<IllegalArgumentException> { Credentials("key\n") }
         assertFailsWith<IllegalArgumentException> { Credentials("x", " ") }
-        assertFailsWith<IllegalArgumentException> { BinanceConfig(receiveWindow = Duration.ZERO) }
-        assertFailsWith<IllegalArgumentException> { BinanceConfig(receiveWindow = 60_001.milliseconds) }
+        assertFailsWith<IllegalArgumentException> { ApiConfig(receiveWindow = Duration.ZERO) }
+        assertFailsWith<IllegalArgumentException> { ApiConfig(receiveWindow = 60_001.milliseconds) }
     }
 
     @Test
     fun rateLimitsAndRemoteFailuresAreSafeAndNotRetried() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val headers = mapOf(
                 "Retry-After" to "7", "X-MBX-USED-WEIGHT-1M" to "2300",
                 "x-mbx-order-count-10s" to "11", "X-MBX-USED-WEIGHT-1s" to "unknown",
             )
             tape.reply = { Reply(429, """{"code":-1003,"msg":"test-only-api-key"}""", headers) }
-            val limit = assertFailsWith<BinanceException.Api> { client.account.cancelDemoOrder(btc, 44) }
+            val limit = assertFailsWith<BinanceException.Rejected> { client.account.cancelDemoOrder(btc, 44) }
             assertEquals(429, limit.status)
             assertEquals(-1003, limit.code)
-            assertEquals(Endpoint.CANCEL_ORDER, limit.endpoint)
+            assertEquals(usdRest("cancelOrder"), limit.operation)
             assertEquals(Usage(mapOf("1m" to 2300L), mapOf("10s" to 11L), 7.seconds), limit.usage)
             assertFalse("test-only" in limit.toString())
             assertNull(limit.cause)
             assertEquals(1, tape.requests.size)
             tape.reply = { Reply(503, "<html>Uncertain execution</html>", emptyMap()) }
-            assertEquals(503, assertFailsWith<BinanceException.Api> { client.account.balances() }.status)
+            assertEquals(503, assertFailsWith<BinanceException.Rejected> { client.account.balances() }.status)
             tape.reply = { Reply(200, """{"code":-1021}""", emptyMap()) }
-            assertEquals(-1021, assertFailsWith<BinanceException.Api> { client.market.ping() }.code)
+            assertEquals(-1021, assertFailsWith<BinanceException.Rejected> { client.market.ping() }.code)
             tape.reply = { Reply(200, "broken", emptyMap()) }
             assertFailsWith<BinanceException.Protocol> { client.account.information() }
             tape.reply = { throw IllegalStateException(it.url) }
@@ -118,7 +119,8 @@ class RestTest {
         val tape = Tape()
         val problem = BinanceException.Protocol(-1130)
         tape.reply = { throw problem }
-        BinanceFutures(BinanceConfig(), tape).use { client ->
+        BinanceClient(ApiConfig(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val failure = assertFailsWith<BinanceException.Protocol> { client.market.ping() }
             assertEquals(problem.code, failure.code)
             assertEquals(1, tape.requests.size)
@@ -129,11 +131,11 @@ class RestTest {
     @Test
     fun clientClosesExactlyOnceIncludingOnFailure() = runTest {
         val tape = Tape()
-        val client = BinanceFutures(demo(), tape)
+        val client = BinanceClient(demo(), tape)
         assertFailsWith<IllegalArgumentException> { client.use { require(false) } }
         client.close()
         assertEquals(1, tape.closed)
-        assertFailsWith<IllegalStateException> { client.market.ping() }
+        assertFailsWith<IllegalStateException> { client.usdFutures.market.ping() }
         assertTrue(tape.requests.isEmpty())
     }
 }

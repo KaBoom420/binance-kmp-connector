@@ -37,7 +37,7 @@ class ExamplesTest {
                 awaitCancellation()
             }
         }
-        BinanceFutures(BinanceConfig(), tape).use { client ->
+        BinanceClient(ApiConfig(), tape).use { client ->
             readQuote(client)
             readRawStatistics(client)
             closedCandles(client)
@@ -64,7 +64,7 @@ class ExamplesTest {
         }
         val update = """{"e":"ORDER_TRADE_UPDATE","E":7,"T":6,"o":{"s":"BTCUSDT","i":42,"c":"idea-42-a","S":"BUY","x":"NEW","X":"NEW","l":"0","z":"0","L":"0"}}"""
         tape.messages = { flowOf(update, update.replace("NEW", "CANCELED")) }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { client ->
             submitDemoBatch(client)
             amendDemoBatch(client, 42)
             cancelDemoBatch(client)
@@ -76,8 +76,8 @@ class ExamplesTest {
         // Even a client with explicit trading access must fail these Demo examples locally.
         val untouched = Tape()
         val policy = ProductionAccess.allow(ProductionPermission.TRADING)
-        val live = BinanceConfig(credentials = demo().credentials).withProductionAccess(policy)
-        BinanceFutures(live, untouched).use { client ->
+        val live = ApiConfig(credentials = demo().credentials, productionAccess = policy)
+        BinanceClient(live, untouched).use { client ->
             assertTrue(client.liveTradingEnabled)
             assertFailsWith<IllegalStateException> { submitDemoBatch(client) }
             assertFailsWith<IllegalStateException> { amendDemoBatch(client, 42) }

@@ -16,13 +16,14 @@ class PublicSoakTest {
     fun streamContinuity() = runBlocking {
         val duration = System.getProperty("binance.soak.seconds", "600").toLong()
         require(duration in 30..86_400)
-        val markets = mapOf(Product.USD_M to Symbol("BTCUSDT"), Product.COIN_M to Symbol("BTCUSD_PERP"))
+        val markets = mapOf(BinanceProduct.USD_FUTURES to Symbol("BTCUSDT"), BinanceProduct.COIN_FUTURES to Symbol("BTCUSD_PERP"))
         val stats = markets.values.associateWith { Counters() }
         val finished = withTimeoutOrNull(duration.seconds) {
             for ((product, symbol) in markets) {
                 val counters = stats.getValue(symbol)
                 launch {
-                    BinanceFutures(BinanceConfig(product)).use { api ->
+                    BinanceClient(ApiConfig()).use { exchange ->
+                        val api = exchange.futures(product)
                         coroutineScope {
                             launch {
                                 api.tradeFeed(symbol, maxBackfill = 5_000, onReconnect = { counters.tradeRetries++ })

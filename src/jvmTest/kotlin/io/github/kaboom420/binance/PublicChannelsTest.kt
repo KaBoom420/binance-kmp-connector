@@ -14,42 +14,56 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** Only regularly updated channels. A liquidation or a contract change may not happen during a test. */
 class PublicChannelsTest {
     @Test
-    fun linear() = verify(Product.USD_M, Symbol("BTCUSDT"), Symbol("BTCUSDT"))
+    fun linear() = verify(BinanceProduct.USD_FUTURES, Symbol("BTCUSDT"), Symbol("BTCUSDT"))
 
     @Test
-    fun inverse() = verify(Product.COIN_M, Symbol("BTCUSD_PERP"), Symbol("BTCUSD"))
+    fun inverse() = verify(BinanceProduct.COIN_FUTURES, Symbol("BTCUSD_PERP"), Symbol("BTCUSD"))
 
-    private fun verify(product: Product, symbol: Symbol, pair: Symbol) = runBlocking {
-        val channels = buildList {
-            add(Stream.aggregateTrades(symbol))
-            add(Stream.bookTicker(symbol))
-            add(Stream.allBookTickers())
-            add(Stream.depth(symbol, DepthSpeed.MS_100))
-            add(Stream.partialDepth(symbol, 5))
-            add(Stream.candles(symbol, Interval.M1))
-            add(Stream.continuousCandles(pair, ContractType.PERPETUAL, Interval.M1))
-            add(Stream.markPrice(symbol, PriceSpeed.S1))
-            add(Stream.ticker(symbol))
-            add(Stream.miniTicker(symbol))
-            add(Stream.allTickers())
-            add(Stream.allMiniTickers())
-            if (product == Product.COIN_M) {
-                add(Stream.indexPrice(pair))
-                add(Stream.indexCandles(pair, Interval.M1))
-                add(Stream.markCandles(symbol, Interval.M1))
-                add(Stream.depth(symbol, DepthSpeed.MS_500))
-            } else {
-                add(Stream.rpiDepth(symbol))
-                add(Stream.assetIndexes())
-                add(Stream.allMarkPrices())
-                add(Stream.compositeIndex(Symbol("BTCDOMUSDT")))
-            }
+    private fun verify(product: BinanceProduct, symbol: Symbol, pair: Symbol) = runBlocking {
+        val topics = if (product == BinanceProduct.COIN_FUTURES) {
+            listOf(
+                Channels.coinFutures.aggregateTradeStreams(symbol.value),
+                Channels.coinFutures.individualSymbolBookTickerStreams(symbol.value),
+                Channels.coinFutures.allBookTickersStream(),
+                Channels.coinFutures.diffBookDepthStreams(symbol.value, DepthSpeed.MS_100.wire),
+                Channels.coinFutures.partialBookDepthStreams(symbol.value, 5),
+                Channels.coinFutures.klineCandlestickStreams(symbol.value, Interval.M1.wire),
+                Channels.coinFutures.continuousContractKlineCandlestickStreams(pair.value, "perpetual", Interval.M1.wire),
+                Channels.coinFutures.markPriceStream(symbol.value, PriceSpeed.S1.wire),
+                Channels.coinFutures.individualSymbolTickerStreams(symbol.value),
+                Channels.coinFutures.individualSymbolMiniTickerStream(symbol.value),
+                Channels.coinFutures.allMarketTickersStreams(),
+                Channels.coinFutures.allMarketMiniTickersStream(),
+                Channels.coinFutures.indexPriceStream(pair.value),
+                Channels.coinFutures.indexKlineCandlestickStreams(pair.value, Interval.M1.wire),
+                Channels.coinFutures.markPriceKlineCandlestickStreams(symbol.value, Interval.M1.wire),
+                Channels.coinFutures.diffBookDepthStreams(symbol.value, DepthSpeed.MS_500.wire),
+            )
+        } else {
+            listOf(
+                Channels.usdFutures.aggregateTradeStreams(symbol.value),
+                Channels.usdFutures.individualSymbolBookTickerStreams(symbol.value),
+                Channels.usdFutures.allBookTickersStream(),
+                Channels.usdFutures.diffBookDepthStreams(symbol.value, DepthSpeed.MS_100.wire),
+                Channels.usdFutures.partialBookDepthStreams(symbol.value, 5),
+                Channels.usdFutures.klineCandlestickStreams(symbol.value, Interval.M1.wire),
+                Channels.usdFutures.continuousContractKlineCandlestickStreams(pair.value, "perpetual", Interval.M1.wire),
+                Channels.usdFutures.markPriceStream(symbol.value, PriceSpeed.S1.wire),
+                Channels.usdFutures.individualSymbolTickerStreams(symbol.value),
+                Channels.usdFutures.individualSymbolMiniTickerStream(symbol.value),
+                Channels.usdFutures.allMarketTickersStreams(),
+                Channels.usdFutures.allMarketMiniTickersStream(),
+                Channels.usdFutures.rpiDiffBookDepthStreams(symbol.value),
+                Channels.usdFutures.assetIndex(),
+                Channels.usdFutures.markPriceStreamForAllMarket(),
+                Channels.usdFutures.compositeIndexSymbolInformationStreams("BTCDOMUSDT"),
+            )
         }
-        BinanceFutures(BinanceConfig(product)).use { api ->
-            val missing = channels.map { it.name }.toMutableSet()
+        BinanceClient().use { client ->
+            val missing = topics.map { it.publicName }.toMutableSet()
             withTimeoutOrNull(35.seconds) {
-                api.streams.combined(*channels.toTypedArray()).first { event ->
-                    missing.remove(event.stream)
+                client.stream(topics.first(), *topics.drop(1).toTypedArray()).first { event ->
+                    missing.remove(event.topic.publicName)
                     missing.isEmpty()
                 }
             }
@@ -59,7 +73,8 @@ class PublicChannelsTest {
 
     @Test
     fun markPriceForEachTradingContract() = runBlocking {
-        BinanceFutures(BinanceConfig(Product.COIN_M)).use { api ->
+        BinanceClient(ApiConfig()).use { exchange ->
+            val api = exchange.coinFutures
             val missing = api.market.exchangeInfo().data.symbols
                 .filter { it.pair == "BTCUSD" && it.contractStatus == "TRADING" }
                 .map { it.symbol }.toMutableSet()
@@ -76,7 +91,8 @@ class PublicChannelsTest {
 
     @Test
     fun liveTradeFeedResumesFromRecentRestCheckpoint() = runBlocking {
-        BinanceFutures().use { api ->
+        BinanceClient().use { exchange ->
+            val api = exchange.usdFutures
             withTimeout(45.seconds) {
                 val symbol = Symbol("BTCUSDT")
                 val recent = api.market.aggregateTrades(symbol, 5).data

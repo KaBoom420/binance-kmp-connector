@@ -71,26 +71,31 @@ Choose a stream by what your application can tolerate losing. A price widget usu
 | Store aggregate executions in order | `tradeFeed(symbol, afterId = …)` | Reconnects within a budget and checks for missing aggregate IDs. |
 | Render the top levels | `watchOrderBook(symbol)` | Rebuilds the verified book and notifies the caller before recovery. |
 | Process each depth diff yourself | `streams.depth(symbol)` | Returns absolute level changes. Start a new snapshot sequence after failure. |
-| Follow many symbols | `streams.combined(…)` | Losing one route ends the entire group. |
+| Follow many symbols | `client.stream(…)` | Losing one route ends the entire group. |
 | Reconcile private executions | `streams.orderUpdates(key)` | Reconcile account state and resubscribe. See [order updates](batches.md#watch-execution). |
 
-Use `import io.github.kaboom420.binance.*` and `import kotlinx.coroutines.flow.*` for the snippets below. They run in a coroutine with a caller-owned `BinanceFutures` client.
+Use `import io.github.kaboom420.binance.*` and `import kotlinx.coroutines.flow.*` for the snippets below. They run in a coroutine with a caller-owned `BinanceClient`. In the table, `streams` belongs to either `client.usdFutures` or `client.coinFutures`.
 
 ## One subscription per collector
 
 All flows are cold. The first collection opens a socket, and cancellation releases it. `first()` and `take(n)` cancel the upstream subscription once satisfied. Collecting twice opens two subscriptions. For several in-process consumers, share a flow in a scope that owns the connection and handle failures before `shareIn`.
 
 ```kotlin
-suspend fun readChannels(client: BinanceFutures) {
-    val btc = Symbol("BTCUSDT")
-    val events = client.streams.combined(Stream.bookTicker(btc), Stream.aggregateTrades(btc))
+suspend fun readChannels(client: BinanceClient) {
+    val channels = client.usdFutures.channels
+    val events = client.stream(
+        channels.individualSymbolBookTickerStreams("BTCUSDT"),
+        channels.aggregateTradeStreams("BTCUSDT"),
+    )
     events.take(3).collect { event ->
-        println("${event.stream}  ${event.data}")
+        println("${event.topic.publicName}  ${event.data}")
     }
 }
 ```
 
-`combined` groups stream names by route, removes exact duplicates and emits a `StreamEvent` containing the wire name and an unwrapped JSON payload. Array channels remain arrays. Order is preserved inside a single connection. Arrival order across connections has no exchange-wide meaning.
+`client.stream` returns a `TopicEvent` with the supplied topic and unwrapped JSON payload.
+An array stays an array. Deduplicate identical topics before subscribing. Each connection
+preserves event order. There is no global ordering across connections.
 
 | Channel group | USDⓈ-M | COIN-M |
 | --- | --- | --- |
@@ -103,27 +108,32 @@ The connector supplies the host and the single or combined stream path. Private 
 ### A watchlist of 50 symbols
 
 ```kotlin
-suspend fun watchlist(client: BinanceFutures, symbols: List<Symbol>) {
-    val channels = symbols.flatMap {
-        listOf(Stream.bookTicker(it), Stream.markPrice(it, PriceSpeed.S1))
+suspend fun watchlist(client: BinanceClient, symbols: List<Symbol>) {
+    require(symbols.isNotEmpty())
+    val channels = client.usdFutures.channels
+    val topics = symbols.distinctBy { it.value.lowercase() }.flatMap { symbol ->
+        listOf(
+            channels.individualSymbolBookTickerStreams(symbol.value),
+            channels.markPriceStream(symbol.value, "1s"),
+        )
     }
-    client.streams.combined(*channels.toTypedArray()).collect { event ->
-        println("${event.stream}  ${event.data}")
+    client.stream(topics.first(), *topics.drop(1).toTypedArray()).collect { event ->
+        println("${event.topic.publicName}  ${event.data}")
     }
 }
 ```
 
-For 50 distinct USDⓈ-M contracts this opens **two connections for 100 subscriptions**. The [live watchlist test](../src/jvmTest/kotlin/io/github/kaboom420/binance/PublicWatchlistTest.kt) counts socket opens and checks the symbol in every payload. Cancel and recollect to change the set. A route accepts at most 1,024 unique names in this client. Proxies and servers may impose a shorter URL limit, so partition very large lists.
+For 50 distinct USDⓈ-M contracts this opens **two connections for 100 subscriptions**. The [live watchlist test](../src/jvmTest/kotlin/io/github/kaboom420/binance/PublicWatchlistTest.kt) counts socket opens and checks the symbol in every payload. Cancel and recollect to change the set. The client splits each group into sockets with up to 100 names. Keep proxy URL length limits in mind when choosing a group size.
 
-For inverse contracts, `pairMarkPrices(Symbol("BTCUSD"))` finds trading contracts for the pair and combines the symbol-specific feeds. Recollect after expiry or listing to refresh the membership.
+For inverse contracts, `client.coinFutures.pairMarkPrices(Symbol("BTCUSD"))` finds trading contracts for the pair and combines the symbol-specific feeds. Recollect after expiry or listing to refresh the membership.
 
 ## Resume an aggregate trade recorder
 
 An aggregate execution groups fills reported by the exchange. Its `id` is the cursor. `firstTradeId` and `lastTradeId` refer to the underlying trades. `quantity` is the total, while `normalQuantity` is the optional quantity excluding RPI fills. When `isBuyerMaker` is true, the aggressor sold. Read [Binance market data](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data) for the corresponding REST fields.
 
 ```kotlin
-suspend fun resumeTrades(client: BinanceFutures, lastSavedId: Long) {
-    val trades = client.tradeFeed(
+suspend fun resumeTrades(client: BinanceClient, lastSavedId: Long) {
+    val trades = client.usdFutures.tradeFeed(
         symbol = Symbol("BTCUSDT"),
         afterId = lastSavedId,
         maxBackfill = 500,
@@ -147,8 +157,8 @@ The default backfill budget is 1,000 per gap. The maximum is 10,000, in pages of
 ## Keep a local order book
 
 ```kotlin
-suspend fun readBook(client: BinanceFutures) {
-    val views = client.watchOrderBook(Symbol("BTCUSDT"), levels = 5, snapshotLimit = 100)
+suspend fun readBook(client: BinanceClient) {
+    val views = client.usdFutures.watchOrderBook(Symbol("BTCUSDT"), levels = 5, snapshotLimit = 100)
     val book = views.first()
     println("Best bid ${book.bids.first().price}, best ask ${book.asks.first().price}")
 }
@@ -158,7 +168,7 @@ The book follows the [Futures snapshot and diff sequence](https://developers.bin
 
 Price ordering uses decimal digits, preserving distinct prices even when a floating-point conversion would merge them. Each side is bounded by the snapshot depth. A quote beyond the verified range cannot establish that all better prices are known.
 
-| Condition | `orderBook` | `watchOrderBook` with recovery enabled |
+| Condition | `orderBookFlow` | `watchOrderBook` with recovery enabled |
 | --- | --- | --- |
 | Initial event misses the snapshot | `NO_BRIDGE` | New socket and snapshot |
 | Broken previous-update chain | `SEQUENCE_GAP` | New socket and snapshot |
@@ -168,9 +178,9 @@ Price ordering uses decimal digits, preserving distinct prices even when a float
 Both callbacks are points to invalidate the current view. Make them quick. Never show an old quote as current while recovery is running.
 
 ```kotlin
-suspend fun renderDepth(client: BinanceFutures, symbol: Symbol, render: (Depth?) -> Unit) {
+suspend fun renderDepth(client: BinanceClient, symbol: Symbol, render: (Depth?) -> Unit) {
     try {
-        client.watchOrderBook(
+        client.usdFutures.watchOrderBook(
             symbol,
             levels = 10,
             snapshotLimit = 500,
@@ -190,7 +200,7 @@ suspend fun renderDepth(client: BinanceFutures, symbol: Symbol, render: (Depth?)
 
 - `streams.candles(symbol, Interval.M5)` emits both forming and final candles. Key by open time and test `closed` before treating a bar as complete.
 - `streams.markPrice(symbol)` provides the exchange mark, index and available funding information. A mark differs from the last trade price.
-- `streams.events(Stream.liquidations(symbol))` returns exchange snapshots. Several liquidations can collapse into a single event. Silence is insufficient evidence of zero liquidations.
-- The [stream catalogue](../src/commonMain/kotlin/io/github/kaboom420/binance/Stream.kt) lists partial depth, index candles, continuous contracts, tickers and product-specific channels.
+- `client.stream(client.usdFutures.channels.liquidationOrderStreams(symbol.value))` returns exchange snapshots. Several liquidations can collapse into a single event. Silence is insufficient evidence of zero liquidations.
+- The [stream catalogue](products.md) lists partial depth, index candles, continuous contracts, tickers and product-specific channels.
 
 [Next · Batch orders and reconciliation](batches.md)

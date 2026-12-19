@@ -65,7 +65,7 @@ public data class Reconnect(
 )
 
 /**
- * Origin of an individual trade delivered by [tradeFeed].
+ * Origin of an individual trade delivered by [FuturesApi.tradeFeed].
  *
  * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#aggregate-trade-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#aggregate-trade-streams)
  */
@@ -93,33 +93,12 @@ public data class TradeEvent(
     public val source: TradeSource,
 )
 
-/**
- * Follow aggregate trades in ascending ID order. Start at the first live frame or resume
- * strictly after a stored checkpoint. Older and duplicate IDs are ignored. The next live trade
- * sets the upper bound of a gap. Each REST page is checked before any of its rows are emitted.
- * An API rejection, including rate limiting, or a protocol error is never retried.
- *
- * Save the symbol, product and last processed ID together with the corresponding data.
- * This cold flow has no durable state. Recovery on a quiet contract waits for a new trade.
- *
- * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#aggregate-trade-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#aggregate-trade-streams) · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list)
- *
- * @param symbol Contract to follow. Use separate checkpoints for each product and environment.
- * @param afterId Last committed aggregate ID. Use null to skip historical catch-up.
- * @param maxBackfill Maximum records per gap, from 0 to 10,000. Pages contain at most 1,000 records.
- * @param reconnect Retry ceiling and delays for network failures during this collection.
- * @param onReconnect Suspending callback before a reconnect delay. It may abort collection by throwing.
- * @return [TradeEvent] values tagged with their actual data source.
- * @throws BinanceException.TradeGap For a gap over budget or a missing, partial or disordered REST page.
- * @throws BinanceException.Transport When the retry budget has been exhausted.
- * @sample io.github.kaboom420.binance.resumeTrades
- */
-public fun BinanceFutures.tradeFeed(
+internal fun FuturesApi.recoveredTrades(
     symbol: Symbol,
-    afterId: Long? = null,
-    maxBackfill: Int = 1_000,
-    reconnect: ReconnectPolicy = ReconnectPolicy(),
-    onReconnect: suspend (Reconnect) -> Unit = {},
+    afterId: Long?,
+    maxBackfill: Int,
+    reconnect: ReconnectPolicy,
+    onReconnect: suspend (Reconnect) -> Unit,
 ): Flow<TradeEvent> {
     require(afterId == null || afterId in 0 until Long.MAX_VALUE) { "Invalid aggregate trade checkpoint" }
     require(maxBackfill in 0..10_000) { "Backfill budget must be in 0..10000" }
@@ -150,39 +129,6 @@ public fun BinanceFutures.tradeFeed(
         emitAll(feed.recover(reconnect, onReconnect))
     }
 }
-
-/**
- * Follow [orderBook] with bounded recovery. A broken sequence starts a new subscription
- * and fetches a new snapshot. If the sequence is intact but the verified range runs out
- * after a valid view, refresh the snapshot on the existing connection. This can happen
- * at most once per 30 seconds per socket and does not consume a reconnect attempt.
- * A second failure during that interval falls back to the reconnect budget.
- * Invalidate the old view on either callback and when collection ends.
- *
- * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly)
- *
- * @param symbol Contract to subscribe to.
- * @param levels Visible depth per side from 1 through [snapshotLimit].
- * @param snapshotLimit REST snapshot size. A larger verified price range may reduce resynchronizations.
- * @param speed Depth update cadence requested from the exchange.
- * @param reconnect Backoff and retry budget. Zero attempts also disables in-place snapshot refreshes.
- * @param onSnapshotRefresh Called before fetching a replacement snapshot on the active socket.
- * @param onReconnect Called before a retry. See [BinanceException.BookOutOfSync.reason] for book failures.
- * @return A cold flow of consistent best-first views. Updates during recovery are not interpolated.
- * @throws BinanceException.BookOutOfSync When a valid book cannot be maintained within the budget.
- * @sample io.github.kaboom420.binance.readBook
- */
-public fun BinanceFutures.watchOrderBook(
-    symbol: Symbol,
-    levels: Int = 20,
-    snapshotLimit: Int = 500,
-    speed: DepthSpeed = DepthSpeed.MS_250,
-    reconnect: ReconnectPolicy = ReconnectPolicy(),
-    onSnapshotRefresh: suspend (BinanceException.BookOutOfSync) -> Unit = {},
-    onReconnect: suspend (Reconnect) -> Unit = {},
-): Flow<Depth> = bookFlow(
-    symbol, levels, snapshotLimit, speed, onSnapshotRefresh.takeIf { reconnect.maxAttempts > 0 },
-).recover(reconnect, onReconnect)
 
 // A connection that has delivered data for this long is treated as healthy again.
 internal val STABLE_CONNECTION: Duration = 60.seconds

@@ -231,8 +231,22 @@ def group_source(rows_, source, glossary, rpc_source):
     if types:
         text += "".join(f"import kotlinx.serialization.json.{t}\n" for t in sorted(types)) + "\n"
     if surface == "REST":
-        text += f"/** {link} REST operations. This service shares its parent client's policy and pool. */\n"
-        text += f"public class {klass} internal constructor(private val client: BinanceClient) {{\n"
+        if product in ("UsdFutures", "CoinFutures"):
+            text += f"""/**
+ * {link} operations. This service shares its parent client's policy and pool.
+ *
+ * [FuturesApi] provides [typed snapshots][FuturesApi.market], [streams][FuturesApi.streams],
+ * [account data][FuturesApi.account] and [batch orders][FuturesApi.batches] on this same object.
+ * Use [FuturesApi.watchOrderBook] and [FuturesApi.tradeFeed] for automatic recovery.
+ */
+"""
+            text += f"public class {klass} internal constructor(client: BinanceClient) :\n"
+            text += f"    FuturesApi(client, BinanceProduct.{enum_name(product)}) {{\n"
+            text += "    /** Public topics for this product. Pass them to [BinanceClient.stream]. */\n"
+            text += f"    public val channels: {product}Channels get() = Channels.{client_name(product)}\n\n"
+        else:
+            text += f"/** {link} REST operations. This service shares its parent client's policy and pool. */\n"
+            text += f"public class {klass} internal constructor(private val client: BinanceClient) {{\n"
         if rpc_source:
             text += f"""    /**
      * Open a scoped [WebSocket API connection]({reference_base(rpc_source)}) for {label}. One connection can carry several
@@ -298,6 +312,64 @@ See [how to verify the catalogue](../catalog/README.md).
     return text
 
 
+def futures_reference(records, sources):
+    """Render the product-specific Futures index from the same rows as the bindings."""
+    text = """[Home](../README.md) / Futures · [All products](products.md) · [Migration](migration.md)
+
+# Futures reference
+
+`BinanceClient.usdFutures` and `BinanceClient.coinFutures` expose generated operations and
+typed helpers on the same object. Each helper calls the generated binding, so the parent
+client selects the host, access policy, encoding and signer for both.
+
+| Need | Entry point on either product |
+| --- | --- |
+| One JSON depth snapshot with usage counters | `orderBook("BTCUSDT", limit = 20)` |
+| One decoded snapshot | `market.depth(Symbol("BTCUSDT"))` |
+| A stream of price level changes | `streams.depth(Symbol("BTCUSDT"))` |
+| A verified local book that stops on a gap | `orderBookFlow(Symbol("BTCUSDT"))` |
+| A book with bounded recovery | [`watchOrderBook`](streams.md#keep-a-local-order-book) |
+| Aggregate trades with checkpoints and backfill | [`tradeFeed`](streams.md#resume-an-aggregate-trade-recorder) |
+| Private reads and user stream lifecycle | `account` |
+| Placement, amendment and cancellation | [`batches`](batches.md) |
+
+Use the correct contract symbol, such as `BTCUSD_PERP` for COIN-M. For an inverse position
+risk query use the underlying pair, for example `client.coinFutures.account.positions(Symbol("BTCUSD"))`.
+To choose the contract family at runtime, call `client.futures(product)`. Close the parent after
+all consumers finish. See the [WebSocket guide](streams.md) for per-collector ownership.
+
+## Using the catalogue
+
+```kotlin
+suspend fun readRawStatistics(client: BinanceClient) {
+    val response = client.usdFutures.openInterestStatistics(symbol = "BTCUSDT", period = "5m", limit = 2)
+    println(response.data)
+}
+```
+
+The tables below list every Futures REST binding once per product. Method links lead to the
+corresponding Binance specification. A dash in the grant column means that no additional
+client-side production permission is needed. The exchange may still require credentials,
+eligibility or account permissions. See [production access](access.md).
+
+"""
+    for product, label in (("UsdFutures", "USDⓈ-M"), ("CoinFutures", "COIN-M")):
+        selected = [r for r in records if r["product"] == product and r["surface"] == "REST"]
+        source = sources[product, "REST"]
+        folder = OUTPUT.relative_to(ROOT).as_posix()
+        text += f"## {label}\n\n"
+        text += f"[{len(selected)} REST methods](../{folder}/{product}Api.kt) · "
+        text += f"[WebSocket requests](../{folder}/{product}Socket.kt) · "
+        text += f"[Stream topics](../{folder}/{product}Channels.kt)\n\n"
+        text += "| Method | Verb | Route | Authentication | Grant |\n| --- | --- | --- | --- | --- |\n"
+        for r in selected:
+            method = f"[`{r['id']}`]({reference(r, source)})"
+            grant = "—" if r["permission"] == "-" else f"`{r['permission']}`"
+            text += f"| {method} | {r['verb']} | `{r['route']}` | `{r['auth']}` | {grant} |\n"
+        text += "\n"
+    return text.rstrip() + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if the checked-in outputs have drifted.")
@@ -312,6 +384,7 @@ def main():
         OUTPUT / "OperationIndex.kt": index(records, products, sources),
         OUTPUT / "Channels.kt": channels(sources),
         ROOT / "docs/products.md": documentation(sources, products),
+        ROOT / "docs/coverage.md": futures_reference(records, sources),
     }
     for (product, mode), source in sources.items():
         methods = [r for r in records if r["product"] == product and r["surface"] == mode]

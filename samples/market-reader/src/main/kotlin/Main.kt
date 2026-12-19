@@ -1,11 +1,8 @@
 import io.github.kaboom420.binance.BinanceClient
-import io.github.kaboom420.binance.BinanceConfig
-import io.github.kaboom420.binance.Channels
 import io.github.kaboom420.binance.BinanceException
-import io.github.kaboom420.binance.BinanceFutures
-import io.github.kaboom420.binance.Product
+import io.github.kaboom420.binance.BinanceProduct
+import io.github.kaboom420.binance.Channels
 import io.github.kaboom420.binance.Symbol
-import io.github.kaboom420.binance.tradeFeed
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.runBlocking
@@ -27,8 +24,9 @@ fun main(args: Array<String>) = runBlocking {
         return@runBlocking
     }
     require(market == "USD_M" || market == "COIN_M") { "Use SPOT, SPOT_RPC, USD_M or COIN_M" }
-    val product = Product.valueOf(market)
-    BinanceFutures(BinanceConfig(product)).use { api ->
+    val product = if (market == "USD_M") BinanceProduct.USD_FUTURES else BinanceProduct.COIN_FUTURES
+    BinanceClient().use { client ->
+        val api = client.futures(product)
         try {
             withTimeout(60.seconds) {
                 val quote = api.market.bookTicker(symbol).data

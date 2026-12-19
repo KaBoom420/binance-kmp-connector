@@ -38,11 +38,12 @@ class RecoveryTest {
         }
         tape.reply = {
             assertEquals(Verb.GET, it.verb)
-            assertTrue(it.url.endsWith("/aggTrades?symbol=BTCUSDT&limit=2&fromId=42"))
+            assertTrue(it.url.endsWith("/aggTrades?symbol=BTCUSDT&fromId=42&limit=2"))
             assertNull(it.key)
             Reply(200, "[${trade(42)},${trade(43)}]", emptyMap())
         }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val events = client.tradeFeed(btc) { notifications += it }.take(5).toList()
             assertEquals(listOf(41L, 42L, 43L, 44L, 45L), events.map { it.trade.id })
             assertEquals(listOf(42L, 43L), events.filter { it.source == TradeSource.REST }.map { it.trade.id })
@@ -65,12 +66,13 @@ class RecoveryTest {
         val start = 9_007_199_254_740_998L
         tape.messages = { flowOf(trade(start), trade(start + 1_003)) }
         tape.reply = {
-            val from = it.url.substringAfter("fromId=").toLong()
+            val from = it.url.substringAfter("fromId=").substringBefore('&').toLong()
             val limit = it.url.substringAfter("limit=").substringBefore('&').toInt()
             assertEquals(if (from == start + 1) 1_000 else 2, limit)
             Reply(200, (0 until limit).joinToString(",", "[", "]") { offset -> trade(from + offset) }, emptyMap())
         }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val feed = client.tradeFeed(btc, afterId = start, maxBackfill = 1_002)
             assertTrue(tape.sockets.isEmpty())
             val items = feed.take(1_003).toList()
@@ -86,7 +88,8 @@ class RecoveryTest {
     fun gapIsNeverSkippedWhenRecoveryIsIncompleteOrOverBudget() = runTest {
         val tape = Tape()
         tape.messages = { flowOf(trade(104)) }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val gap = assertFailsWith<BinanceException.TradeGap> {
                 client.tradeFeed(btc, afterId = 101, maxBackfill = 1).first()
             }
@@ -99,7 +102,7 @@ class RecoveryTest {
             }
             assertEquals(4, tape.requests.size)
             tape.reply = { Reply(429, "{}", mapOf("Retry-After" to "5")) }
-            val error = assertFailsWith<BinanceException.Api> { client.tradeFeed(btc, afterId = 101).first() }
+            val error = assertFailsWith<BinanceException.Rejected> { client.tradeFeed(btc, afterId = 101).first() }
             assertEquals(5.seconds, error.usage.retryAfter)
             assertEquals(5, tape.requests.size)
             assertEquals(6, tape.sockets.size)
@@ -109,7 +112,8 @@ class RecoveryTest {
     @Test
     fun stopAtBudgetAndNeverReplayDownstreamOrProtocolFailures() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val stream = client.tradeFeed(btc, reconnect = ReconnectPolicy(2))
             assertFailsWith<BinanceException.Transport> { stream.collect() }
             assertEquals(3, tape.sockets.size)
@@ -144,7 +148,8 @@ class RecoveryTest {
             val price = if (second) 7 else 9
             Reply(200, """{"lastUpdateId":$snapshot,"bids":[["$price","1"]],"asks":[["10","2"]]}""", emptyMap())
         }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val books = client.watchOrderBook(btc, levels = 1, snapshotLimit = 5) { notified += it }.take(2).toList()
             assertEquals(listOf(101L, 205L), books.map { it.lastUpdateId })
             assertEquals(listOf("9", "7"), books.map { it.bids.first().price.text })
@@ -173,9 +178,13 @@ class RecoveryTest {
                 }
             }
         }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             assertFailsWith<BinanceException.Transport> {
-                client.streams.combined(Stream.aggregateTrades(btc), Stream.depth(btc)).collect()
+                exchange.stream(
+                    client.channels.aggregateTradeStreams(btc.value),
+                    client.channels.diffBookDepthStreams(btc.value),
+                ).collect()
             }
             assertTrue(released)
         }

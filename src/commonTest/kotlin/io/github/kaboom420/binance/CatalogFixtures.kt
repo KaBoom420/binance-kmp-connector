@@ -1,8 +1,6 @@
 package io.github.kaboom420.binance
 
 import kotlinx.coroutines.channels.Channel as Queue
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -58,7 +56,6 @@ internal class SocketTape : Transport {
     }
 
     override suspend fun execute(request: Request): Reply = error("Unexpected HTTP request")
-    override fun socket(url: String): Flow<String> = emptyFlow()
     override fun close() {
         closed = true
         connections.forEach(MemorySocket::close)

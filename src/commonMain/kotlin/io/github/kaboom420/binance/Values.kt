@@ -43,8 +43,6 @@ public value class Symbol(public val value: String) {
             value.all { it.isLetterOrDigit() || it == '_' || it == '-' }) { "Invalid symbol" }
     }
 
-    internal val streamName: String get() = value.lowercase()
-
     /** Return the symbol in its original case. */
     override fun toString(): String = value
 }
@@ -101,22 +99,6 @@ public enum class Interval(public val wire: String) {
 
     /** One calendar month. Its duration varies. */
     MONTH("1M"),
-}
-
-/**
- * Contract series used by [Stream.continuousCandles].
- *
- * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition)
- */
-public enum class ContractType {
-    /** Perpetual series with no fixed expiry. */
-    PERPETUAL,
-
-    /** Dated series settling in the current quarter. */
-    CURRENT_QUARTER,
-
-    /** Dated series settling in the next quarter. */
-    NEXT_QUARTER,
 }
 
 /**

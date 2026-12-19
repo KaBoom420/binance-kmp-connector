@@ -4,8 +4,18 @@ package io.github.kaboom420.binance
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 
-/** [Futures (COIN-M)](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api) REST operations. This service shares its parent client's policy and pool. */
-public class CoinFuturesApi internal constructor(private val client: BinanceClient) {
+/**
+ * [Futures (COIN-M)](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api) operations. This service shares its parent client's policy and pool.
+ *
+ * [FuturesApi] provides [typed snapshots][FuturesApi.market], [streams][FuturesApi.streams],
+ * [account data][FuturesApi.account] and [batch orders][FuturesApi.batches] on this same object.
+ * Use [FuturesApi.watchOrderBook] and [FuturesApi.tradeFeed] for automatic recovery.
+ */
+public class CoinFuturesApi internal constructor(client: BinanceClient) :
+    FuturesApi(client, BinanceProduct.COIN_FUTURES) {
+    /** Public topics for this product. Pass them to [BinanceClient.stream]. */
+    public val channels: CoinFuturesChannels get() = Channels.coinFutures
+
     /**
      * Open a scoped [WebSocket API connection](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-api) for Futures (COIN-M). One connection can carry several
      * concurrent requests. Leaving the block closes the session and fails pending requests.

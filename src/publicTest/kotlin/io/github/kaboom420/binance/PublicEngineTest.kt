@@ -18,7 +18,8 @@ class PublicEngineTest {
     @Test
     fun https() = runTest(timeout = 40.seconds) {
         withContext(Dispatchers.Default) {
-            BinanceFutures().use { api ->
+            BinanceClient().use { exchange ->
+                val api = exchange.usdFutures
                 val result = api.market.depth(Symbol("BTCUSDT"), 5)
                 assertEquals(5, result.data.asks.size)
                 assertEquals(5, result.data.bids.size)
@@ -49,7 +50,8 @@ class PublicEngineTest {
     @Test
     fun wss() = runTest(timeout = 45.seconds) {
         withContext(Dispatchers.Default) {
-            BinanceFutures().use { api ->
+            BinanceClient().use { exchange ->
+                val api = exchange.usdFutures
                 val symbol = Symbol("BTCUSDT")
                 val quote = withTimeout(30.seconds) { api.streams.bookTicker(symbol).first() }
                 assertEquals(symbol, quote.symbol)

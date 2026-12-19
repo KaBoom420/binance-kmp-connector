@@ -1,6 +1,5 @@
 package io.github.kaboom420.binance
 
-import kotlin.concurrent.Volatile
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
@@ -67,7 +66,7 @@ public class RpcSession internal constructor(
     private val lock = Mutex()
     private val writer = Mutex()
     private val unsolicited = EventQueue<JsonObject>(EVENT_CAPACITY)
-    @Volatile private var listening = false
+    private var listening = false
     private val pending = mutableMapOf<String, CompletableDeferred<JsonObject>>()
     private var sequence = 0L
     private var failure: BinanceException? = null
@@ -81,7 +80,9 @@ public class RpcSession internal constructor(
      *
      * Binance documentation · [Spot user data](https://developers.binance.com/en/docs/products/spot/user-data-stream)
      */
-    public val events: Flow<JsonObject> = unsolicited.receiveAsFlow().onStart { listening = true }
+    public val events: Flow<JsonObject> = unsolicited.receiveAsFlow().onStart {
+        lock.withLock { listening = true }
+    }
 
     /**
      * Send a registered RPC on this connection. The transport assigns its own ID and handles
@@ -144,12 +145,7 @@ public class RpcSession internal constructor(
                         if ("error" in envelope || "status" in envelope) {
                             throw BinanceException.Protocol(errorCode(envelope))
                         }
-                        if (!unsolicited.trySend(envelope).isSuccess) {
-                            // Nobody has asked for events yet: keep the newest ones and stay connected.
-                            if (listening) throw BinanceException.Protocol()
-                            unsolicited.tryReceive()
-                            unsolicited.trySend(envelope)
-                        }
+                        deliver(envelope)
                     }
                     id is JsonPrimitive -> lock.withLock {
                         val number = id.content.toLongOrNull() ?: throw BinanceException.Protocol()
@@ -165,6 +161,18 @@ public class RpcSession internal constructor(
             problem = error
         } finally {
             withContext(NonCancellable) { terminate(problem) }
+        }
+    }
+
+    private suspend fun deliver(envelope: JsonObject) {
+        if (unsolicited.trySend(envelope).isSuccess) return
+        // Eviction and the first subscription must be ordered. The collector may have
+        // started draining the full queue while the reader was waiting for this lock.
+        lock.withLock {
+            if (unsolicited.trySend(envelope).isSuccess) return
+            if (listening) throw BinanceException.Protocol()
+            unsolicited.tryReceive()
+            if (unsolicited.trySend(envelope).isFailure) throw BinanceException.Transport()
         }
     }
 

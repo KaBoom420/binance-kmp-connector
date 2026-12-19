@@ -63,6 +63,9 @@ internal fun ApiConfig.validate(operation: ApiOperation, parameters: JsonObject)
         // Prediction orders may request a separate transfer before the trade.
         if ("fundTransferAmount" in parameters) requireAccess(operation, ProductionPermission.TRANSFERS)
     }
+    if (operation.surface == ApiSurface.REST &&
+        (operation.product == BinanceProduct.USD_FUTURES || operation.product == BinanceProduct.COIN_FUTURES)
+    ) validateFuturesArguments(operation, parameters)
     if (operation.route.endsWith("/batchOrders")) validateBatchArguments(operation, parameters)
 }
 
@@ -78,11 +81,24 @@ private fun validateBatchArguments(operation: ApiOperation, values: JsonObject) 
         }
         return
     }
-    val endpoint = when (operation.verb) {
-        Verb.POST -> Endpoint.NEW_BATCH
-        Verb.PUT -> Endpoint.MODIFY_BATCH
-        Verb.DELETE -> Endpoint.CANCEL_BATCH
-        else -> error("Unexpected batch verb")
+    validateBatch(requireNotNull(operation.verb), values)
+}
+
+// Some conditional fields are optional in the upstream schema. Enforce these invariants
+// for both generated methods and descriptor-based calls before touching the network.
+private fun validateFuturesArguments(operation: ApiOperation, parameters: JsonObject) {
+    fun present(name: String): Boolean = !parameters[name]?.wireText().isNullOrBlank()
+    fun requireEither(first: String, second: String) {
+        require(present(first) || present(second)) { "$operation requires $first or $second" }
     }
-    validateBatch(endpoint, values.mapValues { it.value.wireText() })
+    when (operation.id) {
+        "queryOrder", "queryCurrentOpenOrder", "cancelOrder" -> requireEither("orderId", "origClientOrderId")
+        "modifyOrder" -> {
+            requireEither("orderId", "origClientOrderId")
+            requireEither("price", "priceMatch")
+        }
+        "queryAlgoOrder", "cancelAlgoOrder" -> requireEither("algoId", "clientAlgoId")
+        "orderStatus" -> requireEither("orderId", "quoteId")
+        "sendQuoteRequest" -> requireEither("fromAmount", "toAmount")
+    }
 }

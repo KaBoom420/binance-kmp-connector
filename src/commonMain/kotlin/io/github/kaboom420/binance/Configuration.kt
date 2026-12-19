@@ -1,21 +1,6 @@
 package io.github.kaboom420.binance
 
-import kotlin.time.Clock
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
-
-/**
- * Selects the contract family, REST prefix and WebSocket routing rules.
- *
- * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition)
- */
-public enum class Product {
-    /** Linear contracts, including USDT and USDC markets. Example symbol `BTCUSDT`. */
-    USD_M,
-
-    /** Inverse contracts quoted in USD and settled in the underlying coin. Example `BTCUSD_PERP`. */
-    COIN_M,
-}
 
 /**
  * Credentials and listen keys are specific to an environment.
@@ -76,65 +61,6 @@ public class Credentials private constructor(
 }
 
 /**
- * Immutable connection settings. The clock supplies timestamps for signed requests.
- * Production order entry and account changes are disabled by default.
- *
- * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/general-info) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/general-info)
- *
- * @property product Futures family shared by all requests from one client.
- * @property environment Host set and trading boundary. The default is [Environment.PRODUCTION].
- * @property credentials Optional credentials. Keep this null for a market-data-only client.
- * @property receiveWindow Validity window for signed requests. Sent as 1–60,000 whole milliseconds.
- * @property clock Source of UTC timestamps. The caller must keep the system clock synchronized.
- * @throws IllegalArgumentException When the window in whole milliseconds is outside the supported range.
- */
-public class BinanceConfig private constructor(
-    public val product: Product,
-    public val environment: Environment,
-    public val credentials: Credentials?,
-    public val receiveWindow: Duration,
-    public val clock: Clock,
-    /** Explicit production permissions, independent of Binance key scopes. */
-    public val productionAccess: ProductionAccess,
-) {
-    /**
-     * Build a futures configuration with production writes disabled.
-     *
-     * @param product Contract family to use.
-     * @param environment Production or Demo endpoint set.
-     * @param credentials Optional API credentials scoped to this environment.
-     * @param receiveWindow Maximum signed request age, in whole milliseconds.
-     * @param clock Source of UTC timestamps.
-     */
-    public constructor(
-        product: Product = Product.USD_M,
-        environment: Environment = Environment.PRODUCTION,
-        credentials: Credentials? = null,
-        receiveWindow: Duration = 5.seconds,
-        clock: Clock = Clock.System,
-    ) : this(product, environment, credentials, receiveWindow, clock, ProductionAccess.READ_ONLY)
-
-    /**
-     * Return a copy with [access] as the complete production allowlist. The original stays unchanged.
-     * Creating this copy never submits a request or changes the host.
-     *
-     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/general-info) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/general-info)
-     */
-    public fun withProductionAccess(access: ProductionAccess): BinanceConfig =
-        BinanceConfig(product, environment, credentials, receiveWindow, clock, access)
-
-    init {
-        require(receiveWindow.inWholeMilliseconds in 1..60_000) { "Receive window must be 1–60000 ms" }
-    }
-
-    private val prefix: String = if (environment == Environment.DEMO) "demo-" else ""
-    internal val restBase: String =
-        "https://$prefix" + if (product == Product.USD_M) "fapi.binance.com" else "dapi.binance.com"
-    internal val socketBase: String =
-        "wss://$prefix" + if (product == Product.USD_M) "fstream.binance.com" else "dstream.binance.com"
-}
-
-/**
  * Rate-limit metadata from one HTTP response. Missing headers yield empty maps or null.
  * Browser clients may see fewer headers than a server-side client.
  *
@@ -171,23 +97,6 @@ public class BinanceResponse<out T> internal constructor(public val data: T, pub
  * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/error-code) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/error-code)
  */
 public sealed class BinanceException(message: String) : Exception(message) {
-    /**
-     * An HTTP failure or a Binance error object. A server timeout can leave order status unknown.
-     *
-     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/error-code) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/error-code)
-     *
-     * @property status HTTP status. A negative Binance code can also appear with HTTP 200.
-     * @property code Numeric exchange code if a JSON error was available.
-     * @property usage Response counters, including any rate-limit delay.
-     * @property endpoint Operation that failed. Request parameters are deliberately excluded.
-     */
-    public class Api(
-        public val status: Int,
-        public val code: Int?,
-        public val usage: Usage,
-        public val endpoint: Endpoint,
-    ) : BinanceException("Binance $endpoint failed (HTTP $status, code $code)")
-
     /**
      * Unexpected JSON, invalid market fields, an oversized response or a WebSocket protocol error.
      *
@@ -273,19 +182,12 @@ public sealed class BinanceException(message: String) : Exception(message) {
     ) : BinanceException("Missing aggregate trades for $symbol (expected $expectedId, received $observedId)")
 
     /**
-     * The client blocked a signed write before sending a request. Despite the name, this is also
-     * thrown on production when [permission] is missing from the client's production access.
-     *
-     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/quick-start) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/quick-start)
-     *
-     * @property endpoint Operation blocked by the current production allowlist.
-     * @property permission Missing production capability, or null for a helper that only runs on Demo.
+     * A helper reserved for the Demo environment was called on a production client.
+     * Even a client with [ProductionPermission.TRADING] cannot use a Demo-only helper.
+     * See [BinanceClient.demo] and the [Binance Demo](https://demo.binance.com/).
      */
     public class DemoOnly internal constructor(
-        public val endpoint: Endpoint,
-        public val permission: ProductionPermission? = null,
-    ) : BinanceException(
-        if (permission == null) "$endpoint is available only on Demo"
-        else "$endpoint requires explicit production access for $permission",
-    )
+        /** The operation that requires [BinanceClient.demo]. No request was sent. */
+        public val operation: ApiOperation,
+    ) : BinanceException("$operation is available only on Demo")
 }

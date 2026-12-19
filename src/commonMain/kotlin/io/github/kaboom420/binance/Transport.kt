@@ -14,6 +14,8 @@ import io.ktor.utils.io.readBuffer
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.io.readByteArray
@@ -26,7 +28,14 @@ internal interface Duplex : AutoCloseable {
 
 internal interface Transport : AutoCloseable {
     suspend fun execute(request: Request): Reply
-    fun socket(url: String): Flow<String>
+    fun socket(url: String): Flow<String> = flow {
+        connect(url).use { session ->
+            while (true) {
+                currentCoroutineContext().ensureActive()
+                emit(session.receive())
+            }
+        }
+    }
     suspend fun connect(url: String, key: String? = null): Duplex = throw BinanceException.Transport()
 }
 
@@ -88,12 +97,6 @@ internal class KtorTransport(private val client: HttpClient = platformClient()) 
             override fun close() {
                 session.cancel()
             }
-        }
-    }
-
-    override fun socket(url: String): Flow<String> = flow {
-        connect(url).use { session ->
-            while (true) emit(session.receive())
         }
     }
 

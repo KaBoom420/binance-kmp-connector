@@ -11,13 +11,14 @@ import kotlinx.coroutines.withTimeout
 /** Opt-in. Only public market reads, no credentials, no account and no trading. */
 class PublicApiTest {
     @Test
-    fun linearMarket() = verifyMarket(Product.USD_M, Symbol("BTCUSDT"))
+    fun linearMarket() = verifyMarket(BinanceProduct.USD_FUTURES, Symbol("BTCUSDT"))
 
     @Test
-    fun inverseMarket() = verifyMarket(Product.COIN_M, Symbol("BTCUSD_PERP"))
+    fun inverseMarket() = verifyMarket(BinanceProduct.COIN_FUTURES, Symbol("BTCUSD_PERP"))
 
-    private fun verifyMarket(product: Product, symbol: Symbol) = runBlocking {
-        BinanceFutures(BinanceConfig(product)).use { api ->
+    private fun verifyMarket(product: BinanceProduct, symbol: Symbol) = runBlocking {
+        BinanceClient(ApiConfig()).use { exchange ->
+            val api = exchange.futures(product)
             val market = api.market
             market.ping()
             assertTrue(market.serverTime().data > 0)
@@ -37,15 +38,16 @@ class PublicApiTest {
     }
 
     @Test
-    fun linearStreams() = verifyStreams(Product.USD_M, Symbol("BTCUSDT"))
+    fun linearStreams() = verifyStreams(BinanceProduct.USD_FUTURES, Symbol("BTCUSDT"))
 
     @Test
-    fun inverseStreams() = verifyStreams(Product.COIN_M, Symbol("BTCUSD_PERP"))
+    fun inverseStreams() = verifyStreams(BinanceProduct.COIN_FUTURES, Symbol("BTCUSD_PERP"))
 
-    private fun verifyStreams(product: Product, symbol: Symbol) = runBlocking {
-        BinanceFutures(BinanceConfig(product)).use { api ->
+    private fun verifyStreams(product: BinanceProduct, symbol: Symbol) = runBlocking {
+        BinanceClient(ApiConfig()).use { exchange ->
+            val api = exchange.futures(product)
             withTimeout(60.seconds) {
-                val localBook = api.orderBook(symbol, levels = 5, snapshotLimit = 100).first()
+                val localBook = api.orderBookFlow(symbol, levels = 5, snapshotLimit = 100).first()
                 assertEquals(5, localBook.asks.size)
                 assertEquals(5, localBook.bids.size)
                 val streams = api.streams
@@ -53,10 +55,19 @@ class PublicApiTest {
                 assertEquals(symbol, streams.depth(symbol).first().symbol)
                 assertEquals(symbol, streams.candles(symbol, Interval.M5).first().symbol)
                 assertTrue(streams.aggregateTrades(symbol).first().id > 0)
-                val incoming = streams.combined(Stream.bookTicker(symbol), Stream.markPrice(symbol, PriceSpeed.S1))
-                val names = mutableSetOf<String>()
-                incoming.first { names += it.stream; names.size == 2 }
-                assertEquals(setOf(Stream.bookTicker(symbol).name, Stream.markPrice(symbol, PriceSpeed.S1).name), names)
+                val (book, mark) = api.select(
+                    usd = {
+                        channels.individualSymbolBookTickerStreams(symbol.value) to
+                            channels.markPriceStream(symbol.value, "1s")
+                    },
+                    coin = {
+                        channels.individualSymbolBookTickerStreams(symbol.value) to
+                            channels.markPriceStream(symbol.value, "1s")
+                    },
+                )
+                val seen = mutableSetOf<StreamTopic>()
+                exchange.stream(book, mark).first { seen.add(it.topic) && seen.size == 2 }
+                assertEquals(setOf(book, mark), seen)
             }
         }
     }

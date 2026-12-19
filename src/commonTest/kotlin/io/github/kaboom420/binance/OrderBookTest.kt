@@ -23,8 +23,9 @@ class OrderBookTest {
             Reply(200, """{"lastUpdateId":100,"bids":[$bids],"asks":[$asks]}""", emptyMap())
         }
         tape.messages = { flowOf("""{"s":"BTCUSDT","E":9,"T":8,"U":90,"u":101,"pu":89,"b":[],"a":[]}""") }
-        BinanceFutures(BinanceConfig(), tape).use { client ->
-            val book = client.orderBook(btc).first()
+        BinanceClient(ApiConfig(), tape).use { exchange ->
+            val client = exchange.usdFutures
+            val book = client.orderBookFlow(btc).first()
             assertEquals(book, client.watchOrderBook(btc).first())
             assertEquals(20, book.bids.size)
             assertEquals(20, book.asks.size)
@@ -119,16 +120,17 @@ class OrderBookTest {
             assertTrue(it.url.endsWith("/depth?symbol=BTCUSDT&limit=5"))
             Reply(200, """{"lastUpdateId":100,"bids":[["9","1"]],"asks":[["10","2"]]}""", emptyMap())
         }
-        BinanceFutures(demo(), tape).use { client ->
-            val flow = client.orderBook(btc, levels = 1, snapshotLimit = 5)
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
+            val flow = client.orderBookFlow(btc, levels = 1, snapshotLimit = 5)
             assertTrue(tape.requests.isEmpty())
             assertEquals("4", flow.first().bids.first().quantity.text)
             assertEquals(1, cancellations)
             assertEquals(102L, flow.first().lastUpdateId)
             assertEquals(2, cancellations)
             assertEquals(2, tape.requests.size)
-            assertFailsWith<IllegalArgumentException> { client.orderBook(btc, levels = 51, snapshotLimit = 50) }
-            assertFailsWith<IllegalArgumentException> { client.orderBook(btc, snapshotLimit = 22) }
+            assertFailsWith<IllegalArgumentException> { client.orderBookFlow(btc, levels = 51, snapshotLimit = 50) }
+            assertFailsWith<IllegalArgumentException> { client.orderBookFlow(btc, snapshotLimit = 22) }
             tape.messages = { flowOf() }
             assertTrue(flow.toList().isEmpty())
             assertEquals(2, tape.requests.size)

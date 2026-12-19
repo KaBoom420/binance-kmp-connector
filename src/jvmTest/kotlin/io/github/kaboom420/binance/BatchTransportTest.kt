@@ -32,14 +32,21 @@ class BatchTransportTest {
             for (call in calls) {
                 assertEquals("/fapi/v1/batchOrders", call.path)
                 assertEquals("test-only-api-key", call.key)
-                val payload = call.query.substringBeforeLast("&signature=")
-                val signature = call.query.substringAfterLast("&signature=")
+                if (call.verb == "DELETE") {
+                    assertTrue(call.form.isEmpty())
+                } else {
+                    assertTrue(call.query.isEmpty())
+                    assertEquals("application/x-www-form-urlencoded", call.contentType?.substringBefore(';'))
+                }
+                val bytes = call.query + call.form
+                val payload = bytes.substringBeforeLast("&signature=")
+                val signature = bytes.substringAfterLast("&signature=")
                 val mac = Mac.getInstance("HmacSHA256")
                 mac.init(SecretKeySpec("test-only-signing-material".encodeToByteArray(), "HmacSHA256"))
                 assertEquals(mac.doFinal(payload.encodeToByteArray()).toHexString(), signature)
                 assertTrue(payload.endsWith("&recvWindow=5000&timestamp=1700000000123"))
             }
-            assertTrue("item%2F1%3Ax" in calls.first().query)
+            assertTrue("item%2F1%3Ax" in calls.first().form)
             assertTrue("item%2F1%3Ax" in calls.last().query)
         }
     }
@@ -48,20 +55,23 @@ class BatchTransportTest {
     fun redirectsAndServerRetryHintsCannotReplayOrders() = runBlocking {
         for (status in listOf(307, 408, 429, 503)) {
             withServer(status) { client, calls ->
-                val api = assertFailsWith<BinanceException.Api> { client.batches.place(listOf(first, second)) }
+                val api = assertFailsWith<BinanceException.Rejected> { client.batches.place(listOf(first, second)) }
                 assertEquals(status, api.status)
-                assertFailsWith<BinanceException.Api> { client.batches.modify(changes) }
-                assertFailsWith<BinanceException.Api> { client.batches.cancel(btc, listOf(OrderRef.Exchange(42))) }
+                assertFailsWith<BinanceException.Rejected> { client.batches.modify(changes) }
+                assertFailsWith<BinanceException.Rejected> { client.batches.cancel(btc, listOf(OrderRef.Exchange(42))) }
                 assertEquals(listOf("POST", "PUT", "DELETE"), calls.map { it.verb }, "Unexpected replay for HTTP $status")
             }
         }
     }
 
-    private data class Call(val verb: String, val path: String, val query: String, val key: String?)
+    private data class Call(
+        val verb: String, val path: String, val query: String, val form: String,
+        val key: String?, val contentType: String?,
+    )
 
     private suspend fun withServer(
         status: Int,
-        test: suspend (BinanceFutures, ConcurrentLinkedQueue<Call>) -> Unit,
+        test: suspend (FuturesApi, ConcurrentLinkedQueue<Call>) -> Unit,
     ) {
         val calls = ConcurrentLinkedQueue<Call>()
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
@@ -70,7 +80,12 @@ class BatchTransportTest {
             exchange.use {
                 val url = it.requestURI
                 val verb = it.requestMethod
-                calls += Call(verb, url.path, url.rawQuery.orEmpty(), it.requestHeaders.getFirst("X-MBX-APIKEY"))
+                val form = it.requestBody.readBytes().decodeToString()
+                val query = url.rawQuery.orEmpty()
+                calls += Call(
+                    verb, url.path, query, form, it.requestHeaders.getFirst("X-MBX-APIKEY"),
+                    it.requestHeaders.getFirst("Content-Type"),
+                )
                 if (status == 307) it.responseHeaders.add("Location", "$local/redirect")
                 if (status != 200) it.responseHeaders.add("Retry-After", "0")
                 val body = when {
@@ -89,12 +104,12 @@ class BatchTransportTest {
                 override suspend fun execute(request: Request): Reply {
                     val path = request.url.removePrefix("https://demo-fapi.binance.com")
                     require(path.startsWith("/fapi/"))
-                    return delegate.execute(Request(request.verb, local + path, request.key))
+                    return delegate.execute(Request(request.verb, local + path, request.key, request.headers, request.body))
                 }
                 override fun socket(url: String): Flow<String> = error("No sockets expected")
                 override fun close() = delegate.close()
             }
-            BinanceFutures(demo(), wire).use { test(it, calls) }
+            BinanceClient(demo(), wire).use { test(it.usdFutures, calls) }
         } finally {
             server.stop(0)
         }

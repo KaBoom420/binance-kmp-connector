@@ -1,6 +1,25 @@
 package io.github.kaboom420.binance
 
 /**
+ * HTTP method selected by the route catalogue. Callers cannot override it.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/general-info) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/general-info)
+ */
+public enum class Verb {
+    /** Retrieve data or request a private history export. */
+    GET,
+
+    /** Create a resource or submit a command. */
+    POST,
+
+    /** Update a resource, including an active user-data session. */
+    PUT,
+
+    /** Cancel orders or end the current user-data session. */
+    DELETE,
+}
+
+/**
  * Communication pattern used for an [ApiOperation].
  *
  * Binance documentation · [API reference](https://developers.binance.com/en/docs/catalog)

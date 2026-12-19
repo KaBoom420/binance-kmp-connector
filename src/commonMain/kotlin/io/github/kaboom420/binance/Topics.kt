@@ -1,13 +1,18 @@
 package io.github.kaboom420.binance
 
 import kotlin.uuid.Uuid
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -93,6 +98,18 @@ internal fun topic(operation: ApiOperation, values: JsonObject): StreamTopic {
 private enum class Delivery { COMBINED, SUBSCRIBE, SAPI }
 private data class Destination(val base: String, val delivery: Delivery, val security: ApiSecurity)
 
+internal fun ApiConfig.futuresBase(product: BinanceProduct, group: String): String {
+    val prefix = if (environment == Environment.DEMO) "demo-" else ""
+    return when (product) {
+        BinanceProduct.USD_FUTURES -> {
+            check(group == "public" || group == "market" || group == "private")
+            "wss://${prefix}fstream.binance.com/$group"
+        }
+        BinanceProduct.COIN_FUTURES -> "wss://${prefix}dstream.binance.com"
+        else -> error("Expected a Futures product")
+    }
+}
+
 private fun destination(config: ApiConfig, op: ApiOperation): Destination {
     op.checkRegistration(ApiSurface.STREAM)
     val demo = config.environment == Environment.DEMO
@@ -104,11 +121,8 @@ private fun destination(config: ApiConfig, op: ApiOperation): Destination {
     }
     val base = when (op.product) {
         BinanceProduct.SPOT -> "wss://${prefix}stream.binance.com:9443"
-        BinanceProduct.USD_FUTURES, BinanceProduct.OPTIONS -> {
-            check(op.group == "public" || op.group == "market")
-            "wss://${prefix}fstream.binance.com/${op.group}"
-        }
-        BinanceProduct.COIN_FUTURES -> "wss://${prefix}dstream.binance.com"
+        BinanceProduct.USD_FUTURES, BinanceProduct.COIN_FUTURES -> config.futuresBase(op.product, op.group)
+        BinanceProduct.OPTIONS -> config.futuresBase(BinanceProduct.USD_FUTURES, op.group)
         BinanceProduct.STOCKS, BinanceProduct.STOCK_OPTIONS -> "wss://nbstream.binance.com/equity"
         BinanceProduct.ALPHA -> return Destination(
             "wss://nbstream.binance.com/w3w/wsa/stream", Delivery.SUBSCRIBE, op.security,
@@ -117,6 +131,33 @@ private fun destination(config: ApiConfig, op: ApiOperation): Destination {
         else -> throw IllegalArgumentException("Unregistered WebSocket product")
     }
     return Destination(base, Delivery.COMBINED, op.security)
+}
+
+// Single typed feeds use the direct endpoint to avoid a combined envelope on every tick.
+// Both forms resolve the registered topic, destination and client lifetime in this file.
+internal fun BinanceClient.singleTopic(topic: StreamTopic): Flow<JsonElement> {
+    val route = destination(config, topic.operation)
+    check(route.delivery == Delivery.COMBINED && route.security == ApiSecurity.PUBLIC)
+    return frames("${route.base}/ws/${topic.wire.replace("+", "%2B")}")
+}
+
+internal fun BinanceClient.frames(url: String): Flow<JsonElement> = flow {
+    ensureOpen()
+    val upstream = flow { emitAll(transport.socket(url)) }.catch { failure ->
+        when (failure) {
+            is CancellationException, is BinanceException -> throw failure
+            is Exception -> throw BinanceException.Transport()
+            else -> throw failure
+        }
+    }
+    emitAll(upstream.map(::framePayload))
+}
+
+private fun framePayload(text: String): JsonElement = decode {
+    val data = parsePayload(text)
+    val code = ((data as? JsonObject)?.get("code") as? JsonPrimitive)?.intOrNull
+    if (code != null) throw BinanceException.Protocol(code)
+    data
 }
 
 internal fun marketStream(client: BinanceClient, topics: List<StreamTopic>): Flow<TopicEvent> {
@@ -144,29 +185,34 @@ private fun streamGroup(
     client: BinanceClient,
     route: Destination,
     names: Map<String, StreamTopic>,
-): Flow<TopicEvent> = flow {
-    client.ensureOpen()
-    val subscribe = route.delivery == Delivery.SUBSCRIBE
-    val url = if (subscribe) route.base else {
-        val joined = names.keys.joinToString("/") { it.replace("+", "%2B") }
-        "${route.base}/stream?streams=$joined"
-    }
-    socketIo { client.transport.connect(url) }.use { socket ->
-        if (subscribe) socketIo { socket.send(subscription("SUBSCRIBE", names.keys, 1)) }
-        while (true) {
-            currentCoroutineContext().ensureActive()
-            val text = socketIo { socket.receive() }
-            val envelope = decode { parsePayload(text).jsonObject }
-            if (subscribe && acknowledgement(envelope, 1)) continue
-            val event = decode {
-                val name = envelope.getValue("stream").jsonPrimitive.content
-                val source = names.getValue(name)
-                val data = envelope.getValue("data")
-                require(data !is JsonPrimitive)
-                TopicEvent(source, data)
+): Flow<TopicEvent> {
+    val frames = if (route.delivery == Delivery.SUBSCRIBE) {
+        flow {
+            client.ensureOpen()
+            socketIo { client.transport.connect(route.base) }.use { socket ->
+                socketIo { socket.send(subscription("SUBSCRIBE", names.keys, 1)) }
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val envelope = decode { framePayload(socketIo { socket.receive() }).jsonObject }
+                    if (!acknowledgement(envelope, 1)) emit(envelope)
+                }
             }
-            emit(event)
         }
+    } else {
+        val joined = names.keys.joinToString("/") { it.replace("+", "%2B") }
+        client.frames("${route.base}/stream?streams=$joined")
+    }
+    return frames.map { raw ->
+        decode {
+            val envelope = raw.jsonObject
+            val name = envelope.getValue("stream").jsonPrimitive.content
+            val source = names.getValue(name)
+            val data = envelope.getValue("data")
+            require(data !is JsonPrimitive)
+            TopicEvent(source, data)
+        }
+    }.onCompletion { cause ->
+        if (cause == null) throw BinanceException.Transport()
     }
 }
 

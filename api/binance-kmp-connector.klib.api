@@ -36,18 +36,6 @@ final enum class io.github.kaboom420.binance/ApiSurface : kotlin/Enum<io.github.
     final fun values(): kotlin/Array<io.github.kaboom420.binance/ApiSurface> // io.github.kaboom420.binance/ApiSurface.values|values#static(){}[0]
 }
 
-final enum class io.github.kaboom420.binance/Authentication : kotlin/Enum<io.github.kaboom420.binance/Authentication> { // io.github.kaboom420.binance/Authentication|null[0]
-    enum entry API_KEY // io.github.kaboom420.binance/Authentication.API_KEY|null[0]
-    enum entry PUBLIC // io.github.kaboom420.binance/Authentication.PUBLIC|null[0]
-    enum entry SIGNED // io.github.kaboom420.binance/Authentication.SIGNED|null[0]
-
-    final val entries // io.github.kaboom420.binance/Authentication.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Authentication> // io.github.kaboom420.binance/Authentication.entries.<get-entries>|<get-entries>#static(){}[0]
-
-    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Authentication // io.github.kaboom420.binance/Authentication.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<io.github.kaboom420.binance/Authentication> // io.github.kaboom420.binance/Authentication.values|values#static(){}[0]
-}
-
 final enum class io.github.kaboom420.binance/BinanceProduct : kotlin/Enum<io.github.kaboom420.binance/BinanceProduct> { // io.github.kaboom420.binance/BinanceProduct|null[0]
     enum entry ALGO // io.github.kaboom420.binance/BinanceProduct.ALGO|null[0]
     enum entry ALPHA // io.github.kaboom420.binance/BinanceProduct.ALPHA|null[0]
@@ -108,18 +96,6 @@ final enum class io.github.kaboom420.binance/BookIssue : kotlin/Enum<io.github.k
     final fun values(): kotlin/Array<io.github.kaboom420.binance/BookIssue> // io.github.kaboom420.binance/BookIssue.values|values#static(){}[0]
 }
 
-final enum class io.github.kaboom420.binance/ContractType : kotlin/Enum<io.github.kaboom420.binance/ContractType> { // io.github.kaboom420.binance/ContractType|null[0]
-    enum entry CURRENT_QUARTER // io.github.kaboom420.binance/ContractType.CURRENT_QUARTER|null[0]
-    enum entry NEXT_QUARTER // io.github.kaboom420.binance/ContractType.NEXT_QUARTER|null[0]
-    enum entry PERPETUAL // io.github.kaboom420.binance/ContractType.PERPETUAL|null[0]
-
-    final val entries // io.github.kaboom420.binance/ContractType.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/ContractType> // io.github.kaboom420.binance/ContractType.entries.<get-entries>|<get-entries>#static(){}[0]
-
-    final fun valueOf(kotlin/String): io.github.kaboom420.binance/ContractType // io.github.kaboom420.binance/ContractType.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<io.github.kaboom420.binance/ContractType> // io.github.kaboom420.binance/ContractType.values|values#static(){}[0]
-}
-
 final enum class io.github.kaboom420.binance/DepthSpeed : kotlin/Enum<io.github.kaboom420.binance/DepthSpeed> { // io.github.kaboom420.binance/DepthSpeed|null[0]
     enum entry MS_100 // io.github.kaboom420.binance/DepthSpeed.MS_100|null[0]
     enum entry MS_250 // io.github.kaboom420.binance/DepthSpeed.MS_250|null[0]
@@ -130,119 +106,6 @@ final enum class io.github.kaboom420.binance/DepthSpeed : kotlin/Enum<io.github.
 
     final fun valueOf(kotlin/String): io.github.kaboom420.binance/DepthSpeed // io.github.kaboom420.binance/DepthSpeed.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<io.github.kaboom420.binance/DepthSpeed> // io.github.kaboom420.binance/DepthSpeed.values|values#static(){}[0]
-}
-
-final enum class io.github.kaboom420.binance/Endpoint : kotlin/Enum<io.github.kaboom420.binance/Endpoint> { // io.github.kaboom420.binance/Endpoint|null[0]
-    enum entry ACCEPT_QUOTE // io.github.kaboom420.binance/Endpoint.ACCEPT_QUOTE|null[0]
-    enum entry ACCOUNT // io.github.kaboom420.binance/Endpoint.ACCOUNT|null[0]
-    enum entry ACCOUNT_CONFIG // io.github.kaboom420.binance/Endpoint.ACCOUNT_CONFIG|null[0]
-    enum entry ACCOUNT_V2 // io.github.kaboom420.binance/Endpoint.ACCOUNT_V2|null[0]
-    enum entry ADL_QUANTILE // io.github.kaboom420.binance/Endpoint.ADL_QUANTILE|null[0]
-    enum entry ADL_RISK // io.github.kaboom420.binance/Endpoint.ADL_RISK|null[0]
-    enum entry AGGREGATE_TRADES // io.github.kaboom420.binance/Endpoint.AGGREGATE_TRADES|null[0]
-    enum entry ALGO_ORDER // io.github.kaboom420.binance/Endpoint.ALGO_ORDER|null[0]
-    enum entry ALL_ALGO_ORDERS // io.github.kaboom420.binance/Endpoint.ALL_ALGO_ORDERS|null[0]
-    enum entry ALL_ORDERS // io.github.kaboom420.binance/Endpoint.ALL_ORDERS|null[0]
-    enum entry AMENDMENT_HISTORY // io.github.kaboom420.binance/Endpoint.AMENDMENT_HISTORY|null[0]
-    enum entry ASSET_INDEX // io.github.kaboom420.binance/Endpoint.ASSET_INDEX|null[0]
-    enum entry BALANCE // io.github.kaboom420.binance/Endpoint.BALANCE|null[0]
-    enum entry BALANCE_V2 // io.github.kaboom420.binance/Endpoint.BALANCE_V2|null[0]
-    enum entry BASIS // io.github.kaboom420.binance/Endpoint.BASIS|null[0]
-    enum entry BOOK_TICKER // io.github.kaboom420.binance/Endpoint.BOOK_TICKER|null[0]
-    enum entry CANCEL_ALGO_ORDER // io.github.kaboom420.binance/Endpoint.CANCEL_ALGO_ORDER|null[0]
-    enum entry CANCEL_ALL // io.github.kaboom420.binance/Endpoint.CANCEL_ALL|null[0]
-    enum entry CANCEL_ALL_ALGO_ORDERS // io.github.kaboom420.binance/Endpoint.CANCEL_ALL_ALGO_ORDERS|null[0]
-    enum entry CANCEL_BATCH // io.github.kaboom420.binance/Endpoint.CANCEL_BATCH|null[0]
-    enum entry CANCEL_ORDER // io.github.kaboom420.binance/Endpoint.CANCEL_ORDER|null[0]
-    enum entry CHANGE_FEE_BURN // io.github.kaboom420.binance/Endpoint.CHANGE_FEE_BURN|null[0]
-    enum entry CHANGE_LEVERAGE // io.github.kaboom420.binance/Endpoint.CHANGE_LEVERAGE|null[0]
-    enum entry CHANGE_MARGIN_TYPE // io.github.kaboom420.binance/Endpoint.CHANGE_MARGIN_TYPE|null[0]
-    enum entry CHANGE_MULTI_ASSETS_MODE // io.github.kaboom420.binance/Endpoint.CHANGE_MULTI_ASSETS_MODE|null[0]
-    enum entry CHANGE_POSITION_MARGIN // io.github.kaboom420.binance/Endpoint.CHANGE_POSITION_MARGIN|null[0]
-    enum entry CHANGE_POSITION_MODE // io.github.kaboom420.binance/Endpoint.CHANGE_POSITION_MODE|null[0]
-    enum entry CLOSE_USER_STREAM // io.github.kaboom420.binance/Endpoint.CLOSE_USER_STREAM|null[0]
-    enum entry COMMISSION_RATE // io.github.kaboom420.binance/Endpoint.COMMISSION_RATE|null[0]
-    enum entry COMPOSITE_INDEX // io.github.kaboom420.binance/Endpoint.COMPOSITE_INDEX|null[0]
-    enum entry CONTINUOUS_KLINES // io.github.kaboom420.binance/Endpoint.CONTINUOUS_KLINES|null[0]
-    enum entry CONVERT_PAIRS // io.github.kaboom420.binance/Endpoint.CONVERT_PAIRS|null[0]
-    enum entry CONVERT_QUOTE // io.github.kaboom420.binance/Endpoint.CONVERT_QUOTE|null[0]
-    enum entry CONVERT_STATUS // io.github.kaboom420.binance/Endpoint.CONVERT_STATUS|null[0]
-    enum entry COUNTDOWN_CANCEL_ALL // io.github.kaboom420.binance/Endpoint.COUNTDOWN_CANCEL_ALL|null[0]
-    enum entry DELIVERY_PRICE // io.github.kaboom420.binance/Endpoint.DELIVERY_PRICE|null[0]
-    enum entry DEPTH // io.github.kaboom420.binance/Endpoint.DEPTH|null[0]
-    enum entry EXCHANGE_INFO // io.github.kaboom420.binance/Endpoint.EXCHANGE_INFO|null[0]
-    enum entry FEE_BURN // io.github.kaboom420.binance/Endpoint.FEE_BURN|null[0]
-    enum entry FORCE_ORDERS // io.github.kaboom420.binance/Endpoint.FORCE_ORDERS|null[0]
-    enum entry FUNDING_INFO // io.github.kaboom420.binance/Endpoint.FUNDING_INFO|null[0]
-    enum entry FUNDING_RATE // io.github.kaboom420.binance/Endpoint.FUNDING_RATE|null[0]
-    enum entry GLOBAL_ACCOUNT_RATIO // io.github.kaboom420.binance/Endpoint.GLOBAL_ACCOUNT_RATIO|null[0]
-    enum entry HISTORICAL_TRADES // io.github.kaboom420.binance/Endpoint.HISTORICAL_TRADES|null[0]
-    enum entry INCOME // io.github.kaboom420.binance/Endpoint.INCOME|null[0]
-    enum entry INCOME_EXPORT // io.github.kaboom420.binance/Endpoint.INCOME_EXPORT|null[0]
-    enum entry INDEX_CONSTITUENTS // io.github.kaboom420.binance/Endpoint.INDEX_CONSTITUENTS|null[0]
-    enum entry INDEX_PRICE_KLINES // io.github.kaboom420.binance/Endpoint.INDEX_PRICE_KLINES|null[0]
-    enum entry INSURANCE_BALANCE // io.github.kaboom420.binance/Endpoint.INSURANCE_BALANCE|null[0]
-    enum entry KEEP_USER_STREAM // io.github.kaboom420.binance/Endpoint.KEEP_USER_STREAM|null[0]
-    enum entry KLINES // io.github.kaboom420.binance/Endpoint.KLINES|null[0]
-    enum entry LEVERAGE_BRACKETS // io.github.kaboom420.binance/Endpoint.LEVERAGE_BRACKETS|null[0]
-    enum entry MARK_PRICE // io.github.kaboom420.binance/Endpoint.MARK_PRICE|null[0]
-    enum entry MARK_PRICE_KLINES // io.github.kaboom420.binance/Endpoint.MARK_PRICE_KLINES|null[0]
-    enum entry MODIFY_BATCH // io.github.kaboom420.binance/Endpoint.MODIFY_BATCH|null[0]
-    enum entry MODIFY_ORDER // io.github.kaboom420.binance/Endpoint.MODIFY_ORDER|null[0]
-    enum entry MULTI_ASSETS_MODE // io.github.kaboom420.binance/Endpoint.MULTI_ASSETS_MODE|null[0]
-    enum entry NEW_ALGO_ORDER // io.github.kaboom420.binance/Endpoint.NEW_ALGO_ORDER|null[0]
-    enum entry NEW_BATCH // io.github.kaboom420.binance/Endpoint.NEW_BATCH|null[0]
-    enum entry NEW_ORDER // io.github.kaboom420.binance/Endpoint.NEW_ORDER|null[0]
-    enum entry OPEN_ALGO_ORDERS // io.github.kaboom420.binance/Endpoint.OPEN_ALGO_ORDERS|null[0]
-    enum entry OPEN_INTEREST // io.github.kaboom420.binance/Endpoint.OPEN_INTEREST|null[0]
-    enum entry OPEN_INTEREST_HISTORY // io.github.kaboom420.binance/Endpoint.OPEN_INTEREST_HISTORY|null[0]
-    enum entry OPEN_ORDER // io.github.kaboom420.binance/Endpoint.OPEN_ORDER|null[0]
-    enum entry OPEN_ORDERS // io.github.kaboom420.binance/Endpoint.OPEN_ORDERS|null[0]
-    enum entry ORDER // io.github.kaboom420.binance/Endpoint.ORDER|null[0]
-    enum entry ORDERS_EXPORT // io.github.kaboom420.binance/Endpoint.ORDERS_EXPORT|null[0]
-    enum entry ORDER_RATE_LIMIT // io.github.kaboom420.binance/Endpoint.ORDER_RATE_LIMIT|null[0]
-    enum entry PAIR_LEVERAGE_BRACKETS // io.github.kaboom420.binance/Endpoint.PAIR_LEVERAGE_BRACKETS|null[0]
-    enum entry PING // io.github.kaboom420.binance/Endpoint.PING|null[0]
-    enum entry PORTFOLIO_MARGIN_ACCOUNT // io.github.kaboom420.binance/Endpoint.PORTFOLIO_MARGIN_ACCOUNT|null[0]
-    enum entry POSITIONS // io.github.kaboom420.binance/Endpoint.POSITIONS|null[0]
-    enum entry POSITIONS_V2 // io.github.kaboom420.binance/Endpoint.POSITIONS_V2|null[0]
-    enum entry POSITION_MARGIN_HISTORY // io.github.kaboom420.binance/Endpoint.POSITION_MARGIN_HISTORY|null[0]
-    enum entry POSITION_MODE // io.github.kaboom420.binance/Endpoint.POSITION_MODE|null[0]
-    enum entry PREMIUM_INDEX_KLINES // io.github.kaboom420.binance/Endpoint.PREMIUM_INDEX_KLINES|null[0]
-    enum entry RECENT_TRADES // io.github.kaboom420.binance/Endpoint.RECENT_TRADES|null[0]
-    enum entry REQUEST_INCOME_EXPORT // io.github.kaboom420.binance/Endpoint.REQUEST_INCOME_EXPORT|null[0]
-    enum entry REQUEST_ORDERS_EXPORT // io.github.kaboom420.binance/Endpoint.REQUEST_ORDERS_EXPORT|null[0]
-    enum entry REQUEST_TRADES_EXPORT // io.github.kaboom420.binance/Endpoint.REQUEST_TRADES_EXPORT|null[0]
-    enum entry RPI_DEPTH // io.github.kaboom420.binance/Endpoint.RPI_DEPTH|null[0]
-    enum entry START_USER_STREAM // io.github.kaboom420.binance/Endpoint.START_USER_STREAM|null[0]
-    enum entry SYMBOL_CONFIG // io.github.kaboom420.binance/Endpoint.SYMBOL_CONFIG|null[0]
-    enum entry TAKER_VOLUME // io.github.kaboom420.binance/Endpoint.TAKER_VOLUME|null[0]
-    enum entry TEST_ORDER // io.github.kaboom420.binance/Endpoint.TEST_ORDER|null[0]
-    enum entry TICKER_24H // io.github.kaboom420.binance/Endpoint.TICKER_24H|null[0]
-    enum entry TICKER_PRICE // io.github.kaboom420.binance/Endpoint.TICKER_PRICE|null[0]
-    enum entry TICKER_PRICE_V1 // io.github.kaboom420.binance/Endpoint.TICKER_PRICE_V1|null[0]
-    enum entry TIME // io.github.kaboom420.binance/Endpoint.TIME|null[0]
-    enum entry TOP_ACCOUNT_RATIO // io.github.kaboom420.binance/Endpoint.TOP_ACCOUNT_RATIO|null[0]
-    enum entry TOP_POSITION_RATIO // io.github.kaboom420.binance/Endpoint.TOP_POSITION_RATIO|null[0]
-    enum entry TRADES_EXPORT // io.github.kaboom420.binance/Endpoint.TRADES_EXPORT|null[0]
-    enum entry TRADING_SCHEDULE // io.github.kaboom420.binance/Endpoint.TRADING_SCHEDULE|null[0]
-    enum entry TRADING_STATUS // io.github.kaboom420.binance/Endpoint.TRADING_STATUS|null[0]
-    enum entry USER_TRADES // io.github.kaboom420.binance/Endpoint.USER_TRADES|null[0]
-
-    final val authentication // io.github.kaboom420.binance/Endpoint.authentication|{}authentication[0]
-        final fun <get-authentication>(): io.github.kaboom420.binance/Authentication // io.github.kaboom420.binance/Endpoint.authentication.<get-authentication>|<get-authentication>(){}[0]
-    final val demoOnly // io.github.kaboom420.binance/Endpoint.demoOnly|{}demoOnly[0]
-        final fun <get-demoOnly>(): kotlin/Boolean // io.github.kaboom420.binance/Endpoint.demoOnly.<get-demoOnly>|<get-demoOnly>(){}[0]
-    final val entries // io.github.kaboom420.binance/Endpoint.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Endpoint> // io.github.kaboom420.binance/Endpoint.entries.<get-entries>|<get-entries>#static(){}[0]
-    final val productionPermission // io.github.kaboom420.binance/Endpoint.productionPermission|{}productionPermission[0]
-        final fun <get-productionPermission>(): io.github.kaboom420.binance/ProductionPermission? // io.github.kaboom420.binance/Endpoint.productionPermission.<get-productionPermission>|<get-productionPermission>(){}[0]
-    final val verb // io.github.kaboom420.binance/Endpoint.verb|{}verb[0]
-        final fun <get-verb>(): io.github.kaboom420.binance/Verb // io.github.kaboom420.binance/Endpoint.verb.<get-verb>|<get-verb>(){}[0]
-
-    final fun path(io.github.kaboom420.binance/Product): kotlin/String? // io.github.kaboom420.binance/Endpoint.path|path(io.github.kaboom420.binance.Product){}[0]
-    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Endpoint // io.github.kaboom420.binance/Endpoint.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<io.github.kaboom420.binance/Endpoint> // io.github.kaboom420.binance/Endpoint.values|values#static(){}[0]
 }
 
 final enum class io.github.kaboom420.binance/Environment : kotlin/Enum<io.github.kaboom420.binance/Environment> { // io.github.kaboom420.binance/Environment|null[0]
@@ -303,17 +166,6 @@ final enum class io.github.kaboom420.binance/PriceSpeed : kotlin/Enum<io.github.
 
     final fun valueOf(kotlin/String): io.github.kaboom420.binance/PriceSpeed // io.github.kaboom420.binance/PriceSpeed.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<io.github.kaboom420.binance/PriceSpeed> // io.github.kaboom420.binance/PriceSpeed.values|values#static(){}[0]
-}
-
-final enum class io.github.kaboom420.binance/Product : kotlin/Enum<io.github.kaboom420.binance/Product> { // io.github.kaboom420.binance/Product|null[0]
-    enum entry COIN_M // io.github.kaboom420.binance/Product.COIN_M|null[0]
-    enum entry USD_M // io.github.kaboom420.binance/Product.USD_M|null[0]
-
-    final val entries // io.github.kaboom420.binance/Product.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Product> // io.github.kaboom420.binance/Product.entries.<get-entries>|<get-entries>#static(){}[0]
-
-    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Product // io.github.kaboom420.binance/Product.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<io.github.kaboom420.binance/Product> // io.github.kaboom420.binance/Product.values|values#static(){}[0]
 }
 
 final enum class io.github.kaboom420.binance/ProductionPermission : kotlin/Enum<io.github.kaboom420.binance/ProductionPermission> { // io.github.kaboom420.binance/ProductionPermission|null[0]
@@ -864,56 +716,13 @@ final class io.github.kaboom420.binance/BinanceClient : kotlin/AutoCloseable { /
         final fun <get-wallet>(): io.github.kaboom420.binance/WalletApi // io.github.kaboom420.binance/BinanceClient.wallet.<get-wallet>|<get-wallet>(){}[0]
 
     final fun close() // io.github.kaboom420.binance/BinanceClient.close|close(){}[0]
+    final fun futures(io.github.kaboom420.binance/BinanceProduct): io.github.kaboom420.binance/FuturesApi // io.github.kaboom420.binance/BinanceClient.futures|futures(io.github.kaboom420.binance.BinanceProduct){}[0]
     final fun stream(io.github.kaboom420.binance/StreamTopic, kotlin/Array<out io.github.kaboom420.binance/StreamTopic>...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/TopicEvent> // io.github.kaboom420.binance/BinanceClient.stream|stream(io.github.kaboom420.binance.StreamTopic;kotlin.Array<out|io.github.kaboom420.binance.StreamTopic>...){}[0]
     final suspend fun request(io.github.kaboom420.binance/ApiOperation, kotlinx.serialization.json/JsonObject = ...): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/BinanceClient.request|request(io.github.kaboom420.binance.ApiOperation;kotlinx.serialization.json.JsonObject){}[0]
 
     final object Companion { // io.github.kaboom420.binance/BinanceClient.Companion|null[0]
         final fun demo(io.github.kaboom420.binance/Credentials? = ...): io.github.kaboom420.binance/BinanceClient // io.github.kaboom420.binance/BinanceClient.Companion.demo|demo(io.github.kaboom420.binance.Credentials?){}[0]
         final fun liveTrading(io.github.kaboom420.binance/Credentials): io.github.kaboom420.binance/BinanceClient // io.github.kaboom420.binance/BinanceClient.Companion.liveTrading|liveTrading(io.github.kaboom420.binance.Credentials){}[0]
-    }
-}
-
-final class io.github.kaboom420.binance/BinanceConfig { // io.github.kaboom420.binance/BinanceConfig|null[0]
-    constructor <init>(io.github.kaboom420.binance/Product = ..., io.github.kaboom420.binance/Environment = ..., io.github.kaboom420.binance/Credentials? = ..., kotlin.time/Duration = ..., kotlin.time/Clock = ...) // io.github.kaboom420.binance/BinanceConfig.<init>|<init>(io.github.kaboom420.binance.Product;io.github.kaboom420.binance.Environment;io.github.kaboom420.binance.Credentials?;kotlin.time.Duration;kotlin.time.Clock){}[0]
-
-    final val clock // io.github.kaboom420.binance/BinanceConfig.clock|{}clock[0]
-        final fun <get-clock>(): kotlin.time/Clock // io.github.kaboom420.binance/BinanceConfig.clock.<get-clock>|<get-clock>(){}[0]
-    final val credentials // io.github.kaboom420.binance/BinanceConfig.credentials|{}credentials[0]
-        final fun <get-credentials>(): io.github.kaboom420.binance/Credentials? // io.github.kaboom420.binance/BinanceConfig.credentials.<get-credentials>|<get-credentials>(){}[0]
-    final val environment // io.github.kaboom420.binance/BinanceConfig.environment|{}environment[0]
-        final fun <get-environment>(): io.github.kaboom420.binance/Environment // io.github.kaboom420.binance/BinanceConfig.environment.<get-environment>|<get-environment>(){}[0]
-    final val product // io.github.kaboom420.binance/BinanceConfig.product|{}product[0]
-        final fun <get-product>(): io.github.kaboom420.binance/Product // io.github.kaboom420.binance/BinanceConfig.product.<get-product>|<get-product>(){}[0]
-    final val productionAccess // io.github.kaboom420.binance/BinanceConfig.productionAccess|{}productionAccess[0]
-        final fun <get-productionAccess>(): io.github.kaboom420.binance/ProductionAccess // io.github.kaboom420.binance/BinanceConfig.productionAccess.<get-productionAccess>|<get-productionAccess>(){}[0]
-    final val receiveWindow // io.github.kaboom420.binance/BinanceConfig.receiveWindow|{}receiveWindow[0]
-        final fun <get-receiveWindow>(): kotlin.time/Duration // io.github.kaboom420.binance/BinanceConfig.receiveWindow.<get-receiveWindow>|<get-receiveWindow>(){}[0]
-
-    final fun withProductionAccess(io.github.kaboom420.binance/ProductionAccess): io.github.kaboom420.binance/BinanceConfig // io.github.kaboom420.binance/BinanceConfig.withProductionAccess|withProductionAccess(io.github.kaboom420.binance.ProductionAccess){}[0]
-}
-
-final class io.github.kaboom420.binance/BinanceFutures : kotlin/AutoCloseable { // io.github.kaboom420.binance/BinanceFutures|null[0]
-    constructor <init>(io.github.kaboom420.binance/BinanceConfig = ...) // io.github.kaboom420.binance/BinanceFutures.<init>|<init>(io.github.kaboom420.binance.BinanceConfig){}[0]
-
-    final val account // io.github.kaboom420.binance/BinanceFutures.account|{}account[0]
-        final fun <get-account>(): io.github.kaboom420.binance/Account // io.github.kaboom420.binance/BinanceFutures.account.<get-account>|<get-account>(){}[0]
-    final val batches // io.github.kaboom420.binance/BinanceFutures.batches|{}batches[0]
-        final fun <get-batches>(): io.github.kaboom420.binance/BatchOrders // io.github.kaboom420.binance/BinanceFutures.batches.<get-batches>|<get-batches>(){}[0]
-    final val environment // io.github.kaboom420.binance/BinanceFutures.environment|{}environment[0]
-        final fun <get-environment>(): io.github.kaboom420.binance/Environment // io.github.kaboom420.binance/BinanceFutures.environment.<get-environment>|<get-environment>(){}[0]
-    final val liveTradingEnabled // io.github.kaboom420.binance/BinanceFutures.liveTradingEnabled|{}liveTradingEnabled[0]
-        final fun <get-liveTradingEnabled>(): kotlin/Boolean // io.github.kaboom420.binance/BinanceFutures.liveTradingEnabled.<get-liveTradingEnabled>|<get-liveTradingEnabled>(){}[0]
-    final val market // io.github.kaboom420.binance/BinanceFutures.market|{}market[0]
-        final fun <get-market>(): io.github.kaboom420.binance/MarketData // io.github.kaboom420.binance/BinanceFutures.market.<get-market>|<get-market>(){}[0]
-    final val streams // io.github.kaboom420.binance/BinanceFutures.streams|{}streams[0]
-        final fun <get-streams>(): io.github.kaboom420.binance/FuturesStreams // io.github.kaboom420.binance/BinanceFutures.streams.<get-streams>|<get-streams>(){}[0]
-
-    final fun close() // io.github.kaboom420.binance/BinanceFutures.close|close(){}[0]
-    final suspend fun request(io.github.kaboom420.binance/Endpoint, kotlin.collections/Map<kotlin/String, kotlin/String> = ...): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/BinanceFutures.request|request(io.github.kaboom420.binance.Endpoint;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
-
-    final object Companion { // io.github.kaboom420.binance/BinanceFutures.Companion|null[0]
-        final fun demo(io.github.kaboom420.binance/Credentials? = ..., io.github.kaboom420.binance/Product = ...): io.github.kaboom420.binance/BinanceFutures // io.github.kaboom420.binance/BinanceFutures.Companion.demo|demo(io.github.kaboom420.binance.Credentials?;io.github.kaboom420.binance.Product){}[0]
-        final fun liveTrading(io.github.kaboom420.binance/Credentials, io.github.kaboom420.binance/Product = ...): io.github.kaboom420.binance/BinanceFutures // io.github.kaboom420.binance/BinanceFutures.Companion.liveTrading|liveTrading(io.github.kaboom420.binance.Credentials;io.github.kaboom420.binance.Product){}[0]
     }
 }
 
@@ -1078,7 +887,10 @@ final class io.github.kaboom420.binance/CandleUpdate { // io.github.kaboom420.bi
     final fun toString(): kotlin/String // io.github.kaboom420.binance/CandleUpdate.toString|toString(){}[0]
 }
 
-final class io.github.kaboom420.binance/CoinFuturesApi { // io.github.kaboom420.binance/CoinFuturesApi|null[0]
+final class io.github.kaboom420.binance/CoinFuturesApi : io.github.kaboom420.binance/FuturesApi { // io.github.kaboom420.binance/CoinFuturesApi|null[0]
+    final val channels // io.github.kaboom420.binance/CoinFuturesApi.channels|{}channels[0]
+        final fun <get-channels>(): io.github.kaboom420.binance/CoinFuturesChannels // io.github.kaboom420.binance/CoinFuturesApi.channels.<get-channels>|<get-channels>(){}[0]
+
     final suspend fun <#A1: kotlin/Any?> withWebSocket(kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/CoinFuturesSocket, #A1>): #A1 // io.github.kaboom420.binance/CoinFuturesApi.withWebSocket|withWebSocket(kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.CoinFuturesSocket,0:0>){0§<kotlin.Any?>}[0]
     final suspend fun accountInformation(): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/CoinFuturesApi.accountInformation|accountInformation(){}[0]
     final suspend fun accountTradeList(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/Int? = ...): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/CoinFuturesApi.accountTradeList|accountTradeList(kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Long?;kotlin.Long?;kotlin.Long?;kotlin.Int?){}[0]
@@ -1448,9 +1260,7 @@ final class io.github.kaboom420.binance/FuturesStreams { // io.github.kaboom420.
     final fun aggregateTrades(io.github.kaboom420.binance/Symbol): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/AggregateTrade> // io.github.kaboom420.binance/FuturesStreams.aggregateTrades|aggregateTrades(io.github.kaboom420.binance.Symbol){}[0]
     final fun bookTicker(io.github.kaboom420.binance/Symbol): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/BookTicker> // io.github.kaboom420.binance/FuturesStreams.bookTicker|bookTicker(io.github.kaboom420.binance.Symbol){}[0]
     final fun candles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Interval): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/CandleUpdate> // io.github.kaboom420.binance/FuturesStreams.candles|candles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Interval){}[0]
-    final fun combined(kotlin/Array<out io.github.kaboom420.binance/Stream>...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/StreamEvent> // io.github.kaboom420.binance/FuturesStreams.combined|combined(kotlin.Array<out|io.github.kaboom420.binance.Stream>...){}[0]
     final fun depth(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/DepthSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/DepthUpdate> // io.github.kaboom420.binance/FuturesStreams.depth|depth(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.DepthSpeed){}[0]
-    final fun events(io.github.kaboom420.binance/Stream): kotlinx.coroutines.flow/Flow<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/FuturesStreams.events|events(io.github.kaboom420.binance.Stream){}[0]
     final fun markPrice(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/PriceSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/MarkPriceUpdate> // io.github.kaboom420.binance/FuturesStreams.markPrice|markPrice(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.PriceSpeed){}[0]
     final fun userData(io.github.kaboom420.binance/ListenKey): kotlinx.coroutines.flow/Flow<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/FuturesStreams.userData|userData(io.github.kaboom420.binance.ListenKey){}[0]
 }
@@ -2485,55 +2295,6 @@ final class io.github.kaboom420.binance/StocksChannels { // io.github.kaboom420.
     final fun tradingStatusStream(kotlin/String): io.github.kaboom420.binance/StreamTopic // io.github.kaboom420.binance/StocksChannels.tradingStatusStream|tradingStatusStream(kotlin.String){}[0]
 }
 
-final class io.github.kaboom420.binance/Stream { // io.github.kaboom420.binance/Stream|null[0]
-    final val name // io.github.kaboom420.binance/Stream.name|{}name[0]
-        final fun <get-name>(): kotlin/String // io.github.kaboom420.binance/Stream.name.<get-name>|<get-name>(){}[0]
-
-    final fun toString(): kotlin/String // io.github.kaboom420.binance/Stream.toString|toString(){}[0]
-
-    final object Companion { // io.github.kaboom420.binance/Stream.Companion|null[0]
-        final fun aggregateTrades(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.aggregateTrades|aggregateTrades(io.github.kaboom420.binance.Symbol){}[0]
-        final fun allBookTickers(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allBookTickers|allBookTickers(){}[0]
-        final fun allLiquidations(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allLiquidations|allLiquidations(){}[0]
-        final fun allMarkPrices(io.github.kaboom420.binance/PriceSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allMarkPrices|allMarkPrices(io.github.kaboom420.binance.PriceSpeed){}[0]
-        final fun allMiniTickers(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allMiniTickers|allMiniTickers(){}[0]
-        final fun allTickers(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allTickers|allTickers(){}[0]
-        final fun assetIndexes(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.assetIndexes|assetIndexes(){}[0]
-        final fun bookTicker(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.bookTicker|bookTicker(io.github.kaboom420.binance.Symbol){}[0]
-        final fun candles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Interval): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.candles|candles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Interval){}[0]
-        final fun compositeIndex(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.compositeIndex|compositeIndex(io.github.kaboom420.binance.Symbol){}[0]
-        final fun continuousCandles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/ContractType, io.github.kaboom420.binance/Interval): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.continuousCandles|continuousCandles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.ContractType;io.github.kaboom420.binance.Interval){}[0]
-        final fun contractInfo(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.contractInfo|contractInfo(){}[0]
-        final fun depth(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/DepthSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.depth|depth(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.DepthSpeed){}[0]
-        final fun indexCandles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Interval): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.indexCandles|indexCandles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Interval){}[0]
-        final fun indexPrice(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/PriceSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.indexPrice|indexPrice(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.PriceSpeed){}[0]
-        final fun liquidations(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.liquidations|liquidations(io.github.kaboom420.binance.Symbol){}[0]
-        final fun markCandles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Interval): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.markCandles|markCandles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Interval){}[0]
-        final fun markPrice(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/PriceSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.markPrice|markPrice(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.PriceSpeed){}[0]
-        final fun miniTicker(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.miniTicker|miniTicker(io.github.kaboom420.binance.Symbol){}[0]
-        final fun partialDepth(io.github.kaboom420.binance/Symbol, kotlin/Int, io.github.kaboom420.binance/DepthSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.partialDepth|partialDepth(io.github.kaboom420.binance.Symbol;kotlin.Int;io.github.kaboom420.binance.DepthSpeed){}[0]
-        final fun rpiDepth(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.rpiDepth|rpiDepth(io.github.kaboom420.binance.Symbol){}[0]
-        final fun ticker(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.ticker|ticker(io.github.kaboom420.binance.Symbol){}[0]
-        final fun tradingSession(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.tradingSession|tradingSession(){}[0]
-    }
-}
-
-final class io.github.kaboom420.binance/StreamEvent { // io.github.kaboom420.binance/StreamEvent|null[0]
-    constructor <init>(kotlin/String, kotlinx.serialization.json/JsonElement) // io.github.kaboom420.binance/StreamEvent.<init>|<init>(kotlin.String;kotlinx.serialization.json.JsonElement){}[0]
-
-    final val data // io.github.kaboom420.binance/StreamEvent.data|{}data[0]
-        final fun <get-data>(): kotlinx.serialization.json/JsonElement // io.github.kaboom420.binance/StreamEvent.data.<get-data>|<get-data>(){}[0]
-    final val stream // io.github.kaboom420.binance/StreamEvent.stream|{}stream[0]
-        final fun <get-stream>(): kotlin/String // io.github.kaboom420.binance/StreamEvent.stream.<get-stream>|<get-stream>(){}[0]
-
-    final fun component1(): kotlin/String // io.github.kaboom420.binance/StreamEvent.component1|component1(){}[0]
-    final fun component2(): kotlinx.serialization.json/JsonElement // io.github.kaboom420.binance/StreamEvent.component2|component2(){}[0]
-    final fun copy(kotlin/String = ..., kotlinx.serialization.json/JsonElement = ...): io.github.kaboom420.binance/StreamEvent // io.github.kaboom420.binance/StreamEvent.copy|copy(kotlin.String;kotlinx.serialization.json.JsonElement){}[0]
-    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/StreamEvent.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/StreamEvent.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // io.github.kaboom420.binance/StreamEvent.toString|toString(){}[0]
-}
-
 final class io.github.kaboom420.binance/StreamTopic { // io.github.kaboom420.binance/StreamTopic|null[0]
     final val operation // io.github.kaboom420.binance/StreamTopic.operation|{}operation[0]
         final fun <get-operation>(): io.github.kaboom420.binance/ApiOperation // io.github.kaboom420.binance/StreamTopic.operation.<get-operation>|<get-operation>(){}[0]
@@ -2681,7 +2442,10 @@ final class io.github.kaboom420.binance/Usage { // io.github.kaboom420.binance/U
     final fun toString(): kotlin/String // io.github.kaboom420.binance/Usage.toString|toString(){}[0]
 }
 
-final class io.github.kaboom420.binance/UsdFuturesApi { // io.github.kaboom420.binance/UsdFuturesApi|null[0]
+final class io.github.kaboom420.binance/UsdFuturesApi : io.github.kaboom420.binance/FuturesApi { // io.github.kaboom420.binance/UsdFuturesApi|null[0]
+    final val channels // io.github.kaboom420.binance/UsdFuturesApi.channels|{}channels[0]
+        final fun <get-channels>(): io.github.kaboom420.binance/UsdFuturesChannels // io.github.kaboom420.binance/UsdFuturesApi.channels.<get-channels>|<get-channels>(){}[0]
+
     final suspend fun <#A1: kotlin/Any?> withWebSocket(kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/UsdFuturesSocket, #A1>): #A1 // io.github.kaboom420.binance/UsdFuturesApi.withWebSocket|withWebSocket(kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.UsdFuturesSocket,0:0>){0§<kotlin.Any?>}[0]
     final suspend fun acceptTheOfferedQuote(kotlin/String): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/UsdFuturesApi.acceptTheOfferedQuote|acceptTheOfferedQuote(kotlin.String){}[0]
     final suspend fun accountInformationV2(): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/UsdFuturesApi.accountInformationV2|accountInformationV2(){}[0]
@@ -2982,19 +2746,6 @@ sealed class io.github.kaboom420.binance/BinanceException : kotlin/Exception { /
             final fun <get-permission>(): io.github.kaboom420.binance/ProductionPermission // io.github.kaboom420.binance/BinanceException.AccessDenied.permission.<get-permission>|<get-permission>(){}[0]
     }
 
-    final class Api : io.github.kaboom420.binance/BinanceException { // io.github.kaboom420.binance/BinanceException.Api|null[0]
-        constructor <init>(kotlin/Int, kotlin/Int?, io.github.kaboom420.binance/Usage, io.github.kaboom420.binance/Endpoint) // io.github.kaboom420.binance/BinanceException.Api.<init>|<init>(kotlin.Int;kotlin.Int?;io.github.kaboom420.binance.Usage;io.github.kaboom420.binance.Endpoint){}[0]
-
-        final val code // io.github.kaboom420.binance/BinanceException.Api.code|{}code[0]
-            final fun <get-code>(): kotlin/Int? // io.github.kaboom420.binance/BinanceException.Api.code.<get-code>|<get-code>(){}[0]
-        final val endpoint // io.github.kaboom420.binance/BinanceException.Api.endpoint|{}endpoint[0]
-            final fun <get-endpoint>(): io.github.kaboom420.binance/Endpoint // io.github.kaboom420.binance/BinanceException.Api.endpoint.<get-endpoint>|<get-endpoint>(){}[0]
-        final val status // io.github.kaboom420.binance/BinanceException.Api.status|{}status[0]
-            final fun <get-status>(): kotlin/Int // io.github.kaboom420.binance/BinanceException.Api.status.<get-status>|<get-status>(){}[0]
-        final val usage // io.github.kaboom420.binance/BinanceException.Api.usage|{}usage[0]
-            final fun <get-usage>(): io.github.kaboom420.binance/Usage // io.github.kaboom420.binance/BinanceException.Api.usage.<get-usage>|<get-usage>(){}[0]
-    }
-
     final class BookOutOfSync : io.github.kaboom420.binance/BinanceException { // io.github.kaboom420.binance/BinanceException.BookOutOfSync|null[0]
         final val reason // io.github.kaboom420.binance/BinanceException.BookOutOfSync.reason|{}reason[0]
             final fun <get-reason>(): io.github.kaboom420.binance/BookIssue // io.github.kaboom420.binance/BinanceException.BookOutOfSync.reason.<get-reason>|<get-reason>(){}[0]
@@ -3003,10 +2754,8 @@ sealed class io.github.kaboom420.binance/BinanceException : kotlin/Exception { /
     }
 
     final class DemoOnly : io.github.kaboom420.binance/BinanceException { // io.github.kaboom420.binance/BinanceException.DemoOnly|null[0]
-        final val endpoint // io.github.kaboom420.binance/BinanceException.DemoOnly.endpoint|{}endpoint[0]
-            final fun <get-endpoint>(): io.github.kaboom420.binance/Endpoint // io.github.kaboom420.binance/BinanceException.DemoOnly.endpoint.<get-endpoint>|<get-endpoint>(){}[0]
-        final val permission // io.github.kaboom420.binance/BinanceException.DemoOnly.permission|{}permission[0]
-            final fun <get-permission>(): io.github.kaboom420.binance/ProductionPermission? // io.github.kaboom420.binance/BinanceException.DemoOnly.permission.<get-permission>|<get-permission>(){}[0]
+        final val operation // io.github.kaboom420.binance/BinanceException.DemoOnly.operation|{}operation[0]
+            final fun <get-operation>(): io.github.kaboom420.binance/ApiOperation // io.github.kaboom420.binance/BinanceException.DemoOnly.operation.<get-operation>|<get-operation>(){}[0]
     }
 
     final class ListenKeyExpired : io.github.kaboom420.binance/BinanceException // io.github.kaboom420.binance/BinanceException.ListenKeyExpired|null[0]
@@ -3039,6 +2788,24 @@ sealed class io.github.kaboom420.binance/BinanceException : kotlin/Exception { /
     final class Transport : io.github.kaboom420.binance/BinanceException // io.github.kaboom420.binance/BinanceException.Transport|null[0]
 }
 
+sealed class io.github.kaboom420.binance/FuturesApi { // io.github.kaboom420.binance/FuturesApi|null[0]
+    final val account // io.github.kaboom420.binance/FuturesApi.account|{}account[0]
+        final fun <get-account>(): io.github.kaboom420.binance/Account // io.github.kaboom420.binance/FuturesApi.account.<get-account>|<get-account>(){}[0]
+    final val batches // io.github.kaboom420.binance/FuturesApi.batches|{}batches[0]
+        final fun <get-batches>(): io.github.kaboom420.binance/BatchOrders // io.github.kaboom420.binance/FuturesApi.batches.<get-batches>|<get-batches>(){}[0]
+    final val market // io.github.kaboom420.binance/FuturesApi.market|{}market[0]
+        final fun <get-market>(): io.github.kaboom420.binance/MarketData // io.github.kaboom420.binance/FuturesApi.market.<get-market>|<get-market>(){}[0]
+    final val product // io.github.kaboom420.binance/FuturesApi.product|{}product[0]
+        final fun <get-product>(): io.github.kaboom420.binance/BinanceProduct // io.github.kaboom420.binance/FuturesApi.product.<get-product>|<get-product>(){}[0]
+    final val streams // io.github.kaboom420.binance/FuturesApi.streams|{}streams[0]
+        final fun <get-streams>(): io.github.kaboom420.binance/FuturesStreams // io.github.kaboom420.binance/FuturesApi.streams.<get-streams>|<get-streams>(){}[0]
+
+    final fun orderBookFlow(io.github.kaboom420.binance/Symbol, kotlin/Int = ..., kotlin/Int = ..., io.github.kaboom420.binance/DepthSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/Depth> // io.github.kaboom420.binance/FuturesApi.orderBookFlow|orderBookFlow(io.github.kaboom420.binance.Symbol;kotlin.Int;kotlin.Int;io.github.kaboom420.binance.DepthSpeed){}[0]
+    final fun pairMarkPrices(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/PriceSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/MarkPriceUpdate> // io.github.kaboom420.binance/FuturesApi.pairMarkPrices|pairMarkPrices(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.PriceSpeed){}[0]
+    final fun tradeFeed(io.github.kaboom420.binance/Symbol, kotlin/Long? = ..., kotlin/Int = ..., io.github.kaboom420.binance/ReconnectPolicy = ..., kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/Reconnect, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/TradeEvent> // io.github.kaboom420.binance/FuturesApi.tradeFeed|tradeFeed(io.github.kaboom420.binance.Symbol;kotlin.Long?;kotlin.Int;io.github.kaboom420.binance.ReconnectPolicy;kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.Reconnect,kotlin.Unit>){}[0]
+    final fun watchOrderBook(io.github.kaboom420.binance/Symbol, kotlin/Int = ..., kotlin/Int = ..., io.github.kaboom420.binance/DepthSpeed = ..., io.github.kaboom420.binance/ReconnectPolicy = ..., kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/BinanceException.BookOutOfSync, kotlin/Unit> = ..., kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/Reconnect, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/Depth> // io.github.kaboom420.binance/FuturesApi.watchOrderBook|watchOrderBook(io.github.kaboom420.binance.Symbol;kotlin.Int;kotlin.Int;io.github.kaboom420.binance.DepthSpeed;io.github.kaboom420.binance.ReconnectPolicy;kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.BinanceException.BookOutOfSync,kotlin.Unit>;kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.Reconnect,kotlin.Unit>){}[0]
+}
+
 final object io.github.kaboom420.binance/BinanceCatalog { // io.github.kaboom420.binance/BinanceCatalog|null[0]
     final val operations // io.github.kaboom420.binance/BinanceCatalog.operations|{}operations[0]
         final fun <get-operations>(): kotlin.collections/List<io.github.kaboom420.binance/ApiOperation> // io.github.kaboom420.binance/BinanceCatalog.operations.<get-operations>|<get-operations>(){}[0]
@@ -3065,8 +2832,4 @@ final object io.github.kaboom420.binance/Channels { // io.github.kaboom420.binan
         final fun <get-usdFutures>(): io.github.kaboom420.binance/UsdFuturesChannels // io.github.kaboom420.binance/Channels.usdFutures.<get-usdFutures>|<get-usdFutures>(){}[0]
 }
 
-final fun (io.github.kaboom420.binance/BinanceFutures).io.github.kaboom420.binance/orderBook(io.github.kaboom420.binance/Symbol, kotlin/Int = ..., kotlin/Int = ..., io.github.kaboom420.binance/DepthSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/Depth> // io.github.kaboom420.binance/orderBook|orderBook@io.github.kaboom420.binance.BinanceFutures(io.github.kaboom420.binance.Symbol;kotlin.Int;kotlin.Int;io.github.kaboom420.binance.DepthSpeed){}[0]
-final fun (io.github.kaboom420.binance/BinanceFutures).io.github.kaboom420.binance/pairMarkPrices(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/PriceSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/MarkPriceUpdate> // io.github.kaboom420.binance/pairMarkPrices|pairMarkPrices@io.github.kaboom420.binance.BinanceFutures(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.PriceSpeed){}[0]
-final fun (io.github.kaboom420.binance/BinanceFutures).io.github.kaboom420.binance/tradeFeed(io.github.kaboom420.binance/Symbol, kotlin/Long? = ..., kotlin/Int = ..., io.github.kaboom420.binance/ReconnectPolicy = ..., kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/Reconnect, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/TradeEvent> // io.github.kaboom420.binance/tradeFeed|tradeFeed@io.github.kaboom420.binance.BinanceFutures(io.github.kaboom420.binance.Symbol;kotlin.Long?;kotlin.Int;io.github.kaboom420.binance.ReconnectPolicy;kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.Reconnect,kotlin.Unit>){}[0]
-final fun (io.github.kaboom420.binance/BinanceFutures).io.github.kaboom420.binance/watchOrderBook(io.github.kaboom420.binance/Symbol, kotlin/Int = ..., kotlin/Int = ..., io.github.kaboom420.binance/DepthSpeed = ..., io.github.kaboom420.binance/ReconnectPolicy = ..., kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/BinanceException.BookOutOfSync, kotlin/Unit> = ..., kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/Reconnect, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/Depth> // io.github.kaboom420.binance/watchOrderBook|watchOrderBook@io.github.kaboom420.binance.BinanceFutures(io.github.kaboom420.binance.Symbol;kotlin.Int;kotlin.Int;io.github.kaboom420.binance.DepthSpeed;io.github.kaboom420.binance.ReconnectPolicy;kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.BinanceException.BookOutOfSync,kotlin.Unit>;kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.Reconnect,kotlin.Unit>){}[0]
 final fun (io.github.kaboom420.binance/FuturesStreams).io.github.kaboom420.binance/orderUpdates(io.github.kaboom420.binance/ListenKey): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/OrderUpdate> // io.github.kaboom420.binance/orderUpdates|orderUpdates@io.github.kaboom420.binance.FuturesStreams(io.github.kaboom420.binance.ListenKey){}[0]

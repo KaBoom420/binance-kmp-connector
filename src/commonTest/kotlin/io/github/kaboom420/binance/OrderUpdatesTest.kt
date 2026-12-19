@@ -29,7 +29,8 @@ class OrderUpdatesTest {
                 update("TRADE", "FILLED", "2", "3", """"t":82,"N":"USDT","n":"0.04","rp":"0.08""""),
             )
         }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val request = BatchOrder.Market(btc, Side.SELL, "entry-xyz", Decimal("3"))
             val ack = assertIs<BatchItem.Acknowledged>(client.batches.place(listOf(request)).data.items.single())
             val items = client.streams.orderUpdates(key).toList()
@@ -55,7 +56,8 @@ class OrderUpdatesTest {
     @Test
     fun amendmentsAndListenKeyExpiryAreVisible() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(Product.COIN_M), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.coinFutures
             val feed = client.streams.orderUpdates(key)
             tape.messages = { flowOf(update("AMENDMENT", "NEW", "0", "0", """"M":"44444"""")) }
             assertEquals(44_444L, feed.first().modifyId)

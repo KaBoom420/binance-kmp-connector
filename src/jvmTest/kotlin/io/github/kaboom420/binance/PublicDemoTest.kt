@@ -12,8 +12,9 @@ import kotlinx.coroutines.withTimeout
 class PublicDemoTest {
     @Test
     fun demoMarkets() = runBlocking {
-        for ((product, symbol) in listOf(Product.USD_M to Symbol("BTCUSDT"), Product.COIN_M to Symbol("BTCUSD_PERP"))) {
-            BinanceFutures(BinanceConfig(product, Environment.DEMO)).use { api ->
+        for ((product, symbol) in listOf(BinanceProduct.USD_FUTURES to Symbol("BTCUSDT"), BinanceProduct.COIN_FUTURES to Symbol("BTCUSD_PERP"))) {
+            BinanceClient(ApiConfig(environment = Environment.DEMO)).use { exchange ->
+                val api = exchange.futures(product)
                 withTimeout(60.seconds) {
                     assertTrue(api.market.serverTime().data > 0)
                     assertEquals(symbol, api.streams.bookTicker(symbol).first().symbol)

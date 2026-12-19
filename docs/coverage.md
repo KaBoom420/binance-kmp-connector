@@ -1,177 +1,216 @@
-[Home](../README.md) / Coverage &nbsp; · &nbsp; [WebSockets](streams.md) &nbsp; · &nbsp; [Batch orders](batches.md) &nbsp; · &nbsp; [Testing](testing.md)
+[Home](../README.md) / Futures · [All products](products.md) · [Migration](migration.md)
 
-# Futures helpers and REST routes
+# Futures reference
 
-`BinanceFutures` exposes **95 REST operations** through `Endpoint`. For the full set of REST, WebSocket RPC and streaming APIs in `BinanceClient`, see the [38-product catalogue](products.md). An operation can have a different path, version or availability for each product. Counting each supported product separately yields **164 routes**. These tables describe the implemented client, with no promise that an exchange account or a Demo environment has access to every service.
+`BinanceClient.usdFutures` and `BinanceClient.coinFutures` expose generated operations and
+typed helpers on the same object. Each helper calls the generated binding, so the parent
+client selects the host, access policy, encoding and signer for both.
 
-| Access | USDⓈ-M | COIN-M | Tested against Binance |
-| --- | ---: | ---: | --- |
-| [Public market data](#public-market-data) | 34 | 25 | All 59 routes, credential-free |
-| [API key](#api-key) | 4 | 4 | Offline fixtures |
-| [Signed reads](#signed-reads) | 36 | 26 | Offline fixtures |
-| [Signed changes](#signed-changes) | 20 | 15 | Offline fixtures |
-| **Total** | **94** | **70** | **164 route contracts checked locally** |
+| Need | Entry point on either product |
+| --- | --- |
+| One JSON depth snapshot with usage counters | `orderBook("BTCUSDT", limit = 20)` |
+| One decoded snapshot | `market.depth(Symbol("BTCUSDT"))` |
+| A stream of price level changes | `streams.depth(Symbol("BTCUSDT"))` |
+| A verified local book that stops on a gap | `orderBookFlow(Symbol("BTCUSDT"))` |
+| A book with bounded recovery | [`watchOrderBook`](streams.md#keep-a-local-order-book) |
+| Aggregate trades with checkpoints and backfill | [`tradeFeed`](streams.md#resume-an-aggregate-trade-recorder) |
+| Private reads and user stream lifecycle | `account` |
+| Placement, amendment and cancellation | [`batches`](batches.md) |
 
-The reference is the [Binance connector catalogue, December 17, 2026](https://github.com/binance/binance-connector-python/tree/4a34b44f75c38919b5f0e01988727b61146e313b/clients). The 164 routes in this table are a subset of the [REST bindings](products.md). The specialized Futures helpers omit stock-contract agreements. In the general client, agreement operations require a separate production permission. None are invoked automatically.
+Use the correct contract symbol, such as `BTCUSD_PERP` for COIN-M. For an inverse position
+risk query use the underlying pair, for example `client.coinFutures.account.positions(Symbol("BTCUSD"))`.
+To choose the contract family at runtime, call `client.futures(product)`. Close the parent after
+all consumers finish. See the [WebSocket guide](streams.md) for per-collector ownership.
 
 ## Using the catalogue
 
-Prefer the typed `market`, `account` and `batches` helpers when available. For other operations, pass the enum value and raw string parameters to `request`. The result contains the original JSON and rate-limit metadata. The connector selects the authenticated host, path, method and signature, and validates required fields. The exchange remains authoritative for filters, account permissions and allowed parameter combinations.
-
 ```kotlin
-suspend fun readRawStatistics(client: BinanceFutures) {
-    val response = client.request(
-        Endpoint.OPEN_INTEREST_HISTORY,
-        mapOf("symbol" to "BTCUSDT", "period" to "5m", "limit" to "2"),
-    )
+suspend fun readRawStatistics(client: BinanceClient) {
+    val response = client.usdFutures.openInterestStatistics(symbol = "BTCUSDT", period = "5m", limit = 2)
     println(response.data)
 }
 ```
 
-The example above is for USDⓈ-M. For COIN-M open interest history, use `pair` and `contractType`. A dash in a path column means that the connector rejects that product and operation combination locally.
+The tables below list every Futures REST binding once per product. Method links lead to the
+corresponding Binance specification. A dash in the grant column means that no additional
+client-side production permission is needed. The exchange may still require credentials,
+eligibility or account permissions. See [production access](access.md).
 
-[Endpoint source](../src/commonMain/kotlin/io/github/kaboom420/binance/Endpoint.kt) · [Independent test fixture](../src/commonTest/kotlin/io/github/kaboom420/binance/Contracts.kt) · [Market streams](#websocket-subscriptions)
+## USDⓈ-M
 
-## Public market data
+[95 REST methods](../src/commonMain/kotlin/io/github/kaboom420/binance/generated/UsdFuturesApi.kt) · [WebSocket requests](../src/commonMain/kotlin/io/github/kaboom420/binance/generated/UsdFuturesSocket.kt) · [Stream topics](../src/commonMain/kotlin/io/github/kaboom420/binance/generated/UsdFuturesChannels.kt)
 
-Public queries omit credentials even when the client has a key. The [live catalogue test](../src/jvmTest/kotlin/io/github/kaboom420/binance/PublicRoutesTest.kt) exercises every path in this section.
+| Method | Verb | Route | Authentication | Grant |
+| --- | --- | --- | --- | --- |
+| [`accountInformationV2`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#account-information-v2) | GET | `/fapi/v2/account` | `SIGNED` | — |
+| [`accountInformationV3`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#account-information-v3) | GET | `/fapi/v3/account` | `SIGNED` | — |
+| [`futuresAccountBalanceV2`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#futures-account-balance-v2) | GET | `/fapi/v2/balance` | `SIGNED` | — |
+| [`futuresAccountBalanceV3`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#futures-account-balance-v3) | GET | `/fapi/v3/balance` | `SIGNED` | — |
+| [`futuresAccountConfiguration`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#futures-account-configuration) | GET | `/fapi/v1/accountConfig` | `SIGNED` | — |
+| [`futuresTradingQuantitativeRulesIndicators`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#futures-trading-quantitative-rules-indicators) | GET | `/fapi/v1/apiTradingStatus` | `SIGNED` | — |
+| [`getBnbBurnStatus`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-bnb-burn-status) | GET | `/fapi/v1/feeBurn` | `SIGNED` | — |
+| [`getCurrentMultiAssetsMode`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-current-multi-assets-mode) | GET | `/fapi/v1/multiAssetsMargin` | `SIGNED` | — |
+| [`getCurrentPositionMode`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-current-position-mode) | GET | `/fapi/v1/positionSide/dual` | `SIGNED` | — |
+| [`getDownloadIdForFuturesOrderHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-download-id-for-futures-order-history) | GET | `/fapi/v1/order/asyn` | `SIGNED` | — |
+| [`getDownloadIdForFuturesTradeHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-download-id-for-futures-trade-history) | GET | `/fapi/v1/trade/asyn` | `SIGNED` | — |
+| [`getDownloadIdForFuturesTransactionHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-download-id-for-futures-transaction-history) | GET | `/fapi/v1/income/asyn` | `SIGNED` | — |
+| [`getFuturesOrderHistoryDownloadLinkById`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-futures-order-history-download-link-by-id) | GET | `/fapi/v1/order/asyn/id` | `SIGNED` | — |
+| [`getFuturesTradeDownloadLinkById`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-futures-trade-download-link-by-id) | GET | `/fapi/v1/trade/asyn/id` | `SIGNED` | — |
+| [`getFuturesTransactionHistoryDownloadLinkById`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-futures-transaction-history-download-link-by-id) | GET | `/fapi/v1/income/asyn/id` | `SIGNED` | — |
+| [`getIncomeHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#get-income-history) | GET | `/fapi/v1/income` | `SIGNED` | — |
+| [`notionalAndLeverageBrackets`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#notional-and-leverage-brackets) | GET | `/fapi/v1/leverageBracket` | `SIGNED` | — |
+| [`queryUserRateLimit`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#query-user-rate-limit) | GET | `/fapi/v1/rateLimit/order` | `SIGNED` | — |
+| [`symbolConfiguration`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#symbol-configuration) | GET | `/fapi/v1/symbolConfig` | `SIGNED` | — |
+| [`toggleBnbBurnOnFuturesTrade`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#toggle-bnb-burn-on-futures-trade) | POST | `/fapi/v1/feeBurn` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`userCommissionRate`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/account#user-commission-rate) | GET | `/fapi/v1/commissionRate` | `SIGNED` | — |
+| [`acceptTheOfferedQuote`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/convert#accept-the-offered-quote) | POST | `/fapi/v1/convert/acceptQuote` | `SIGNED` | `TRADING` |
+| [`listAllConvertPairs`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/convert#list-all-convert-pairs) | GET | `/fapi/v1/convert/exchangeInfo` | `PUBLIC` | — |
+| [`orderStatus`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/convert#order-status) | GET | `/fapi/v1/convert/orderStatus` | `SIGNED` | — |
+| [`sendQuoteRequest`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/convert#send-quote-request) | POST | `/fapi/v1/convert/getQuote` | `SIGNED` | `TRADING` |
+| [`adlRisk`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#adl-risk) | GET | `/fapi/v1/symbolAdlRisk` | `PUBLIC` | — |
+| [`assetIndex`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#asset-index) | GET | `/fapi/v1/assetIndex` | `PUBLIC` | — |
+| [`basis`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#basis) | GET | `/futures/data/basis` | `PUBLIC` | — |
+| [`checkServerTime`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#check-server-time) | GET | `/fapi/v1/time` | `PUBLIC` | — |
+| [`compositeIndexSymbolInformation`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#composite-index-symbol-information) | GET | `/fapi/v1/indexInfo` | `PUBLIC` | — |
+| [`compressedAggregateTradesList`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list) | GET | `/fapi/v1/aggTrades` | `PUBLIC` | — |
+| [`continuousContractKlineCandlestickData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#continuous-contract-kline-candlestick-data) | GET | `/fapi/v1/continuousKlines` | `PUBLIC` | — |
+| [`exchangeInformation`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#exchange-information) | GET | `/fapi/v1/exchangeInfo` | `PUBLIC` | — |
+| [`getFundingRateHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#get-funding-rate-history) | GET | `/fapi/v1/fundingRate` | `PUBLIC` | — |
+| [`getFundingRateInfo`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#get-funding-rate-info) | GET | `/fapi/v1/fundingInfo` | `PUBLIC` | — |
+| [`indexPriceKlineCandlestickData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#index-price-kline-candlestick-data) | GET | `/fapi/v1/indexPriceKlines` | `PUBLIC` | — |
+| [`klineCandlestickData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#kline-candlestick-data) | GET | `/fapi/v1/klines` | `PUBLIC` | — |
+| [`longShortRatio`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#long-short-ratio) | GET | `/futures/data/globalLongShortAccountRatio` | `PUBLIC` | — |
+| [`markPrice`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#mark-price) | GET | `/fapi/v1/premiumIndex` | `PUBLIC` | — |
+| [`markPriceKlineCandlestickData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#mark-price-kline-candlestick-data) | GET | `/fapi/v1/markPriceKlines` | `PUBLIC` | — |
+| [`oldTradesLookup`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#old-trades-lookup) | GET | `/fapi/v1/historicalTrades` | `API_KEY` | — |
+| [`openInterest`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#open-interest) | GET | `/fapi/v1/openInterest` | `PUBLIC` | — |
+| [`openInterestStatistics`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#open-interest-statistics) | GET | `/futures/data/openInterestHist` | `PUBLIC` | — |
+| [`orderBook`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#order-book) | GET | `/fapi/v1/depth` | `PUBLIC` | — |
+| [`premiumIndexKlineData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#premium-index-kline-data) | GET | `/fapi/v1/premiumIndexKlines` | `PUBLIC` | — |
+| [`quarterlyContractSettlementPrice`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#quarterly-contract-settlement-price) | GET | `/futures/data/delivery-price` | `PUBLIC` | — |
+| [`queryIndexPriceConstituents`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#query-index-price-constituents) | GET | `/fapi/v1/constituents` | `PUBLIC` | — |
+| [`queryInsuranceFundBalanceSnapshot`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#query-insurance-fund-balance-snapshot) | GET | `/fapi/v1/insuranceBalance` | `PUBLIC` | — |
+| [`recentTradesList`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#recent-trades-list) | GET | `/fapi/v1/trades` | `PUBLIC` | — |
+| [`rpiOrderBook`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#rpi-order-book) | GET | `/fapi/v1/rpiDepth` | `PUBLIC` | — |
+| [`symbolOrderBookTicker`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-order-book-ticker) | GET | `/fapi/v1/ticker/bookTicker` | `PUBLIC` | — |
+| [`symbolPriceTicker`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-price-ticker) | GET | `/fapi/v1/ticker/price` | `PUBLIC` | — |
+| [`symbolPriceTickerV2`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-price-ticker-v2) | GET | `/fapi/v2/ticker/price` | `PUBLIC` | — |
+| [`takerBuySellVolume`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#taker-buy-sell-volume) | GET | `/futures/data/takerlongshortRatio` | `PUBLIC` | — |
+| [`testConnectivity`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#test-connectivity) | GET | `/fapi/v1/ping` | `PUBLIC` | — |
+| [`ticker24hrPriceChangeStatistics`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#ticker24hr-price-change-statistics) | GET | `/fapi/v1/ticker/24hr` | `PUBLIC` | — |
+| [`topTraderLongShortRatioAccounts`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#top-trader-long-short-ratio-accounts) | GET | `/futures/data/topLongShortAccountRatio` | `API_KEY` | — |
+| [`topTraderLongShortRatioPositions`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#top-trader-long-short-ratio-positions) | GET | `/futures/data/topLongShortPositionRatio` | `API_KEY` | — |
+| [`tradingSchedule`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#trading-schedule) | GET | `/fapi/v1/tradingSchedule` | `PUBLIC` | — |
+| [`classicPortfolioMarginAccountInformation`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/portfolio-margin-endpoints#classic-portfolio-margin-account-information) | GET | `/fapi/v1/pmAccountInfo` | `SIGNED` | — |
+| [`accountTradeList`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#account-trade-list) | GET | `/fapi/v1/userTrades` | `SIGNED` | — |
+| [`allOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#all-orders) | GET | `/fapi/v1/allOrders` | `SIGNED` | — |
+| [`autoCancelAllOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#auto-cancel-all-open-orders) | POST | `/fapi/v1/countdownCancelAll` | `SIGNED` | `TRADING` |
+| [`cancelAlgoOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-algo-order) | DELETE | `/fapi/v1/algoOrder` | `SIGNED` | `TRADING` |
+| [`cancelAllAlgoOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-all-algo-open-orders) | DELETE | `/fapi/v1/algoOpenOrders` | `SIGNED` | `TRADING` |
+| [`cancelAllOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-all-open-orders) | DELETE | `/fapi/v1/allOpenOrders` | `SIGNED` | `TRADING` |
+| [`cancelMultipleOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-multiple-orders) | DELETE | `/fapi/v1/batchOrders` | `SIGNED` | `TRADING` |
+| [`cancelOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-order) | DELETE | `/fapi/v1/order` | `SIGNED` | `TRADING` |
+| [`changeInitialLeverage`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#change-initial-leverage) | POST | `/fapi/v1/leverage` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`changeMarginType`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#change-margin-type) | POST | `/fapi/v1/marginType` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`changeMultiAssetsMode`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#change-multi-assets-mode) | POST | `/fapi/v1/multiAssetsMargin` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`changePositionMode`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#change-position-mode) | POST | `/fapi/v1/positionSide/dual` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`currentAllAlgoOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#current-all-algo-open-orders) | GET | `/fapi/v1/openAlgoOrders` | `SIGNED` | — |
+| [`currentAllOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#current-all-open-orders) | GET | `/fapi/v1/openOrders` | `SIGNED` | — |
+| [`futuresTradfiPerpsContract`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#futures-tradfi-perps-contract) | POST | `/fapi/v1/stock/contract` | `SIGNED` | `AGREEMENTS` |
+| [`getOrderModifyHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#get-order-modify-history) | GET | `/fapi/v1/orderAmendment` | `SIGNED` | — |
+| [`getPositionMarginChangeHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#get-position-margin-change-history) | GET | `/fapi/v1/positionMargin/history` | `SIGNED` | — |
+| [`modifyIsolatedPositionMargin`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-isolated-position-margin) | POST | `/fapi/v1/positionMargin` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`modifyMultipleOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-multiple-orders) | PUT | `/fapi/v1/batchOrders` | `SIGNED` | `TRADING` |
+| [`modifyOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-order) | PUT | `/fapi/v1/order` | `SIGNED` | `TRADING` |
+| [`newAlgoOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#new-algo-order) | POST | `/fapi/v1/algoOrder` | `SIGNED` | `TRADING` |
+| [`newOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#new-order) | POST | `/fapi/v1/order` | `SIGNED` | `TRADING` |
+| [`placeMultipleOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) | POST | `/fapi/v1/batchOrders` | `SIGNED` | `TRADING` |
+| [`positionAdlQuantileEstimation`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#position-adl-quantile-estimation) | GET | `/fapi/v1/adlQuantile` | `SIGNED` | — |
+| [`positionInformationV2`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#position-information-v2) | GET | `/fapi/v2/positionRisk` | `SIGNED` | — |
+| [`positionInformationV3`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#position-information-v3) | GET | `/fapi/v3/positionRisk` | `SIGNED` | — |
+| [`queryAlgoOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#query-algo-order) | GET | `/fapi/v1/algoOrder` | `SIGNED` | — |
+| [`queryAllAlgoOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#query-all-algo-orders) | GET | `/fapi/v1/allAlgoOrders` | `SIGNED` | — |
+| [`queryCurrentOpenOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#query-current-open-order) | GET | `/fapi/v1/openOrder` | `SIGNED` | — |
+| [`queryOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#query-order) | GET | `/fapi/v1/order` | `SIGNED` | — |
+| [`testOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#test-order) | POST | `/fapi/v1/order/test` | `SIGNED` | `TRADING` |
+| [`usersForceOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#users-force-orders) | GET | `/fapi/v1/forceOrders` | `SIGNED` | — |
+| [`closeUserDataStream`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#close-user-data-stream) | DELETE | `/fapi/v1/listenKey` | `API_KEY` | — |
+| [`keepaliveUserDataStream`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#keepalive-user-data-stream) | PUT | `/fapi/v1/listenKey` | `API_KEY` | — |
+| [`startUserDataStream`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/user-data-streams#start-user-data-stream) | POST | `/fapi/v1/listenKey` | `API_KEY` | — |
 
-| Operation | Method | USDⓈ-M | COIN-M |
-| --- | --- | --- | --- |
-| `PING`<br>Check whether the selected Futures REST service is reachable. See `MarketData.ping`. | GET | `/fapi/v1/ping` | `/dapi/v1/ping` |
-| `TIME`<br>Read the exchange clock in epoch milliseconds. See `MarketData.serverTime`. | GET | `/fapi/v1/time` | `/dapi/v1/time` |
-| `EXCHANGE_INFO`<br>List contract definitions, trading filters and rate limits. See `MarketData.exchangeInfo`. | GET | `/fapi/v1/exchangeInfo` | `/dapi/v1/exchangeInfo` |
-| `DEPTH`<br>Snapshot a contract's bids and asks. The optional limit controls weight. See `MarketData.depth`. | GET | `/fapi/v1/depth` | `/dapi/v1/depth` |
-| `RPI_DEPTH`<br>Read USDⓈ-M Retail Price Improvement order book levels for one contract. | GET | `/fapi/v1/rpiDepth` | — |
-| `RECENT_TRADES`<br>Read recent individual executions. See `MarketData.trades`. | GET | `/fapi/v1/trades` | `/dapi/v1/trades` |
-| `AGGREGATE_TRADES`<br>Read grouped market executions. The inclusive fromId uses aggregate IDs. See `MarketData.aggregateTrades`. | GET | `/fapi/v1/aggTrades` | `/dapi/v1/aggTrades` |
-| `KLINES`<br>Read contract OHLCV bars for a symbol and interval. See `MarketData.candles`. | GET | `/fapi/v1/klines` | `/dapi/v1/klines` |
-| `CONTINUOUS_KLINES`<br>Read candles for a rolling contract series identified by the underlying pair and contract type. | GET | `/fapi/v1/continuousKlines` | `/dapi/v1/continuousKlines` |
-| `INDEX_PRICE_KLINES`<br>Read candles calculated from the underlying index price of a pair. | GET | `/fapi/v1/indexPriceKlines` | `/dapi/v1/indexPriceKlines` |
-| `MARK_PRICE_KLINES`<br>Read candles calculated from the derivatives mark price for one contract. | GET | `/fapi/v1/markPriceKlines` | `/dapi/v1/markPriceKlines` |
-| `PREMIUM_INDEX_KLINES`<br>Read the premium index over time. Values can be negative. | GET | `/fapi/v1/premiumIndexKlines` | `/dapi/v1/premiumIndexKlines` |
-| `MARK_PRICE`<br>Read mark price, index price and available funding fields. See `MarketData.markPrice`. | GET | `/fapi/v1/premiumIndex` | `/dapi/v1/premiumIndex` |
-| `FUNDING_RATE`<br>Read historical funding settlements. COIN-M requires a symbol. See `MarketData.fundingRates`. | GET | `/fapi/v1/fundingRate` | `/dapi/v1/fundingRate` |
-| `FUNDING_INFO`<br>List contract-specific adjustments to funding intervals, caps and floors. | GET | `/fapi/v1/fundingInfo` | `/dapi/v1/fundingInfo` |
-| `TICKER_24H`<br>Read rolling 24-hour price statistics. An unfiltered query may carry higher weight. | GET | `/fapi/v1/ticker/24hr` | `/dapi/v1/ticker/24hr` |
-| `TICKER_PRICE`<br>Read the latest traded price through the current product route. See `MarketData.price`. | GET | `/fapi/v2/ticker/price` | `/dapi/v1/ticker/price` |
-| `TICKER_PRICE_V1`<br>Read the older USDⓈ-M price ticker route. Prefer `TICKER_PRICE` for new calls. | GET | `/fapi/v1/ticker/price` | — |
-| `BOOK_TICKER`<br>Read best quotes and quantities. See `MarketData.bookTicker`. | GET | `/fapi/v1/ticker/bookTicker` | `/dapi/v1/ticker/bookTicker` |
-| `OPEN_INTEREST`<br>Query current open interest in the symbol's contract units. See `MarketData.openInterest`. | GET | `/fapi/v1/openInterest` | `/dapi/v1/openInterest` |
-| `INDEX_CONSTITUENTS`<br>Read the exchanges and weights composing the price index for the underlying symbol. | GET | `/fapi/v1/constituents` | `/dapi/v1/constituents` |
-| `ASSET_INDEX`<br>Read USDⓈ-M multi-asset collateral index information. | GET | `/fapi/v1/assetIndex` | — |
-| `COMPOSITE_INDEX`<br>List USDⓈ-M composite indexes, their component symbols and current weights. | GET | `/fapi/v1/indexInfo` | — |
-| `INSURANCE_BALANCE`<br>Read the reported balances of USDⓈ-M insurance funds. | GET | `/fapi/v1/insuranceBalance` | — |
-| `ADL_RISK`<br>Query public USDⓈ-M auto-deleveraging risk information by symbol. | GET | `/fapi/v1/symbolAdlRisk` | — |
-| `TRADING_SCHEDULE`<br>Read exchange trading sessions for USDⓈ-M instruments with scheduled market hours. | GET | `/fapi/v1/tradingSchedule` | — |
-| `OPEN_INTEREST_HISTORY`<br>Read historical open interest by period. COIN-M also uses a contract type. | GET | `/futures/data/openInterestHist` | `/futures/data/openInterestHist` |
-| `TOP_POSITION_RATIO`<br>Read long-to-short position ratios reported for the exchange's top trader cohort. | GET | `/futures/data/topLongShortPositionRatio` | `/futures/data/topLongShortPositionRatio` |
-| `TOP_ACCOUNT_RATIO`<br>Read long-to-short account counts as a ratio for the top trader cohort. | GET | `/futures/data/topLongShortAccountRatio` | `/futures/data/topLongShortAccountRatio` |
-| `GLOBAL_ACCOUNT_RATIO`<br>Read long-to-short account ratios across the exchange for the selected period. | GET | `/futures/data/globalLongShortAccountRatio` | `/futures/data/globalLongShortAccountRatio` |
-| `TAKER_VOLUME`<br>Read aggressive buy and sell volume statistics. Wire routes and units differ by product. | GET | `/futures/data/takerlongshortRatio` | `/futures/data/takerBuySellVol` |
-| `BASIS`<br>Read the difference between the Futures and index prices for the selected contract series. | GET | `/futures/data/basis` | `/futures/data/basis` |
-| `DELIVERY_PRICE`<br>Read USDⓈ-M delivery prices for a pair of quarterly Futures contracts. | GET | `/futures/data/delivery-price` | — |
-| `CONVERT_PAIRS`<br>List supported USDⓈ-M conversion asset pairs and amount limits. | GET | `/fapi/v1/convert/exchangeInfo` | — |
+## COIN-M
 
-## API key
+[70 REST methods](../src/commonMain/kotlin/io/github/kaboom420/binance/generated/CoinFuturesApi.kt) · [WebSocket requests](../src/commonMain/kotlin/io/github/kaboom420/binance/generated/CoinFuturesSocket.kt) · [Stream topics](../src/commonMain/kotlin/io/github/kaboom420/binance/generated/CoinFuturesChannels.kt)
 
-These routes send the API key without an HMAC signature. Listen-key management changes the stream session for the selected account. Coordinate renewal and shutdown with other consumers.
-
-| Operation | Method | USDⓈ-M | COIN-M |
-| --- | --- | --- | --- |
-| `HISTORICAL_TRADES`<br>Look up older individual trades with an API key. Use a trade ID as the pagination cursor. | GET | `/fapi/v1/historicalTrades` | `/dapi/v1/historicalTrades` |
-| `START_USER_STREAM`<br>Start or renew a user-data listen key. See `Account.startUserStream`. | POST | `/fapi/v1/listenKey` | `/dapi/v1/listenKey` |
-| `KEEP_USER_STREAM`<br>Keep the API key's user-data stream active. See `Account.keepUserStream`. | PUT | `/fapi/v1/listenKey` | `/dapi/v1/listenKey` |
-| `CLOSE_USER_STREAM`<br>Close the user-data session shared by consumers of this API key. See `Account.closeUserStream`. | DELETE | `/fapi/v1/listenKey` | `/dapi/v1/listenKey` |
-
-## Signed reads
-
-Use a matching API key and HMAC secret. Account history, export requests, identifiers and response bodies may contain private information. Avoid logging them.
-
-| Operation | Method | USDⓈ-M | COIN-M |
-| --- | --- | --- | --- |
-| `ACCOUNT`<br>Read the authenticated Futures account overview through the current product route. See `Account.information`. | GET | `/fapi/v3/account` | `/dapi/v1/account` |
-| `BALANCE`<br>Read the authenticated account's Futures balances. See `Account.balances`. | GET | `/fapi/v3/balance` | `/dapi/v1/balance` |
-| `POSITIONS`<br>Read position quantities, entry prices and risk fields. See `Account.positions`. | GET | `/fapi/v3/positionRisk` | `/dapi/v1/positionRisk` |
-| `ACCOUNT_V2`<br>Read USDⓈ-M account information using the v2 schema. Prefer `ACCOUNT` for new calls. | GET | `/fapi/v2/account` | — |
-| `BALANCE_V2`<br>Read USDⓈ-M balances using the v2 schema. Prefer `BALANCE` for new calls. | GET | `/fapi/v2/balance` | — |
-| `POSITIONS_V2`<br>Read USDⓈ-M position risk using the v2 schema. Prefer `POSITIONS` for new calls. | GET | `/fapi/v2/positionRisk` | — |
-| `ACCOUNT_CONFIG`<br>Read USDⓈ-M account-level configuration and permissions. | GET | `/fapi/v1/accountConfig` | — |
-| `SYMBOL_CONFIG`<br>Read symbol-specific margin and leverage configuration for the USDⓈ-M account. | GET | `/fapi/v1/symbolConfig` | — |
-| `PORTFOLIO_MARGIN_ACCOUNT`<br>Read portfolio-margin account information for an eligible asset. | GET | `/fapi/v1/pmAccountInfo` | — |
-| `POSITION_MODE`<br>Check the account's one-way or hedge position mode. | GET | `/fapi/v1/positionSide/dual` | `/dapi/v1/positionSide/dual` |
-| `MULTI_ASSETS_MODE`<br>Check whether USDⓈ-M multi-assets mode is enabled. | GET | `/fapi/v1/multiAssetsMargin` | — |
-| `POSITION_MARGIN_HISTORY`<br>List changes to isolated margin for a particular symbol. | GET | `/fapi/v1/positionMargin/history` | `/dapi/v1/positionMargin/history` |
-| `LEVERAGE_BRACKETS`<br>Read notional and leverage brackets for symbols under the current account. | GET | `/fapi/v1/leverageBracket` | `/dapi/v2/leverageBracket` |
-| `PAIR_LEVERAGE_BRACKETS`<br>Read inverse leverage and notional brackets grouped by COIN-M pair. | GET | — | `/dapi/v1/leverageBracket` |
-| `COMMISSION_RATE`<br>Read the authenticated account's maker and taker rates for a contract. | GET | `/fapi/v1/commissionRate` | `/dapi/v1/commissionRate` |
-| `INCOME`<br>Query the account income ledger, including fees, funding and realized profit entries. | GET | `/fapi/v1/income` | `/dapi/v1/income` |
-| `USER_TRADES`<br>Query personal executions. Unlike `RECENT_TRADES`, these are account-specific fills. | GET | `/fapi/v1/userTrades` | `/dapi/v1/userTrades` |
-| `FORCE_ORDERS`<br>List forced orders on the current account, including liquidation and auto-deleveraging events. | GET | `/fapi/v1/forceOrders` | `/dapi/v1/forceOrders` |
-| `ADL_QUANTILE`<br>Read the position's estimated auto-deleveraging queue quantile. | GET | `/fapi/v1/adlQuantile` | `/dapi/v1/adlQuantile` |
-| `TRADING_STATUS`<br>Read USDⓈ-M quantitative rule indicators and current trading restrictions. | GET | `/fapi/v1/apiTradingStatus` | — |
-| `ORDER_RATE_LIMIT`<br>Read the account's USDⓈ-M order rate limits and recent usage. | GET | `/fapi/v1/rateLimit/order` | — |
-| `FEE_BURN`<br>Read whether the USDⓈ-M account pays eligible fees in BNB. | GET | `/fapi/v1/feeBurn` | — |
-| `ORDER`<br>Query one order by symbol and exchange ID or original client ID. Use this to reconcile uncertain results. | GET | `/fapi/v1/order` | `/dapi/v1/order` |
-| `OPEN_ORDER`<br>Query a single regular order that is still open. A filled order may no longer be returned. | GET | `/fapi/v1/openOrder` | `/dapi/v1/openOrder` |
-| `OPEN_ORDERS`<br>List open regular orders. Supplying a symbol can reduce request weight. | GET | `/fapi/v1/openOrders` | `/dapi/v1/openOrders` |
-| `ALL_ORDERS`<br>Query regular order history, including orders that are no longer open. | GET | `/fapi/v1/allOrders` | `/dapi/v1/allOrders` |
-| `AMENDMENT_HISTORY`<br>Read historical modifications to regular orders for a symbol. | GET | `/fapi/v1/orderAmendment` | `/dapi/v1/orderAmendment` |
-| `ALGO_ORDER`<br>Query an algorithmic or conditional order by its algorithm ID or client algorithm ID. | GET | `/fapi/v1/algoOrder` | `/dapi/v1/algoOrder` |
-| `OPEN_ALGO_ORDERS`<br>List open algorithmic orders separately from `OPEN_ORDERS`. | GET | `/fapi/v1/openAlgoOrders` | `/dapi/v1/openAlgoOrders` |
-| `ALL_ALGO_ORDERS`<br>Query algorithmic order history for a particular instrument. | GET | `/fapi/v1/allAlgoOrders` | `/dapi/v1/allAlgoOrders` |
-| `REQUEST_ORDERS_EXPORT`<br>Request an asynchronous order-history export over a bounded time range. Poll `ORDERS_EXPORT` for its URL. | GET | `/fapi/v1/order/asyn` | `/dapi/v1/order/asyn` |
-| `REQUEST_TRADES_EXPORT`<br>Request an asynchronous personal trade-history export. Poll `TRADES_EXPORT` for its URL. | GET | `/fapi/v1/trade/asyn` | `/dapi/v1/trade/asyn` |
-| `REQUEST_INCOME_EXPORT`<br>Request an asynchronous income-history export. Poll `INCOME_EXPORT` for its URL. | GET | `/fapi/v1/income/asyn` | `/dapi/v1/income/asyn` |
-| `ORDERS_EXPORT`<br>Read the status or download URL for a private order-history export. Protect the returned URL. | GET | `/fapi/v1/order/asyn/id` | `/dapi/v1/order/asyn/id` |
-| `TRADES_EXPORT`<br>Read the status or download URL for a private execution-history export. Protect the returned URL. | GET | `/fapi/v1/trade/asyn/id` | `/dapi/v1/trade/asyn/id` |
-| `INCOME_EXPORT`<br>Read the status or download URL for a private income-history export. Protect the returned URL. | GET | `/fapi/v1/income/asyn/id` | `/dapi/v1/income/asyn/id` |
-| `CONVERT_STATUS`<br>Check a conversion's status by order ID or quote ID. | GET | `/fapi/v1/convert/orderStatus` | — |
-
-## Signed changes
-
-Use matching signing credentials for the selected environment. In production, the six `CHANGE_` operations below require `ACCOUNT_SETTINGS`. Order, batch and conversion operations require `TRADING`. The default policy rejects these changes locally with `BinanceException.DemoOnly`. The [access guide](access.md) explains how to opt in. Never resubmit an order after a timeout without reconciling its original ID.
-
-| Operation | Method | USDⓈ-M | COIN-M |
-| --- | --- | --- | --- |
-| `CHANGE_POSITION_MODE`<br>Switch the account between one-way and hedge mode. Check existing positions first. | POST | `/fapi/v1/positionSide/dual` | `/dapi/v1/positionSide/dual` |
-| `CHANGE_MULTI_ASSETS_MODE`<br>Enable or disable multi-assets mode on the USDⓈ-M account. | POST | `/fapi/v1/multiAssetsMargin` | — |
-| `CHANGE_LEVERAGE`<br>Change initial leverage for one symbol on the account. | POST | `/fapi/v1/leverage` | `/dapi/v1/leverage` |
-| `CHANGE_MARGIN_TYPE`<br>Select isolated or cross margin for a symbol. | POST | `/fapi/v1/marginType` | `/dapi/v1/marginType` |
-| `CHANGE_POSITION_MARGIN`<br>Add or remove isolated margin for a position in the specified direction. | POST | `/fapi/v1/positionMargin` | `/dapi/v1/positionMargin` |
-| `CHANGE_FEE_BURN`<br>Set the USDⓈ-M account's BNB fee-payment preference. | POST | `/fapi/v1/feeBurn` | — |
-| `NEW_ORDER`<br>Submit a regular order. Additional fields depend on the order type. | POST | `/fapi/v1/order` | `/dapi/v1/order` |
-| `TEST_ORDER`<br>Validate a USDⓈ-M order through the exchange test route. | POST | `/fapi/v1/order/test` | — |
-| `MODIFY_ORDER`<br>Amend a limit order by exchange ID or original client ID. Queue priority may change. | PUT | `/fapi/v1/order` | `/dapi/v1/order` |
-| `CANCEL_ORDER`<br>Cancel a single regular order, identified by symbol and one order reference. | DELETE | `/fapi/v1/order` | `/dapi/v1/order` |
-| `NEW_BATCH`<br>Submit up to five independent orders. Prefer `BatchOrders.place` for typed results. | POST | `/fapi/v1/batchOrders` | `/dapi/v1/batchOrders` |
-| `MODIFY_BATCH`<br>Amend up to five limit orders using `BatchOrders.modify` or a raw JSON array. | PUT | `/fapi/v1/batchOrders` | `/dapi/v1/batchOrders` |
-| `CANCEL_BATCH`<br>Cancel up to ten orders on one symbol. Prefer `BatchOrders.cancel`. | DELETE | `/fapi/v1/batchOrders` | `/dapi/v1/batchOrders` |
-| `CANCEL_ALL`<br>Cancel all open regular orders for one symbol. Algorithmic orders have a separate route. | DELETE | `/fapi/v1/allOpenOrders` | `/dapi/v1/allOpenOrders` |
-| `COUNTDOWN_CANCEL_ALL`<br>Arm or disarm the exchange's countdown cancellation timer. Countdown is in milliseconds. | POST | `/fapi/v1/countdownCancelAll` | `/dapi/v1/countdownCancelAll` |
-| `NEW_ALGO_ORDER`<br>Submit a conditional or algorithmic order. Required fields depend on the algorithm and order type. | POST | `/fapi/v1/algoOrder` | `/dapi/v1/algoOrder` |
-| `CANCEL_ALGO_ORDER`<br>Cancel one algorithmic order using an algorithm ID or a client algorithm ID. | DELETE | `/fapi/v1/algoOrder` | `/dapi/v1/algoOrder` |
-| `CANCEL_ALL_ALGO_ORDERS`<br>Cancel all open algorithmic orders for one symbol. | DELETE | `/fapi/v1/algoOpenOrders` | `/dapi/v1/algoOpenOrders` |
-| `CONVERT_QUOTE`<br>Request a conversion quote by source or destination amount. A quote alone does not accept a conversion. | POST | `/fapi/v1/convert/getQuote` | — |
-| `ACCEPT_QUOTE`<br>Accept a previously issued conversion quote on a account. | POST | `/fapi/v1/convert/acceptQuote` | — |
-
-## WebSocket subscriptions
-
-[Stream](../src/commonMain/kotlin/io/github/kaboom420/binance/Stream.kt) has 23 public factories. The [stream guide](streams.md) covers routing, checkpoint recovery and synchronization. Factory names below are relative to `Stream`.
-
-| Family | Available on both products | USDⓈ-M only | COIN-M only |
-| --- | --- | --- | --- |
-| Top of book | `bookTicker`, `allBookTickers` | — | — |
-| Depth | `depth`, `partialDepth` | `rpiDepth` | — |
-| Trades | `aggregateTrades` | — | — |
-| Candles | `candles`, `continuousCandles` | — | `indexCandles`, `markCandles` |
-| Valuation | `markPrice` | `allMarkPrices`, `assetIndexes`, `compositeIndex` | `indexPrice` |
-| Rolling statistics | `ticker`, `allTickers`, `miniTicker`, `allMiniTickers` | — | — |
-| Forced orders | `liquidations`, `allLiquidations` | — | — |
-| Lifecycle | `contractInfo` | `tradingSession` | — |
-
-Private `userData` and typed `orderUpdates` require a listen key. They are separate from public channel factories. `pairMarkPrices` resolves eligible contracts on each collection. It uses existing symbol channels.
-
-## Wire references
-
-Check the venue's current [USDⓈ-M market data](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data), [USDⓈ-M trade API](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade) and [COIN-M trade API](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade) when choosing filters and parameters. Updates to a venue can precede a connector release.
+| Method | Verb | Route | Authentication | Grant |
+| --- | --- | --- | --- | --- |
+| [`accountInformation`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#account-information) | GET | `/dapi/v1/account` | `SIGNED` | — |
+| [`futuresAccountBalance`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#futures-account-balance) | GET | `/dapi/v1/balance` | `SIGNED` | — |
+| [`getCurrentPositionMode`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-current-position-mode) | GET | `/dapi/v1/positionSide/dual` | `SIGNED` | — |
+| [`getDownloadIdForFuturesOrderHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-download-id-for-futures-order-history) | GET | `/dapi/v1/order/asyn` | `SIGNED` | — |
+| [`getDownloadIdForFuturesTradeHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-download-id-for-futures-trade-history) | GET | `/dapi/v1/trade/asyn` | `SIGNED` | — |
+| [`getDownloadIdForFuturesTransactionHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-download-id-for-futures-transaction-history) | GET | `/dapi/v1/income/asyn` | `SIGNED` | — |
+| [`getFuturesOrderHistoryDownloadLinkById`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-futures-order-history-download-link-by-id) | GET | `/dapi/v1/order/asyn/id` | `SIGNED` | — |
+| [`getFuturesTradeDownloadLinkById`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-futures-trade-download-link-by-id) | GET | `/dapi/v1/trade/asyn/id` | `SIGNED` | — |
+| [`getFuturesTransactionHistoryDownloadLinkById`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-futures-transaction-history-download-link-by-id) | GET | `/dapi/v1/income/asyn/id` | `SIGNED` | — |
+| [`getIncomeHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-income-history) | GET | `/dapi/v1/income` | `SIGNED` | — |
+| [`notionalBracketForPair`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#notional-bracket-for-pair) | GET | `/dapi/v1/leverageBracket` | `SIGNED` | — |
+| [`notionalBracketForSymbol`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#notional-bracket-for-symbol) | GET | `/dapi/v2/leverageBracket` | `SIGNED` | — |
+| [`userCommissionRate`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#user-commission-rate) | GET | `/dapi/v1/commissionRate` | `SIGNED` | — |
+| [`basis`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#basis) | GET | `/futures/data/basis` | `PUBLIC` | — |
+| [`checkServerTime`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#check-server-time) | GET | `/dapi/v1/time` | `PUBLIC` | — |
+| [`compressedAggregateTradesList`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list) | GET | `/dapi/v1/aggTrades` | `PUBLIC` | — |
+| [`continuousContractKlineCandlestickData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#continuous-contract-kline-candlestick-data) | GET | `/dapi/v1/continuousKlines` | `PUBLIC` | — |
+| [`exchangeInformation`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#exchange-information) | GET | `/dapi/v1/exchangeInfo` | `PUBLIC` | — |
+| [`getFundingRateHistoryOfPerpetualFutures`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#get-funding-rate-history-of-perpetual-futures) | GET | `/dapi/v1/fundingRate` | `PUBLIC` | — |
+| [`getFundingRateInfo`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#get-funding-rate-info) | GET | `/dapi/v1/fundingInfo` | `PUBLIC` | — |
+| [`indexPriceAndMarkPrice`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#index-price-and-mark-price) | GET | `/dapi/v1/premiumIndex` | `PUBLIC` | — |
+| [`indexPriceKlineCandlestickData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#index-price-kline-candlestick-data) | GET | `/dapi/v1/indexPriceKlines` | `PUBLIC` | — |
+| [`klineCandlestickData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#kline-candlestick-data) | GET | `/dapi/v1/klines` | `PUBLIC` | — |
+| [`longShortRatio`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#long-short-ratio) | GET | `/futures/data/globalLongShortAccountRatio` | `PUBLIC` | — |
+| [`markPriceKlineCandlestickData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#mark-price-kline-candlestick-data) | GET | `/dapi/v1/markPriceKlines` | `PUBLIC` | — |
+| [`oldTradesLookup`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#old-trades-lookup) | GET | `/dapi/v1/historicalTrades` | `API_KEY` | — |
+| [`openInterest`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#open-interest) | GET | `/dapi/v1/openInterest` | `PUBLIC` | — |
+| [`openInterestStatistics`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#open-interest-statistics) | GET | `/futures/data/openInterestHist` | `PUBLIC` | — |
+| [`orderBook`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#order-book) | GET | `/dapi/v1/depth` | `PUBLIC` | — |
+| [`premiumIndexKlineData`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#premium-index-kline-data) | GET | `/dapi/v1/premiumIndexKlines` | `PUBLIC` | — |
+| [`queryIndexPriceConstituents`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#query-index-price-constituents) | GET | `/dapi/v1/constituents` | `PUBLIC` | — |
+| [`recentTradesList`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#recent-trades-list) | GET | `/dapi/v1/trades` | `PUBLIC` | — |
+| [`symbolOrderBookTicker`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#symbol-order-book-ticker) | GET | `/dapi/v1/ticker/bookTicker` | `PUBLIC` | — |
+| [`symbolPriceTicker`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#symbol-price-ticker) | GET | `/dapi/v1/ticker/price` | `PUBLIC` | — |
+| [`takerBuySellVolume`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#taker-buy-sell-volume) | GET | `/futures/data/takerBuySellVol` | `PUBLIC` | — |
+| [`testConnectivity`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#test-connectivity) | GET | `/dapi/v1/ping` | `PUBLIC` | — |
+| [`ticker24hrPriceChangeStatistics`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#ticker24hr-price-change-statistics) | GET | `/dapi/v1/ticker/24hr` | `PUBLIC` | — |
+| [`topTraderLongShortRatioAccounts`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#top-trader-long-short-ratio-accounts) | GET | `/futures/data/topLongShortAccountRatio` | `PUBLIC` | — |
+| [`topTraderLongShortRatioPositions`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#top-trader-long-short-ratio-positions) | GET | `/futures/data/topLongShortPositionRatio` | `PUBLIC` | — |
+| [`accountTradeList`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#account-trade-list) | GET | `/dapi/v1/userTrades` | `SIGNED` | — |
+| [`allOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#all-orders) | GET | `/dapi/v1/allOrders` | `SIGNED` | — |
+| [`autoCancelAllOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#auto-cancel-all-open-orders) | POST | `/dapi/v1/countdownCancelAll` | `SIGNED` | `TRADING` |
+| [`cancelAlgoOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-algo-order) | DELETE | `/dapi/v1/algoOrder` | `SIGNED` | `TRADING` |
+| [`cancelAllAlgoOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-all-algo-open-orders) | DELETE | `/dapi/v1/algoOpenOrders` | `SIGNED` | `TRADING` |
+| [`cancelAllOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-all-open-orders) | DELETE | `/dapi/v1/allOpenOrders` | `SIGNED` | `TRADING` |
+| [`cancelMultipleOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-multiple-orders) | DELETE | `/dapi/v1/batchOrders` | `SIGNED` | `TRADING` |
+| [`cancelOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-order) | DELETE | `/dapi/v1/order` | `SIGNED` | `TRADING` |
+| [`changeInitialLeverage`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-initial-leverage) | POST | `/dapi/v1/leverage` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`changeMarginType`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-margin-type) | POST | `/dapi/v1/marginType` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`changePositionMode`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-position-mode) | POST | `/dapi/v1/positionSide/dual` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`currentAllAlgoOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#current-all-algo-open-orders) | GET | `/dapi/v1/openAlgoOrders` | `SIGNED` | — |
+| [`currentAllOpenOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#current-all-open-orders) | GET | `/dapi/v1/openOrders` | `SIGNED` | — |
+| [`getOrderModifyHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#get-order-modify-history) | GET | `/dapi/v1/orderAmendment` | `SIGNED` | — |
+| [`getPositionMarginChangeHistory`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#get-position-margin-change-history) | GET | `/dapi/v1/positionMargin/history` | `SIGNED` | — |
+| [`modifyIsolatedPositionMargin`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#modify-isolated-position-margin) | POST | `/dapi/v1/positionMargin` | `SIGNED` | `ACCOUNT_SETTINGS` |
+| [`modifyMultipleOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#modify-multiple-orders) | PUT | `/dapi/v1/batchOrders` | `SIGNED` | `TRADING` |
+| [`modifyOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#modify-order) | PUT | `/dapi/v1/order` | `SIGNED` | `TRADING` |
+| [`newAlgoOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#new-algo-order) | POST | `/dapi/v1/algoOrder` | `SIGNED` | `TRADING` |
+| [`newOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#new-order) | POST | `/dapi/v1/order` | `SIGNED` | `TRADING` |
+| [`placeMultipleOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders) | POST | `/dapi/v1/batchOrders` | `SIGNED` | `TRADING` |
+| [`positionAdlQuantileEstimation`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#position-adl-quantile-estimation) | GET | `/dapi/v1/adlQuantile` | `SIGNED` | — |
+| [`positionInformation`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#position-information) | GET | `/dapi/v1/positionRisk` | `SIGNED` | — |
+| [`queryAlgoOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-algo-order) | GET | `/dapi/v1/algoOrder` | `SIGNED` | — |
+| [`queryAllAlgoOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-all-algo-orders) | GET | `/dapi/v1/allAlgoOrders` | `SIGNED` | — |
+| [`queryCurrentOpenOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-current-open-order) | GET | `/dapi/v1/openOrder` | `SIGNED` | — |
+| [`queryOrder`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-order) | GET | `/dapi/v1/order` | `SIGNED` | — |
+| [`usersForceOrders`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#users-force-orders) | GET | `/dapi/v1/forceOrders` | `SIGNED` | — |
+| [`closeUserDataStream`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/user-data-streams#close-user-data-stream) | DELETE | `/dapi/v1/listenKey` | `API_KEY` | — |
+| [`keepaliveUserDataStream`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/user-data-streams#keepalive-user-data-stream) | PUT | `/dapi/v1/listenKey` | `API_KEY` | — |
+| [`startUserDataStream`](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/user-data-streams#start-user-data-stream) | POST | `/dapi/v1/listenKey` | `API_KEY` | — |

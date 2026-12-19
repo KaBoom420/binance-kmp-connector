@@ -9,8 +9,13 @@ internal val fixedClock = object : Clock {
     override fun now(): Instant = Instant.fromEpochMilliseconds(1_700_000_000_123)
 }
 
-internal fun demo(product: Product = Product.USD_M): BinanceConfig = BinanceConfig(
-    product, Environment.DEMO, Credentials("test-only-api-key", "test-only-signing-material"), clock = fixedClock,
+internal val futuresProducts = listOf(BinanceProduct.USD_FUTURES, BinanceProduct.COIN_FUTURES)
+
+internal fun usdRest(id: String): ApiOperation =
+    BinanceCatalog.require(BinanceProduct.USD_FUTURES, ApiSurface.REST, id)
+
+internal fun demo(): ApiConfig = ApiConfig(
+    Environment.DEMO, Credentials("test-only-api-key", "test-only-signing-material"), clock = fixedClock,
 )
 
 internal class Tape : Transport {

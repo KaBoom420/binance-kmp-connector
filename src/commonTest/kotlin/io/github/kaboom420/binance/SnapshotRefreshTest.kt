@@ -33,7 +33,8 @@ class SnapshotRefreshTest {
             flowOf(first, removed, diff(102, """["8","88"]"""), diff(103, """["8","2"]"""), diff(104))
         }
         tape.reply = { if (tape.requests.size == 1) depth(100, 9) else depth(103, 8) }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val views = client.watchOrderBook(
                 btc, 1, 5,
                 onSnapshotRefresh = {
@@ -64,7 +65,8 @@ class SnapshotRefreshTest {
                 else -> depth(200, 7)
             }
         }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val views = client.watchOrderBook(btc, 1, 5) {
                 issues += assertIs<BinanceException.BookOutOfSync>(it.cause).reason
             }.take(2).toList()
@@ -89,7 +91,8 @@ class SnapshotRefreshTest {
                 else -> depth(200, 7)
             }
         }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val views = client.watchOrderBook(
                 btc, 1, 5, reconnect = ReconnectPolicy(1), onSnapshotRefresh = { refreshes++ },
             ).take(3).toList()
@@ -105,8 +108,9 @@ class SnapshotRefreshTest {
         val tape = Tape()
         tape.messages = { flowOf(first, removed) }
         tape.reply = { depth(100, 9) }
-        BinanceFutures(demo(), tape).use { client ->
-            val raw = client.orderBook(btc, 1, 5)
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
+            val raw = client.orderBookFlow(btc, 1, 5)
             val single = client.watchOrderBook(btc, 1, 5, reconnect = ReconnectPolicy(0))
             for (feed in listOf(raw, single)) {
                 val error = assertFailsWith<BinanceException.BookOutOfSync> { feed.collect() }
@@ -133,7 +137,8 @@ class SnapshotRefreshTest {
             }
         }
         tape.reply = { depth(100, 9) }
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val feed = client.watchOrderBook(
                 btc, 1, 5, onSnapshotRefresh = { throw CancellationException("consumer stopped") },
             )

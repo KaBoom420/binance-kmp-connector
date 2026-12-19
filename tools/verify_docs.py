@@ -70,20 +70,20 @@ def check_target(page, link, all_pages):
 
 
 def check_routes():
-    """Compare every rendered product, method and path to the independent test catalogue."""
+    """Compare every rendered product, method, path and auth mode to the independent test catalogue."""
     fixture = ROOT / "src/commonTest/kotlin/io/github/kaboom420/binance/Contracts.kt"
     contracts = Counter()
     for line in fixture.read_text().splitlines():
-        if line.strip().startswith(("USD_M ", "COIN_M ")):
-            product, operation, method, path, _ = line.split()
-            contracts[product, operation, method, path] += 1
+        if line.strip().startswith(("USD_FUTURES ", "COIN_FUTURES ")):
+            contracts[tuple(line.split())] += 1
     rendered = Counter()
+    product = None
     for line in (ROOT / "docs/coverage.md").read_text().splitlines():
-        if line.startswith("| `") and "<br>" in line:
-            name, method, usd, coin = (s.strip() for s in line.strip("|").split("|"))
-            for product, path in (("USD_M", usd), ("COIN_M", coin)):
-                if path != "—":
-                    rendered[product, name.split("`")[1], method, path.strip("`")] += 1
+        if line.startswith("## "):
+            product = {"## USDⓈ-M": "USD_FUTURES", "## COIN-M": "COIN_FUTURES"}.get(line)
+        if product and line.startswith("| [`"):
+            name, method, path, auth, _ = (s.strip() for s in line.strip("|").split("|"))
+            rendered[product, name.split("`")[1], method, path.strip("`"), auth.strip("`")] += 1
     if not contracts or contracts != rendered:
         raise ValueError(f"Missing routes {contracts - rendered}. Extra routes {rendered - contracts}.")
     return len(contracts)

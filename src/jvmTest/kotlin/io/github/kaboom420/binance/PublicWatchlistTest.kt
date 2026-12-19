@@ -18,28 +18,34 @@ class PublicWatchlistTest {
     @Test
     fun oneHundredChannelsUseTwoSockets() = runBlocking {
         val transport = CountingSockets()
-        BinanceFutures(BinanceConfig(), transport).use { client ->
+        BinanceClient(ApiConfig(), transport).use { exchange ->
+            val client = exchange.usdFutures
             val instruments = client.market.exchangeInfo().data.symbols
                 .filter { it.status == "TRADING" && it.contractType == "PERPETUAL" && it.quoteAsset == "USDT" }
                 .associateBy { it.symbol.value }
-            val volumes = client.request(Endpoint.TICKER_24H).data.jsonArray
+            val volumes = client.ticker24hrPriceChangeStatistics().data.jsonArray
             val symbols = volumes.map { it.jsonObject }
                 .sortedByDescending { it.getValue("quoteVolume").jsonPrimitive.content.toDouble() }
                 .mapNotNull { instruments[it.getValue("symbol").jsonPrimitive.content]?.symbol }
                 .distinct().take(50)
             assertEquals(50, symbols.size)
 
-            val subscriptions = symbols.flatMap { listOf(Stream.bookTicker(it), Stream.markPrice(it, PriceSpeed.S1)) }
-            val expected = subscriptions.associate { it.name to it.name.substringBefore('@') }
+            val subscriptions = symbols.flatMap {
+                listOf(
+                    client.channels.individualSymbolBookTickerStreams(it.value),
+                    client.channels.markPriceStream(it.value, "1s"),
+                )
+            }
+            val expected = subscriptions.associateWith { requireNotNull(it.publicName).substringBefore('@') }
             val missing = expected.keys.toMutableSet()
             assertEquals(100, missing.size)
             var received = 0
             withTimeoutOrNull(45.seconds) {
-                client.streams.combined(*subscriptions.toTypedArray()).first { event ->
+                exchange.stream(subscriptions.first(), *subscriptions.drop(1).toTypedArray()).first { event ->
                     val reported = event.data.jsonObject.getValue("s").jsonPrimitive.content
-                    assertEquals(expected.getValue(event.stream), reported.lowercase())
+                    assertEquals(expected.getValue(event.topic), reported.lowercase())
                     received++
-                    missing.remove(event.stream)
+                    missing.remove(event.topic)
                     missing.isEmpty()
                 }
             }

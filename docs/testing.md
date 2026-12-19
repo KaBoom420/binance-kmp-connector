@@ -6,19 +6,19 @@ The default suite uses deterministic examples, simulated exchange replies and lo
 
 ## Release matrix
 
-The following checks were run for 0.2.0. Counts refer to test cases in each run, so a shared test appears on multiple targets.
+The following checks were run for 0.3.0. Counts refer to test cases in each run, so a shared test appears on multiple targets.
 
 | Target | Runtime used | Tests and coverage |
 | --- | --- | --- |
-| JVM | Linux, JDK 21, OkHttp | 78 shared and 8 JVM-specific tests. 22 separate public tests plus 3 with `-Plive=true`. |
-| Android host | JVM, OkHttp | 78 shared tests plus 3 public transport checks |
-| Android device | Android 14 emulator, API 34 | 78 shared tests plus 3 public transport checks |
-| Linux x64 | Kotlin/Native, Curl | 78 shared tests plus 3 public transport checks |
-| macOS arm64 | Apple Silicon, Darwin | 78 shared tests plus 3 public transport checks |
-| iOS Simulator arm64 | Booted iOS simulator, Darwin | 78 shared tests plus 3 public transport checks |
+| JVM | Linux, JDK 21, OkHttp | 83 shared and 8 JVM-specific tests. 22 separate public tests plus 3 with `-Plive=true`. |
+| Android host | JVM, OkHttp | 83 shared tests plus 3 public transport checks |
+| Android device | Android 14 emulator, API 34 | 83 shared tests plus 3 public transport checks |
+| Linux x64 | Kotlin/Native, Curl | 83 shared tests plus 3 public transport checks |
+| macOS arm64 | Apple Silicon, Darwin | 83 shared tests plus 3 public transport checks |
+| iOS Simulator arm64 | Booted iOS simulator, Darwin | 83 shared tests plus 3 public transport checks |
 | iOS arm64 | Kotlin/Native | Compiled. No physical iPhone test. |
-| JavaScript | Node.js and headless Chrome | 78 shared tests plus 3 public transport checks in each runtime |
-| Wasm JS | Node.js and headless Chrome | 78 shared tests plus 3 public transport checks in each runtime |
+| JavaScript | Node.js and headless Chrome | 83 shared tests plus 3 public transport checks in each runtime |
+| Wasm JS | Node.js and headless Chrome | 83 shared tests plus 3 public transport checks in each runtime |
 
 The [common suite](../src/commonTest/kotlin/io/github/kaboom420/binance) includes signing vectors, every catalogue binding, cancellation, input validation, sequence gaps, out-of-range order books, malformed responses, partial batch outcomes, order updates and compiled Dokka examples. The [public transport checks](../src/publicTest/kotlin/io/github/kaboom420/binance/PublicEngineTest.kt) read a BTCUSDT Futures depth snapshot and best quote, then verify Spot aggregate trades via REST, RPC and a stream.
 
@@ -45,7 +45,7 @@ The [toolchain versions](../gradle/libs.versions.toml) and wrapper version are p
 ./gradlew streamSoakTest -PsoakSeconds=600
 ```
 
-- `publicApiTest` uses the JVM transport. It queries the 59 public REST routes in the typed Futures client, exercises the typed market helpers and waits for regularly changing USDⓈ-M and COIN-M streams. Additional checks include demo market data, a checkpoint replay, [interrupted trade and depth feeds](../src/jvmTest/kotlin/io/github/kaboom420/binance/PublicRecoveryTest.kt), mark prices per active contract, depth reconstruction and a 50-symbol watchlist. Regional access, rate limits and quiet markets can affect results.
+- `publicApiTest` uses the JVM transport. It queries the 57 keyless REST routes in the Futures catalogue, exercises the typed market helpers and waits for regularly changing USDⓈ-M and COIN-M streams. Additional checks include demo market data, a checkpoint replay, [interrupted trade and depth feeds](../src/jvmTest/kotlin/io/github/kaboom420/binance/PublicRecoveryTest.kt), mark prices per active contract, depth reconstruction and a 50-symbol watchlist. Regional access, rate limits and quiet markets can affect results.
 - [Additional product tests](../src/jvmTest/kotlin/io/github/kaboom420/binance/PublicCatalogTest.kt) compare Spot REST and concurrent RPC replies by trade ID, subscribe to Spot and Futures streams, query Options and Alpha, check Wallet system status and Portfolio Margin connectivity, and use public Spot Demo endpoints. Use `./gradlew -Plive=true publicApiTest` to include the three common transport tests.
 - `streamSoakTest` listens to aggregate trades and local depth for BTCUSDT and BTCUSD_PERP. It checks consecutive aggregate IDs, ten levels per side, increasing book IDs within each sequence and recent activity at the deadline. The duration defaults to 600 seconds and accepts 30 through 86,400. The report separates REST replays, in-place snapshot refreshes and socket reconnects.
 - Scheduled notifications and liquidations can remain silent for the entire test window. The common tests verify their route names. No claim is made that every rare event was observed live.
@@ -77,7 +77,7 @@ An unbooted simulator can fail certificate validation even when the offline test
 
 ## Verify the packaged library
 
-The [starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/binance-kmp-connector-0.2.0-starter.zip) contains the tagged source tree and a prebuilt local repository. To verify the download on Linux, put [SHA256SUMS](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/SHA256SUMS) beside the archive and run `sha256sum --check --ignore-missing SHA256SUMS`. On macOS, compare `shasum -a 256 binance-kmp-connector-0.2.0-starter.zip` with the matching line in that file. Extract it and skip the first command below to check the packaged files before rebuilding.
+The [starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.3.0/binance-kmp-connector-0.3.0-starter.zip) contains the tagged source tree and a prebuilt local repository. To verify the download on Linux, put [SHA256SUMS](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.3.0/SHA256SUMS) beside the archive and run `sha256sum --check --ignore-missing SHA256SUMS`. On macOS, compare `shasum -a 256 binance-kmp-connector-0.3.0-starter.zip` with the matching line in that file. Extract it and skip the first command below to check the packaged files before rebuilding.
 
 ```sh
 ./gradlew publishAllPublicationsToStagingRepository

@@ -29,7 +29,9 @@ fun checkModes(keys: Credentials, demoKeys: Credentials) {
 }
 ```
 
-For a futures order book, trade recorder or batch client, use `BinanceFutures.liveTrading(keys)` for USDⓈ-M contracts or `BinanceFutures.liveTrading(keys, Product.COIN_M)` for inverse contracts. The same choice applies to `BinanceFutures.demo(demoKeys)`.
+Use `client.usdFutures` for linear contracts and `client.coinFutures` for inverse contracts.
+Their generated REST methods, typed helpers and WebSocket requests share the same local policy.
+Public reads still omit credentials on a configured client.
 
 Keep a client for the lifetime of related requests. Construct a new one when changing environments. The factory has no global switch. Existing clients, running subscriptions and in-flight requests keep their original settings. Closing a client does not cancel orders at the exchange.
 
@@ -59,25 +61,26 @@ Clients that need more than the trading factory provides can set a dedicated all
 ```kotlin
 import io.github.kaboom420.binance.*
 
-fun configuredFutures(keys: Credentials): BinanceFutures {
+fun configuredClient(keys: Credentials): BinanceClient {
     val policy = ProductionAccess.allow(
         ProductionPermission.TRADING,
         ProductionPermission.ACCOUNT_SETTINGS,
     )
-    val config = BinanceConfig(credentials = keys).withProductionAccess(policy)
-    return BinanceFutures(config)
+    val config = ApiConfig(credentials = keys, productionAccess = policy)
+    return BinanceClient(config)
 }
 ```
 
-`BinanceClient(ApiConfig(credentials = keys, productionAccess = policy))` uses the same policy for catalogue operations. Each operation exposes its required permission in `BinanceCatalog`. The capability is enforced before credentials are accessed. A grant is local to the client and cannot increase an exchange key's server-side rights.
+Each operation exposes its required permission in `BinanceCatalog`. The capability is enforced before credentials are accessed. A grant is local to the client and cannot increase an exchange key's server-side rights.
 
-## Migrating from 0.1.0
+## Handling failures
 
-- Recompile client code when upgrading. If you have an exhaustive `when` over `BinanceException`, handle the new `AccessDenied` and `Rejected` cases.
-- Existing constructors keep production orders disabled. Demo-only methods such as `demoLimitOrder` and `cancelDemoOrder` still reject any production host, including one created by `liveTrading`.
-- Use `account.limitOrder` and `account.cancelOrder` if a call site should follow the client's environment. A live client can submit real orders through those methods.
-- Existing `BinanceFutures` methods use `BinanceException.DemoOnly` for missing production access. Its `permission` names the missing capability and is null for Demo-only helpers. Catalogue calls use `BinanceException.AccessDenied` and expose the required permission.
+- A missing production grant raises `BinanceException.AccessDenied` with the requested operation and the precise `permission`.
+- `account.demoLimitOrder` and `account.cancelDemoOrder` reject any production host with `BinanceException.DemoOnly`, even when the parent has trading permission.
+- Exchange failures use `BinanceException.Rejected`. Inspect the status, error code and usage metadata. Avoid logging private payloads.
 - A timeout, broken socket, cancellation or partial batch result can leave an execution outcome uncertain. Query by client order ID and reconcile before considering another submission. The connector does not retry trading requests.
+
+[Migration from earlier versions](migration.md) covers the single client and error handling changes.
 
 ## Partner credentials
 

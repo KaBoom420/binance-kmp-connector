@@ -198,15 +198,6 @@ public abstract interface class io/github/kaboom420/binance/AsymmetricSigner {
 	public abstract fun sign ([B)[B
 }
 
-public final class io/github/kaboom420/binance/Authentication : java/lang/Enum {
-	public static final field API_KEY Lio/github/kaboom420/binance/Authentication;
-	public static final field PUBLIC Lio/github/kaboom420/binance/Authentication;
-	public static final field SIGNED Lio/github/kaboom420/binance/Authentication;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/binance/Authentication;
-	public static fun values ()[Lio/github/kaboom420/binance/Authentication;
-}
-
 public abstract interface class io/github/kaboom420/binance/BatchItem {
 	public abstract fun getIndex ()I
 }
@@ -333,6 +324,7 @@ public final class io/github/kaboom420/binance/BinanceClient : java/lang/AutoClo
 	public synthetic fun <init> (Lio/github/kaboom420/binance/ApiConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (Lio/github/kaboom420/binance/Credentials;)V
 	public fun close ()V
+	public final fun futures (Lio/github/kaboom420/binance/BinanceProduct;)Lio/github/kaboom420/binance/FuturesApi;
 	public final fun getAlgo ()Lio/github/kaboom420/binance/AlgoApi;
 	public final fun getAlpha ()Lio/github/kaboom420/binance/AlphaApi;
 	public final fun getBlockMatching ()Lio/github/kaboom420/binance/BlockMatchingApi;
@@ -384,18 +376,6 @@ public final class io/github/kaboom420/binance/BinanceClient$Companion {
 	public final fun liveTrading (Lio/github/kaboom420/binance/Credentials;)Lio/github/kaboom420/binance/BinanceClient;
 }
 
-public final class io/github/kaboom420/binance/BinanceConfig {
-	public synthetic fun <init> (Lio/github/kaboom420/binance/Product;Lio/github/kaboom420/binance/Environment;Lio/github/kaboom420/binance/Credentials;JLkotlin/time/Clock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/kaboom420/binance/Product;Lio/github/kaboom420/binance/Environment;Lio/github/kaboom420/binance/Credentials;JLkotlin/time/Clock;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getClock ()Lkotlin/time/Clock;
-	public final fun getCredentials ()Lio/github/kaboom420/binance/Credentials;
-	public final fun getEnvironment ()Lio/github/kaboom420/binance/Environment;
-	public final fun getProduct ()Lio/github/kaboom420/binance/Product;
-	public final fun getProductionAccess ()Lio/github/kaboom420/binance/ProductionAccess;
-	public final fun getReceiveWindow-UwyO8pc ()J
-	public final fun withProductionAccess (Lio/github/kaboom420/binance/ProductionAccess;)Lio/github/kaboom420/binance/BinanceConfig;
-}
-
 public abstract class io/github/kaboom420/binance/BinanceException : java/lang/Exception {
 	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 }
@@ -405,22 +385,13 @@ public final class io/github/kaboom420/binance/BinanceException$AccessDenied : i
 	public final fun getPermission ()Lio/github/kaboom420/binance/ProductionPermission;
 }
 
-public final class io/github/kaboom420/binance/BinanceException$Api : io/github/kaboom420/binance/BinanceException {
-	public fun <init> (ILjava/lang/Integer;Lio/github/kaboom420/binance/Usage;Lio/github/kaboom420/binance/Endpoint;)V
-	public final fun getCode ()Ljava/lang/Integer;
-	public final fun getEndpoint ()Lio/github/kaboom420/binance/Endpoint;
-	public final fun getStatus ()I
-	public final fun getUsage ()Lio/github/kaboom420/binance/Usage;
-}
-
 public final class io/github/kaboom420/binance/BinanceException$BookOutOfSync : io/github/kaboom420/binance/BinanceException {
 	public final fun getReason ()Lio/github/kaboom420/binance/BookIssue;
 	public final fun getUpdateId ()J
 }
 
 public final class io/github/kaboom420/binance/BinanceException$DemoOnly : io/github/kaboom420/binance/BinanceException {
-	public final fun getEndpoint ()Lio/github/kaboom420/binance/Endpoint;
-	public final fun getPermission ()Lio/github/kaboom420/binance/ProductionPermission;
+	public final fun getOperation ()Lio/github/kaboom420/binance/ApiOperation;
 }
 
 public final class io/github/kaboom420/binance/BinanceException$ListenKeyExpired : io/github/kaboom420/binance/BinanceException {
@@ -444,28 +415,6 @@ public final class io/github/kaboom420/binance/BinanceException$TradeGap : io/gi
 }
 
 public final class io/github/kaboom420/binance/BinanceException$Transport : io/github/kaboom420/binance/BinanceException {
-}
-
-public final class io/github/kaboom420/binance/BinanceFutures : java/lang/AutoCloseable {
-	public static final field Companion Lio/github/kaboom420/binance/BinanceFutures$Companion;
-	public fun <init> (Lio/github/kaboom420/binance/BinanceConfig;)V
-	public synthetic fun <init> (Lio/github/kaboom420/binance/BinanceConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun close ()V
-	public final fun getAccount ()Lio/github/kaboom420/binance/Account;
-	public final fun getBatches ()Lio/github/kaboom420/binance/BatchOrders;
-	public final fun getEnvironment ()Lio/github/kaboom420/binance/Environment;
-	public final fun getLiveTradingEnabled ()Z
-	public final fun getMarket ()Lio/github/kaboom420/binance/MarketData;
-	public final fun getStreams ()Lio/github/kaboom420/binance/FuturesStreams;
-	public final fun request (Lio/github/kaboom420/binance/Endpoint;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun request$default (Lio/github/kaboom420/binance/BinanceFutures;Lio/github/kaboom420/binance/Endpoint;Ljava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-}
-
-public final class io/github/kaboom420/binance/BinanceFutures$Companion {
-	public final fun demo (Lio/github/kaboom420/binance/Credentials;Lio/github/kaboom420/binance/Product;)Lio/github/kaboom420/binance/BinanceFutures;
-	public static synthetic fun demo$default (Lio/github/kaboom420/binance/BinanceFutures$Companion;Lio/github/kaboom420/binance/Credentials;Lio/github/kaboom420/binance/Product;ILjava/lang/Object;)Lio/github/kaboom420/binance/BinanceFutures;
-	public final fun liveTrading (Lio/github/kaboom420/binance/Credentials;Lio/github/kaboom420/binance/Product;)Lio/github/kaboom420/binance/BinanceFutures;
-	public static synthetic fun liveTrading$default (Lio/github/kaboom420/binance/BinanceFutures$Companion;Lio/github/kaboom420/binance/Credentials;Lio/github/kaboom420/binance/Product;ILjava/lang/Object;)Lio/github/kaboom420/binance/BinanceFutures;
 }
 
 public final class io/github/kaboom420/binance/BinanceProduct : java/lang/Enum {
@@ -700,7 +649,7 @@ public final class io/github/kaboom420/binance/Channels {
 	public final fun getUsdFutures ()Lio/github/kaboom420/binance/UsdFuturesChannels;
 }
 
-public final class io/github/kaboom420/binance/CoinFuturesApi {
+public final class io/github/kaboom420/binance/CoinFuturesApi : io/github/kaboom420/binance/FuturesApi {
 	public final fun accountInformation (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun accountTradeList (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun accountTradeList$default (Lio/github/kaboom420/binance/CoinFuturesApi;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
@@ -732,6 +681,7 @@ public final class io/github/kaboom420/binance/CoinFuturesApi {
 	public static synthetic fun currentAllOpenOrders$default (Lio/github/kaboom420/binance/CoinFuturesApi;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun exchangeInformation (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun futuresAccountBalance (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getChannels ()Lio/github/kaboom420/binance/CoinFuturesChannels;
 	public final fun getCurrentPositionMode (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getDownloadIdForFuturesOrderHistory (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getDownloadIdForFuturesTradeHistory (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -909,15 +859,6 @@ public final class io/github/kaboom420/binance/Contract$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/kaboom420/binance/ContractType : java/lang/Enum {
-	public static final field CURRENT_QUARTER Lio/github/kaboom420/binance/ContractType;
-	public static final field NEXT_QUARTER Lio/github/kaboom420/binance/ContractType;
-	public static final field PERPETUAL Lio/github/kaboom420/binance/ContractType;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/binance/ContractType;
-	public static fun values ()[Lio/github/kaboom420/binance/ContractType;
-}
-
 public final class io/github/kaboom420/binance/ConvertApi {
 	public final fun acceptQuote (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun cancelLimitOrder (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1073,112 +1014,6 @@ public final class io/github/kaboom420/binance/DualInvestmentApi {
 	public final fun subscribeDualInvestmentProducts-bToxSgc (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public final class io/github/kaboom420/binance/Endpoint : java/lang/Enum {
-	public static final field ACCEPT_QUOTE Lio/github/kaboom420/binance/Endpoint;
-	public static final field ACCOUNT Lio/github/kaboom420/binance/Endpoint;
-	public static final field ACCOUNT_CONFIG Lio/github/kaboom420/binance/Endpoint;
-	public static final field ACCOUNT_V2 Lio/github/kaboom420/binance/Endpoint;
-	public static final field ADL_QUANTILE Lio/github/kaboom420/binance/Endpoint;
-	public static final field ADL_RISK Lio/github/kaboom420/binance/Endpoint;
-	public static final field AGGREGATE_TRADES Lio/github/kaboom420/binance/Endpoint;
-	public static final field ALGO_ORDER Lio/github/kaboom420/binance/Endpoint;
-	public static final field ALL_ALGO_ORDERS Lio/github/kaboom420/binance/Endpoint;
-	public static final field ALL_ORDERS Lio/github/kaboom420/binance/Endpoint;
-	public static final field AMENDMENT_HISTORY Lio/github/kaboom420/binance/Endpoint;
-	public static final field ASSET_INDEX Lio/github/kaboom420/binance/Endpoint;
-	public static final field BALANCE Lio/github/kaboom420/binance/Endpoint;
-	public static final field BALANCE_V2 Lio/github/kaboom420/binance/Endpoint;
-	public static final field BASIS Lio/github/kaboom420/binance/Endpoint;
-	public static final field BOOK_TICKER Lio/github/kaboom420/binance/Endpoint;
-	public static final field CANCEL_ALGO_ORDER Lio/github/kaboom420/binance/Endpoint;
-	public static final field CANCEL_ALL Lio/github/kaboom420/binance/Endpoint;
-	public static final field CANCEL_ALL_ALGO_ORDERS Lio/github/kaboom420/binance/Endpoint;
-	public static final field CANCEL_BATCH Lio/github/kaboom420/binance/Endpoint;
-	public static final field CANCEL_ORDER Lio/github/kaboom420/binance/Endpoint;
-	public static final field CHANGE_FEE_BURN Lio/github/kaboom420/binance/Endpoint;
-	public static final field CHANGE_LEVERAGE Lio/github/kaboom420/binance/Endpoint;
-	public static final field CHANGE_MARGIN_TYPE Lio/github/kaboom420/binance/Endpoint;
-	public static final field CHANGE_MULTI_ASSETS_MODE Lio/github/kaboom420/binance/Endpoint;
-	public static final field CHANGE_POSITION_MARGIN Lio/github/kaboom420/binance/Endpoint;
-	public static final field CHANGE_POSITION_MODE Lio/github/kaboom420/binance/Endpoint;
-	public static final field CLOSE_USER_STREAM Lio/github/kaboom420/binance/Endpoint;
-	public static final field COMMISSION_RATE Lio/github/kaboom420/binance/Endpoint;
-	public static final field COMPOSITE_INDEX Lio/github/kaboom420/binance/Endpoint;
-	public static final field CONTINUOUS_KLINES Lio/github/kaboom420/binance/Endpoint;
-	public static final field CONVERT_PAIRS Lio/github/kaboom420/binance/Endpoint;
-	public static final field CONVERT_QUOTE Lio/github/kaboom420/binance/Endpoint;
-	public static final field CONVERT_STATUS Lio/github/kaboom420/binance/Endpoint;
-	public static final field COUNTDOWN_CANCEL_ALL Lio/github/kaboom420/binance/Endpoint;
-	public static final field DELIVERY_PRICE Lio/github/kaboom420/binance/Endpoint;
-	public static final field DEPTH Lio/github/kaboom420/binance/Endpoint;
-	public static final field EXCHANGE_INFO Lio/github/kaboom420/binance/Endpoint;
-	public static final field FEE_BURN Lio/github/kaboom420/binance/Endpoint;
-	public static final field FORCE_ORDERS Lio/github/kaboom420/binance/Endpoint;
-	public static final field FUNDING_INFO Lio/github/kaboom420/binance/Endpoint;
-	public static final field FUNDING_RATE Lio/github/kaboom420/binance/Endpoint;
-	public static final field GLOBAL_ACCOUNT_RATIO Lio/github/kaboom420/binance/Endpoint;
-	public static final field HISTORICAL_TRADES Lio/github/kaboom420/binance/Endpoint;
-	public static final field INCOME Lio/github/kaboom420/binance/Endpoint;
-	public static final field INCOME_EXPORT Lio/github/kaboom420/binance/Endpoint;
-	public static final field INDEX_CONSTITUENTS Lio/github/kaboom420/binance/Endpoint;
-	public static final field INDEX_PRICE_KLINES Lio/github/kaboom420/binance/Endpoint;
-	public static final field INSURANCE_BALANCE Lio/github/kaboom420/binance/Endpoint;
-	public static final field KEEP_USER_STREAM Lio/github/kaboom420/binance/Endpoint;
-	public static final field KLINES Lio/github/kaboom420/binance/Endpoint;
-	public static final field LEVERAGE_BRACKETS Lio/github/kaboom420/binance/Endpoint;
-	public static final field MARK_PRICE Lio/github/kaboom420/binance/Endpoint;
-	public static final field MARK_PRICE_KLINES Lio/github/kaboom420/binance/Endpoint;
-	public static final field MODIFY_BATCH Lio/github/kaboom420/binance/Endpoint;
-	public static final field MODIFY_ORDER Lio/github/kaboom420/binance/Endpoint;
-	public static final field MULTI_ASSETS_MODE Lio/github/kaboom420/binance/Endpoint;
-	public static final field NEW_ALGO_ORDER Lio/github/kaboom420/binance/Endpoint;
-	public static final field NEW_BATCH Lio/github/kaboom420/binance/Endpoint;
-	public static final field NEW_ORDER Lio/github/kaboom420/binance/Endpoint;
-	public static final field OPEN_ALGO_ORDERS Lio/github/kaboom420/binance/Endpoint;
-	public static final field OPEN_INTEREST Lio/github/kaboom420/binance/Endpoint;
-	public static final field OPEN_INTEREST_HISTORY Lio/github/kaboom420/binance/Endpoint;
-	public static final field OPEN_ORDER Lio/github/kaboom420/binance/Endpoint;
-	public static final field OPEN_ORDERS Lio/github/kaboom420/binance/Endpoint;
-	public static final field ORDER Lio/github/kaboom420/binance/Endpoint;
-	public static final field ORDERS_EXPORT Lio/github/kaboom420/binance/Endpoint;
-	public static final field ORDER_RATE_LIMIT Lio/github/kaboom420/binance/Endpoint;
-	public static final field PAIR_LEVERAGE_BRACKETS Lio/github/kaboom420/binance/Endpoint;
-	public static final field PING Lio/github/kaboom420/binance/Endpoint;
-	public static final field PORTFOLIO_MARGIN_ACCOUNT Lio/github/kaboom420/binance/Endpoint;
-	public static final field POSITIONS Lio/github/kaboom420/binance/Endpoint;
-	public static final field POSITIONS_V2 Lio/github/kaboom420/binance/Endpoint;
-	public static final field POSITION_MARGIN_HISTORY Lio/github/kaboom420/binance/Endpoint;
-	public static final field POSITION_MODE Lio/github/kaboom420/binance/Endpoint;
-	public static final field PREMIUM_INDEX_KLINES Lio/github/kaboom420/binance/Endpoint;
-	public static final field RECENT_TRADES Lio/github/kaboom420/binance/Endpoint;
-	public static final field REQUEST_INCOME_EXPORT Lio/github/kaboom420/binance/Endpoint;
-	public static final field REQUEST_ORDERS_EXPORT Lio/github/kaboom420/binance/Endpoint;
-	public static final field REQUEST_TRADES_EXPORT Lio/github/kaboom420/binance/Endpoint;
-	public static final field RPI_DEPTH Lio/github/kaboom420/binance/Endpoint;
-	public static final field START_USER_STREAM Lio/github/kaboom420/binance/Endpoint;
-	public static final field SYMBOL_CONFIG Lio/github/kaboom420/binance/Endpoint;
-	public static final field TAKER_VOLUME Lio/github/kaboom420/binance/Endpoint;
-	public static final field TEST_ORDER Lio/github/kaboom420/binance/Endpoint;
-	public static final field TICKER_24H Lio/github/kaboom420/binance/Endpoint;
-	public static final field TICKER_PRICE Lio/github/kaboom420/binance/Endpoint;
-	public static final field TICKER_PRICE_V1 Lio/github/kaboom420/binance/Endpoint;
-	public static final field TIME Lio/github/kaboom420/binance/Endpoint;
-	public static final field TOP_ACCOUNT_RATIO Lio/github/kaboom420/binance/Endpoint;
-	public static final field TOP_POSITION_RATIO Lio/github/kaboom420/binance/Endpoint;
-	public static final field TRADES_EXPORT Lio/github/kaboom420/binance/Endpoint;
-	public static final field TRADING_SCHEDULE Lio/github/kaboom420/binance/Endpoint;
-	public static final field TRADING_STATUS Lio/github/kaboom420/binance/Endpoint;
-	public static final field USER_TRADES Lio/github/kaboom420/binance/Endpoint;
-	public final fun getAuthentication ()Lio/github/kaboom420/binance/Authentication;
-	public final fun getDemoOnly ()Z
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public final fun getProductionPermission ()Lio/github/kaboom420/binance/ProductionPermission;
-	public final fun getVerb ()Lio/github/kaboom420/binance/Verb;
-	public final fun path (Lio/github/kaboom420/binance/Product;)Ljava/lang/String;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/binance/Endpoint;
-	public static fun values ()[Lio/github/kaboom420/binance/Endpoint;
-}
-
 public final class io/github/kaboom420/binance/Environment : java/lang/Enum {
 	public static final field DEMO Lio/github/kaboom420/binance/Environment;
 	public static final field PRODUCTION Lio/github/kaboom420/binance/Environment;
@@ -1281,22 +1116,32 @@ public final class io/github/kaboom420/binance/FundingRate$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public abstract class io/github/kaboom420/binance/FuturesApi {
+	public synthetic fun <init> (Lio/github/kaboom420/binance/BinanceClient;Lio/github/kaboom420/binance/BinanceProduct;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAccount ()Lio/github/kaboom420/binance/Account;
+	public final fun getBatches ()Lio/github/kaboom420/binance/BatchOrders;
+	public final fun getMarket ()Lio/github/kaboom420/binance/MarketData;
+	public final fun getProduct ()Lio/github/kaboom420/binance/BinanceProduct;
+	public final fun getStreams ()Lio/github/kaboom420/binance/FuturesStreams;
+	public final fun orderBookFlow--1iIpNU (Ljava/lang/String;IILio/github/kaboom420/binance/DepthSpeed;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun orderBookFlow--1iIpNU$default (Lio/github/kaboom420/binance/FuturesApi;Ljava/lang/String;IILio/github/kaboom420/binance/DepthSpeed;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun pairMarkPrices-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun pairMarkPrices-Q2hvQeU$default (Lio/github/kaboom420/binance/FuturesApi;Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun tradeFeed-E5b3M30 (Ljava/lang/String;Ljava/lang/Long;ILio/github/kaboom420/binance/ReconnectPolicy;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun tradeFeed-E5b3M30$default (Lio/github/kaboom420/binance/FuturesApi;Ljava/lang/String;Ljava/lang/Long;ILio/github/kaboom420/binance/ReconnectPolicy;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun watchOrderBook-f-HojfU (Ljava/lang/String;IILio/github/kaboom420/binance/DepthSpeed;Lio/github/kaboom420/binance/ReconnectPolicy;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun watchOrderBook-f-HojfU$default (Lio/github/kaboom420/binance/FuturesApi;Ljava/lang/String;IILio/github/kaboom420/binance/DepthSpeed;Lio/github/kaboom420/binance/ReconnectPolicy;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
 public final class io/github/kaboom420/binance/FuturesStreams {
 	public final fun aggregateTrades-PVP6LSw (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public final fun bookTicker-PVP6LSw (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public final fun candles-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/Interval;)Lkotlinx/coroutines/flow/Flow;
-	public final fun combined ([Lio/github/kaboom420/binance/Stream;)Lkotlinx/coroutines/flow/Flow;
 	public final fun depth-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/DepthSpeed;)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun depth-Q2hvQeU$default (Lio/github/kaboom420/binance/FuturesStreams;Ljava/lang/String;Lio/github/kaboom420/binance/DepthSpeed;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
-	public final fun events (Lio/github/kaboom420/binance/Stream;)Lkotlinx/coroutines/flow/Flow;
 	public final fun markPrice-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun markPrice-Q2hvQeU$default (Lio/github/kaboom420/binance/FuturesStreams;Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 	public final fun userData (Lio/github/kaboom420/binance/ListenKey;)Lkotlinx/coroutines/flow/Flow;
-}
-
-public final class io/github/kaboom420/binance/FuturesStreamsKt {
-	public static final fun pairMarkPrices-p826r_M (Lio/github/kaboom420/binance/BinanceFutures;Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;)Lkotlinx/coroutines/flow/Flow;
-	public static synthetic fun pairMarkPrices-p826r_M$default (Lio/github/kaboom420/binance/BinanceFutures;Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 }
 
 public final class io/github/kaboom420/binance/GiftCardApi {
@@ -1795,11 +1640,6 @@ public final class io/github/kaboom420/binance/OptionsChannels {
 	public final fun tradeStreams (Ljava/lang/String;)Lio/github/kaboom420/binance/StreamTopic;
 }
 
-public final class io/github/kaboom420/binance/OrderBookKt {
-	public static final fun orderBook-a6tK7yE (Lio/github/kaboom420/binance/BinanceFutures;Ljava/lang/String;IILio/github/kaboom420/binance/DepthSpeed;)Lkotlinx/coroutines/flow/Flow;
-	public static synthetic fun orderBook-a6tK7yE$default (Lio/github/kaboom420/binance/BinanceFutures;Ljava/lang/String;IILio/github/kaboom420/binance/DepthSpeed;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
-}
-
 public abstract interface class io/github/kaboom420/binance/OrderRef {
 }
 
@@ -2230,14 +2070,6 @@ public final class io/github/kaboom420/binance/PriceSpeed : java/lang/Enum {
 	public static fun values ()[Lio/github/kaboom420/binance/PriceSpeed;
 }
 
-public final class io/github/kaboom420/binance/Product : java/lang/Enum {
-	public static final field COIN_M Lio/github/kaboom420/binance/Product;
-	public static final field USD_M Lio/github/kaboom420/binance/Product;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/binance/Product;
-	public static fun values ()[Lio/github/kaboom420/binance/Product;
-}
-
 public final class io/github/kaboom420/binance/ProductionAccess {
 	public static final field Companion Lio/github/kaboom420/binance/ProductionAccess$Companion;
 	public final fun contains (Lio/github/kaboom420/binance/ProductionPermission;)Z
@@ -2292,13 +2124,6 @@ public final class io/github/kaboom420/binance/ReconnectPolicy {
 	public final fun getInitialDelay-UwyO8pc ()J
 	public final fun getMaxAttempts ()I
 	public final fun getMaxDelay-UwyO8pc ()J
-}
-
-public final class io/github/kaboom420/binance/RecoveryKt {
-	public static final fun tradeFeed-bl0CMLY (Lio/github/kaboom420/binance/BinanceFutures;Ljava/lang/String;Ljava/lang/Long;ILio/github/kaboom420/binance/ReconnectPolicy;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
-	public static synthetic fun tradeFeed-bl0CMLY$default (Lio/github/kaboom420/binance/BinanceFutures;Ljava/lang/String;Ljava/lang/Long;ILio/github/kaboom420/binance/ReconnectPolicy;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
-	public static final fun watchOrderBook-mrsudmc (Lio/github/kaboom420/binance/BinanceFutures;Ljava/lang/String;IILio/github/kaboom420/binance/DepthSpeed;Lio/github/kaboom420/binance/ReconnectPolicy;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
-	public static synthetic fun watchOrderBook-mrsudmc$default (Lio/github/kaboom420/binance/BinanceFutures;Ljava/lang/String;IILio/github/kaboom420/binance/DepthSpeed;Lio/github/kaboom420/binance/ReconnectPolicy;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 }
 
 public final class io/github/kaboom420/binance/RpcReply {
@@ -2750,56 +2575,6 @@ public final class io/github/kaboom420/binance/StocksChannels {
 	public final fun tradingStatusStream (Ljava/lang/String;)Lio/github/kaboom420/binance/StreamTopic;
 }
 
-public final class io/github/kaboom420/binance/Stream {
-	public static final field Companion Lio/github/kaboom420/binance/Stream$Companion;
-	public final fun getName ()Ljava/lang/String;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/kaboom420/binance/Stream$Companion {
-	public final fun aggregateTrades-PVP6LSw (Ljava/lang/String;)Lio/github/kaboom420/binance/Stream;
-	public final fun allBookTickers ()Lio/github/kaboom420/binance/Stream;
-	public final fun allLiquidations ()Lio/github/kaboom420/binance/Stream;
-	public final fun allMarkPrices (Lio/github/kaboom420/binance/PriceSpeed;)Lio/github/kaboom420/binance/Stream;
-	public static synthetic fun allMarkPrices$default (Lio/github/kaboom420/binance/Stream$Companion;Lio/github/kaboom420/binance/PriceSpeed;ILjava/lang/Object;)Lio/github/kaboom420/binance/Stream;
-	public final fun allMiniTickers ()Lio/github/kaboom420/binance/Stream;
-	public final fun allTickers ()Lio/github/kaboom420/binance/Stream;
-	public final fun assetIndexes ()Lio/github/kaboom420/binance/Stream;
-	public final fun bookTicker-PVP6LSw (Ljava/lang/String;)Lio/github/kaboom420/binance/Stream;
-	public final fun candles-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/Interval;)Lio/github/kaboom420/binance/Stream;
-	public final fun compositeIndex-PVP6LSw (Ljava/lang/String;)Lio/github/kaboom420/binance/Stream;
-	public final fun continuousCandles-_mRkS94 (Ljava/lang/String;Lio/github/kaboom420/binance/ContractType;Lio/github/kaboom420/binance/Interval;)Lio/github/kaboom420/binance/Stream;
-	public final fun contractInfo ()Lio/github/kaboom420/binance/Stream;
-	public final fun depth-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/DepthSpeed;)Lio/github/kaboom420/binance/Stream;
-	public static synthetic fun depth-Q2hvQeU$default (Lio/github/kaboom420/binance/Stream$Companion;Ljava/lang/String;Lio/github/kaboom420/binance/DepthSpeed;ILjava/lang/Object;)Lio/github/kaboom420/binance/Stream;
-	public final fun indexCandles-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/Interval;)Lio/github/kaboom420/binance/Stream;
-	public final fun indexPrice-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;)Lio/github/kaboom420/binance/Stream;
-	public static synthetic fun indexPrice-Q2hvQeU$default (Lio/github/kaboom420/binance/Stream$Companion;Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;ILjava/lang/Object;)Lio/github/kaboom420/binance/Stream;
-	public final fun liquidations-PVP6LSw (Ljava/lang/String;)Lio/github/kaboom420/binance/Stream;
-	public final fun markCandles-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/Interval;)Lio/github/kaboom420/binance/Stream;
-	public final fun markPrice-Q2hvQeU (Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;)Lio/github/kaboom420/binance/Stream;
-	public static synthetic fun markPrice-Q2hvQeU$default (Lio/github/kaboom420/binance/Stream$Companion;Ljava/lang/String;Lio/github/kaboom420/binance/PriceSpeed;ILjava/lang/Object;)Lio/github/kaboom420/binance/Stream;
-	public final fun miniTicker-PVP6LSw (Ljava/lang/String;)Lio/github/kaboom420/binance/Stream;
-	public final fun partialDepth-_mRkS94 (Ljava/lang/String;ILio/github/kaboom420/binance/DepthSpeed;)Lio/github/kaboom420/binance/Stream;
-	public static synthetic fun partialDepth-_mRkS94$default (Lio/github/kaboom420/binance/Stream$Companion;Ljava/lang/String;ILio/github/kaboom420/binance/DepthSpeed;ILjava/lang/Object;)Lio/github/kaboom420/binance/Stream;
-	public final fun rpiDepth-PVP6LSw (Ljava/lang/String;)Lio/github/kaboom420/binance/Stream;
-	public final fun ticker-PVP6LSw (Ljava/lang/String;)Lio/github/kaboom420/binance/Stream;
-	public final fun tradingSession ()Lio/github/kaboom420/binance/Stream;
-}
-
-public final class io/github/kaboom420/binance/StreamEvent {
-	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Lkotlinx/serialization/json/JsonElement;
-	public final fun copy (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)Lio/github/kaboom420/binance/StreamEvent;
-	public static synthetic fun copy$default (Lio/github/kaboom420/binance/StreamEvent;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;ILjava/lang/Object;)Lio/github/kaboom420/binance/StreamEvent;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getData ()Lkotlinx/serialization/json/JsonElement;
-	public final fun getStream ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
 public final class io/github/kaboom420/binance/StreamTopic {
 	public final fun getOperation ()Lio/github/kaboom420/binance/ApiOperation;
 	public final fun getPublicName ()Ljava/lang/String;
@@ -3007,7 +2782,7 @@ public final class io/github/kaboom420/binance/Usage {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/kaboom420/binance/UsdFuturesApi {
+public final class io/github/kaboom420/binance/UsdFuturesApi : io/github/kaboom420/binance/FuturesApi {
 	public final fun acceptTheOfferedQuote (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun accountInformationV2 (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun accountInformationV3 (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -3055,6 +2830,7 @@ public final class io/github/kaboom420/binance/UsdFuturesApi {
 	public final fun futuresTradingQuantitativeRulesIndicators (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun futuresTradingQuantitativeRulesIndicators$default (Lio/github/kaboom420/binance/UsdFuturesApi;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun getBnbBurnStatus (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getChannels ()Lio/github/kaboom420/binance/UsdFuturesChannels;
 	public final fun getCurrentMultiAssetsMode (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getCurrentPositionMode (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getDownloadIdForFuturesOrderHistory (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;

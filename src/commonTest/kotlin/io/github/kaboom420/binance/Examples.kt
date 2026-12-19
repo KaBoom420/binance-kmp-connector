@@ -7,31 +7,31 @@ import kotlinx.coroutines.flow.toList
 // These snippets are compiled and exercised by ExamplesTest with a local transport.
 // The caller owns the client, the checkpoint and any demo credentials.
 
-internal suspend fun readQuote(client: BinanceFutures) {
-    val result = client.market.bookTicker(Symbol("BTCUSDT"))
+internal suspend fun readQuote(client: BinanceClient) {
+    val result = client.usdFutures.market.bookTicker(Symbol("BTCUSDT"))
     val quote = result.data
     println("Bid ${quote.bidPrice} / ask ${quote.askPrice}")
     println("Used weight in one minute: ${result.usage.weight["1m"]}")
 }
 
-internal suspend fun readRawStatistics(client: BinanceFutures) {
-    val response = client.request(
-        Endpoint.OPEN_INTEREST_HISTORY,
-        mapOf("symbol" to "BTCUSDT", "period" to "5m", "limit" to "2"),
-    )
+internal suspend fun readRawStatistics(client: BinanceClient) {
+    val response = client.usdFutures.openInterestStatistics(symbol = "BTCUSDT", period = "5m", limit = 2)
     println(response.data)
 }
 
-internal suspend fun readChannels(client: BinanceFutures) {
-    val btc = Symbol("BTCUSDT")
-    val events = client.streams.combined(Stream.bookTicker(btc), Stream.aggregateTrades(btc))
+internal suspend fun readChannels(client: BinanceClient) {
+    val channels = client.usdFutures.channels
+    val events = client.stream(
+        channels.individualSymbolBookTickerStreams("BTCUSDT"),
+        channels.aggregateTradeStreams("BTCUSDT"),
+    )
     events.take(3).collect { event ->
-        println("${event.stream}  ${event.data}")
+        println("${event.topic.publicName}  ${event.data}")
     }
 }
 
-internal suspend fun resumeTrades(client: BinanceFutures, lastSavedId: Long) {
-    val trades = client.tradeFeed(
+internal suspend fun resumeTrades(client: BinanceClient, lastSavedId: Long) {
+    val trades = client.usdFutures.tradeFeed(
         symbol = Symbol("BTCUSDT"),
         afterId = lastSavedId,
         maxBackfill = 500,
@@ -44,21 +44,21 @@ internal suspend fun resumeTrades(client: BinanceFutures, lastSavedId: Long) {
     }
 }
 
-internal suspend fun readBook(client: BinanceFutures) {
-    val views = client.watchOrderBook(Symbol("BTCUSDT"), levels = 5, snapshotLimit = 100)
+internal suspend fun readBook(client: BinanceClient) {
+    val views = client.usdFutures.watchOrderBook(Symbol("BTCUSDT"), levels = 5, snapshotLimit = 100)
     val book = views.first()
     println("Best bid ${book.bids.first().price}, best ask ${book.asks.first().price}")
 }
 
-internal suspend fun closedCandles(client: BinanceFutures) {
+internal suspend fun closedCandles(client: BinanceClient) {
     val symbol = Symbol("BTCUSDT")
-    val series = client.market.candles(symbol, Interval.M5, limit = 20).data
-    val now = client.market.serverTime().data
+    val series = client.usdFutures.market.candles(symbol, Interval.M5, limit = 20).data
+    val now = client.usdFutures.market.serverTime().data
     val closed = series.filter { it.closeTime < now }
     println(closed.lastOrNull()?.close)
 }
 
-internal suspend fun submitDemoBatch(demoClient: BinanceFutures) {
+internal suspend fun submitDemoBatch(demoClient: BinanceClient) {
     check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val symbol = Symbol("BTCUSDT")
     val order = BatchOrder.Limit(
@@ -66,7 +66,7 @@ internal suspend fun submitDemoBatch(demoClient: BinanceFutures) {
         quantity = Decimal("0.001"), price = Decimal("41000.00"),
     )
     val orders = listOf(order, order.copy(clientOrderId = "idea-42-b", price = Decimal("40990.00")))
-    val result = demoClient.batches.place(orders).data
+    val result = demoClient.usdFutures.batches.place(orders).data
     for (item in result.items) {
         val reference = orders[item.index].clientOrderId
         when (item) {
@@ -77,7 +77,7 @@ internal suspend fun submitDemoBatch(demoClient: BinanceFutures) {
     }
 }
 
-internal suspend fun amendDemoBatch(demoClient: BinanceFutures, orderId: Long) {
+internal suspend fun amendDemoBatch(demoClient: BinanceClient, orderId: Long) {
     check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val replacement = Amendment(
         symbol = Symbol("BTCUSDT"),
@@ -87,19 +87,19 @@ internal suspend fun amendDemoBatch(demoClient: BinanceFutures, orderId: Long) {
         price = Decimal("41010.00"),
         modifyId = 12L,
     )
-    val result = demoClient.batches.modify(listOf(replacement)).data
+    val result = demoClient.usdFutures.batches.modify(listOf(replacement)).data
     println("Acknowledged: ${result.allAcknowledged}")
 }
 
-internal suspend fun cancelDemoBatch(demoClient: BinanceFutures) {
+internal suspend fun cancelDemoBatch(demoClient: BinanceClient) {
     check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val ids = listOf(OrderRef.Client("idea-42-a"), OrderRef.Client("idea-42-b"))
-    val outcomes = demoClient.batches.cancel(Symbol("BTCUSDT"), ids).data
+    val outcomes = demoClient.usdFutures.batches.cancel(Symbol("BTCUSDT"), ids).data
     println("Needs reconciliation: ${outcomes.needsReconciliation}")
 }
 
-internal suspend fun readOrderUpdates(client: BinanceFutures, key: ListenKey) {
-    val updates = client.streams.orderUpdates(key).take(2).toList()
+internal suspend fun readOrderUpdates(client: BinanceClient, key: ListenKey) {
+    val updates = client.usdFutures.streams.orderUpdates(key).take(2).toList()
     for (update in updates) {
         println("${update.symbol}  ${update.status}  cumulative ${update.filledQuantity}")
     }

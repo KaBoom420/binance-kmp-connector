@@ -18,7 +18,7 @@
 
 **An independent Kotlin Multiplatform client for the Binance API.** Read Spot prices, stream Futures trades, query Options and access Margin, Wallet, Convert, Earn and other products from shared Kotlin code. Built with Ktor, coroutines, Flow and kotlinx.serialization.
 
-**[v0.2.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.2.0)** &nbsp; · &nbsp; [Starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/binance-kmp-connector-0.2.0-starter.zip) &nbsp; · &nbsp; [API docs (ZIP)](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/binance-kmp-connector-0.2.0-dokka.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/SHA256SUMS) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
+**[v0.3.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.3.0)** &nbsp; · &nbsp; [Starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.3.0/binance-kmp-connector-0.3.0-starter.zip) &nbsp; · &nbsp; [API docs (ZIP)](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.3.0/binance-kmp-connector-0.3.0-dokka.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.3.0/SHA256SUMS) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
 
 | REST methods | WebSocket commands | Stream topics | Kotlin targets |
 | ---: | ---: | ---: | ---: |
@@ -28,7 +28,7 @@ The [product catalogue](docs/products.md) maps **1,139 operations** to the 49 pu
 
 > **Production trading is disabled by default.** Public data needs no key. Supplying keys alone leaves order entry and account changes disabled. Start with public data or [Demo](docs/access.md) for testing.
 
-## Try three APIs in one coroutine
+## Read REST, WebSocket RPC and streams in one coroutine
 
 ```kotlin
 import io.github.kaboom420.binance.*
@@ -47,7 +47,7 @@ suspend fun readMarket() {
         }
 
         // Streaming. Taking five events closes this subscription.
-        client.stream(Channels.usdFutures.aggregateTradeStreams("BTCUSDT"))
+        client.stream(client.usdFutures.channels.aggregateTradeStreams("BTCUSDT"))
             .take(5)
             .collect { event -> println(event.data) }
     }
@@ -56,7 +56,7 @@ suspend fun readMarket() {
 
 ## Quick start
 
-Download the [starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/binance-kmp-connector-0.2.0-starter.zip), [verify its checksum](docs/testing.md#verify-the-packaged-library) and extract it. With JDK 21, run one of these commands from the archive root. The [sample](samples/market-reader/src/main/kotlin/Main.kt) uses the included local Maven repository. It requires no account, keys or Android SDK. Gradle retrieves external dependencies on first use.
+Download the [starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.3.0/binance-kmp-connector-0.3.0-starter.zip), [verify its checksum](docs/testing.md#verify-the-packaged-library) and extract it. With JDK 21, run one of these commands from the archive root. The [sample](samples/market-reader/src/main/kotlin/Main.kt) uses the included local Maven repository. It requires no account, keys or Android SDK. Gradle retrieves external dependencies on first use.
 
 ```sh
 ./gradlew -p samples/market-reader run --args="BTCUSDT 5 SPOT"
@@ -72,7 +72,7 @@ The first command streams five live Spot events. The second reads five recent ag
 Use the included Gradle wrapper, JDK 21 and Android SDK platform 37. Set `ANDROID_HOME` to your SDK directory. On Windows, use `gradlew.bat`.
 
 ```sh
-git clone --branch v0.2.0 https://github.com/KaBoom420/binance-kmp-connector.git
+git clone --branch v0.3.0 https://github.com/KaBoom420/binance-kmp-connector.git
 cd binance-kmp-connector
 ./gradlew publishAllPublicationsToStagingRepository
 ./gradlew -p samples/market-reader run --args="BTCUSDT 5 SPOT"
@@ -101,7 +101,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kaboom420:binance-kmp-connector:0.2.0")
+            implementation("io.github.kaboom420:binance-kmp-connector:0.3.0")
         }
     }
 }
@@ -111,12 +111,12 @@ kotlin {
 
 **Choose a constructor.** To switch from Demo to live order entry, replace `BinanceClient.demo(demoKeys)` with `BinanceClient.liveTrading(keys)` using a separate production key pair. The change applies only to the new client.
 
-| Mode | Product APIs | Typed Futures helpers |
-| --- | --- | --- |
-| Public reads | `BinanceClient()` | `BinanceFutures()` |
-| Private reads | `BinanceClient(keys)` | `BinanceFutures(BinanceConfig(credentials = keys))` |
-| Virtual orders | `BinanceClient.demo(demoKeys)` | `BinanceFutures.demo(demoKeys)` |
-| **Real orders** | **`BinanceClient.liveTrading(keys)`** | **`BinanceFutures.liveTrading(keys)`** |
+| Mode | One client for every supported product |
+| --- | --- |
+| Public reads | `BinanceClient()` |
+| Private reads | `BinanceClient(keys)` |
+| Virtual orders | `BinanceClient.demo(demoKeys)` |
+| **Real orders** | **`BinanceClient.liveTrading(keys)`** |
 
 ```kotlin
 import io.github.kaboom420.binance.*
@@ -137,12 +137,36 @@ Creating a client sends no request. A live client can place, modify and cancel o
 | Find a product or request | `BinanceClient`, `BinanceCatalog` | [Product index and official references](docs/products.md) |
 | Receive one or many event streams | `client.stream(Channels.…, …)` | [Grouping, routing and cancellation](docs/streams.md#subscribe-to-several-products) |
 | Use a bidirectional connection | `client.spot.withWebSocket { … }` | [Request IDs, user updates and timeouts](docs/streams.md#send-websocket-requests) |
-| Get typed Futures data | `BinanceFutures().market` | [Quotes, candles, executions, funding and order books](docs/coverage.md) |
-| Record consecutive Futures trades | `tradeFeed` | [Deduplication, checkpointing and gap recovery](docs/streams.md#resume-an-aggregate-trade-recorder) |
-| Maintain a synchronized Futures book | `watchOrderBook` | [Snapshot and sequence checks](docs/streams.md#keep-a-local-order-book) |
-| Submit or reconcile Futures batches | `batches`, `streams.orderUpdates` | [Per-item outcomes and partial fills](docs/batches.md) |
+| Get typed Futures data | `client.usdFutures.market` | [Quotes, candles, executions, funding and order books](docs/coverage.md) |
+| Record consecutive Futures trades | `client.usdFutures.tradeFeed` | [Deduplication, checkpointing and gap recovery](docs/streams.md#resume-an-aggregate-trade-recorder) |
+| Maintain a synchronized Futures book | `client.coinFutures.watchOrderBook` | [Snapshot and sequence checks](docs/streams.md#keep-a-local-order-book) |
+| Submit or reconcile Futures batches | `client.usdFutures.batches` | [Per-item outcomes and partial fills](docs/batches.md) |
 
-Use the product APIs for named parameters and full JSON responses. The Futures helpers add typed models and recovery. Their [164 product-specific routes](docs/coverage.md) overlap the main catalogue and are counted once. `Decimal` preserves text and trailing zeros. Keep high-precision values out of floating-point conversions.
+### One client for snapshots and reliable streams
+
+```kotlin
+import io.github.kaboom420.binance.*
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.take
+
+suspend fun record() {
+    BinanceClient().use { client ->
+        val futures = client.usdFutures
+        val btc = Symbol("BTCUSDT")
+        val book = futures.watchOrderBook(btc, levels = 5).first()
+        println(book.bids.first().price)
+
+        val cursor = futures.market.aggregateTrades(btc, limit = 1).data.single().id
+        futures.tradeFeed(btc, afterId = cursor).take(5).collect { event ->
+            println("${event.trade.id}  ${event.source}  ${event.trade.price}")
+        }
+    }
+}
+```
+
+Use `client.coinFutures` for inverse contracts. Each service offers raw JSON, typed data,
+private account helpers and recovery on the same connection pool. See the [165 Futures REST
+bindings](docs/coverage.md).
 
 ## Targets
 

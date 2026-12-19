@@ -4,6 +4,8 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.headersOf
+import io.ktor.http.parseQueryString
+import io.ktor.http.content.OutgoingContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -30,7 +32,9 @@ class BatchOrdersTest {
             assertEquals("demo-fapi.binance.com", req.url.host)
             assertEquals("/fapi/v1/batchOrders", req.url.encodedPath)
             assertEquals("test-only-api-key", req.headers["X-MBX-APIKEY"])
-            val wire = req.url.parameters.getAll("batchOrders")!!.single()
+            assertTrue(req.url.parameters.isEmpty())
+            val fields = parseQueryString((req.body as OutgoingContent.ByteArrayContent).bytes().decodeToString())
+            val wire = fields.getAll("batchOrders")!!.single()
             val orders = json.parseToJsonElement(wire).jsonArray
             assertEquals(2, orders.size)
             assertEquals("batch/1:x", orders[0].jsonObject.getValue("newClientOrderId").jsonPrimitive.content)
@@ -40,14 +44,15 @@ class BatchOrdersTest {
             // Independent HMAC vector. This also catches double-encoding, reordering and decimal changes.
             assertEquals(
                 "de9acae652e24f1f77ebcbe66077f05ee6837c0ce540842d70291633a0bf847e",
-                req.url.parameters.getAll("signature")!!.single(),
+                fields.getAll("signature")!!.single(),
             )
             respond(
                 """[{"symbol":"BTCUSDT","orderId":9007199254740993,"status":"NEW","clientOrderId":"batch/1:x"},{"code":-2010,"msg":"rejected"}]""",
                 headers = headersOf("X-MBX-ORDER-COUNT-10S", "2"),
             )
         }
-        BinanceFutures(demo(), KtorTransport(HttpClient(engine) { connectorDefaults() })).use { client ->
+        BinanceClient(demo(), KtorTransport(HttpClient(engine) { connectorDefaults() })).use { exchange ->
+            val client = exchange.usdFutures
             val response = client.batches.place(listOf(first, next))
             assertEquals(1, requests)
             assertEquals(2L, response.usage.orders["10s"])
@@ -69,7 +74,8 @@ class BatchOrdersTest {
     @Test
     fun modifyAndCancelUseCorrectIdsAndDoNotReplayARejection() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(Product.COIN_M), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.coinFutures
             val orders = client.batches
             val order = """{"symbol":"BTCUSD_PERP","orderId":123,"clientOrderId":"abc"}"""
             val second = """{"symbol":"BTCUSD_PERP","orderId":124,"clientOrderId":"def"}"""
@@ -77,9 +83,11 @@ class BatchOrdersTest {
             assertTrue(orders.modify(listOf(change, change.copy(reference = OrderRef.Client("def")))).data.allAcknowledged)
             val request = tape.requests.single()
             assertEquals(Verb.PUT, request.verb)
-            assertTrue(request.url.startsWith("https://demo-dapi.binance.com/dapi/v1/batchOrders?batchOrders=%5B"))
-            assertTrue("%22orderId%22%3A123" in request.url)
-            assertTrue("%22origClientOrderId%22%3A%22def%22" in request.url)
+            assertEquals("https://demo-dapi.binance.com/dapi/v1/batchOrders", request.url)
+            val payload = requireNotNull(request.body)
+            assertTrue(payload.startsWith("batchOrders=%5B"))
+            assertTrue("%22orderId%22%3A123" in payload)
+            assertTrue("%22origClientOrderId%22%3A%22def%22" in payload)
             val ids = listOf(OrderRef.Exchange(123), OrderRef.Exchange(124))
             assertTrue(orders.cancel(inverse, ids).data.allAcknowledged)
             assertTrue("orderIdList=%5B123%2C124%5D" in tape.requests[1].url)
@@ -96,7 +104,8 @@ class BatchOrdersTest {
     @Test
     fun incompleteOrMismatchedRepliesNeverBecomeFalseSuccess() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val wrongId = """{"symbol":"BTCUSDT","orderId":123,"clientOrderId":"other"}"""
             val correct = """{"symbol":"BTCUSDT","orderId":123,"clientOrderId":"batch/1:x"}"""
             for (bad in listOf(
@@ -116,7 +125,7 @@ class BatchOrdersTest {
             assertIs<BatchItem.Unconfirmed>(result.items[1])
             tape.reply = { Reply(503, """{"code":-1008}""", emptyMap()) }
             val before = tape.requests.size
-            assertFailsWith<BinanceException.Api> { client.batches.place(listOf(first)) }
+            assertFailsWith<BinanceException.Rejected> { client.batches.place(listOf(first)) }
             assertEquals(before + 1, tape.requests.size)
             tape.reply = { throw CancellationException("cancelled") }
             assertFailsWith<CancellationException> { client.batches.place(listOf(first)) }
@@ -127,7 +136,8 @@ class BatchOrdersTest {
     @Test
     fun unknownExecutionAndConflictingIdentifiersNeedReconciliation() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val accepted = """{"symbol":"BTCUSDT","orderId":123,"clientOrderId":"batch/1:x","status":"NEW"}"""
             val rejected = """{"code":-2010,"msg":"rejected"}"""
             val pending = """{"code":-1007,"msg":"timeout"}"""
@@ -150,11 +160,12 @@ class BatchOrdersTest {
     @Test
     fun amendmentCorrelationIsCheckedWhenEchoed() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(Product.COIN_M), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.coinFutures
             val target = change.copy(modifyId = 987)
             tape.reply = { Reply(200, """[{"symbol":"BTCUSD_PERP","orderId":123,"modifyId":987}]""", emptyMap()) }
             assertTrue(client.batches.modify(listOf(target)).data.allAcknowledged)
-            assertTrue("%22modifyId%22%3A987" in tape.requests.single().url)
+            assertTrue("%22modifyId%22%3A987" in requireNotNull(tape.requests.single().body))
             assertTrue(client.batches.modify(listOf(change.copy(modifyId = 654))).data.needsReconciliation)
             assertFailsWith<IllegalArgumentException> { client.batches.modify(listOf(change, target)) }
         }
@@ -163,7 +174,8 @@ class BatchOrdersTest {
     @Test
     fun limitsAndDuplicateIdsAreEnforcedBeforeIo() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             val orders = client.batches
             val batch = List(6) { first.copy(clientOrderId = "id-$it") }
             val changes = List(6) { change.copy(reference = OrderRef.Exchange(it + 1L)) }
@@ -195,36 +207,40 @@ class BatchOrdersTest {
     @Test
     fun lowLevelBatchRequestsAreAlsoBounded() = runTest {
         val tape = Tape()
-        BinanceFutures(demo(), tape).use { client ->
+        BinanceClient(demo(), tape).use { exchange ->
+            val client = exchange.usdFutures
             for (invalid in listOf("0", "[{}]", "[]", "invalid", "[{", "{}", """[{"x":1},1]""")) {
                 assertFailsWith<IllegalArgumentException> {
-                    client.request(Endpoint.NEW_BATCH, mapOf("batchOrders" to invalid))
+                    exchange.request(usdRest("placeMultipleOrders"), arguments("batchOrders" to json.parseToJsonElement(invalid)))
                 }
             }
             val malformed = listOf(
-                Endpoint.NEW_BATCH to """[{"x":1}]""",
-                Endpoint.NEW_BATCH to """[{"symbol":"BTCUSDT","side":"BUY"}]""",
-                Endpoint.NEW_BATCH to """[{"symbol":"BTCUSDT","side":"BUY","type":"LIMIT","newClientOrderId":"!"}]""",
-                Endpoint.MODIFY_BATCH to """[{"symbol":"BTCUSDT","side":"BUY","orderId":0}]""",
-                Endpoint.MODIFY_BATCH to """[{"symbol":"BTCUSDT","side":"BUY","orderId":1,"origClientOrderId":"t"}]""",
+                usdRest("placeMultipleOrders") to """[{"x":1}]""",
+                usdRest("placeMultipleOrders") to """[{"symbol":"BTCUSDT","side":"BUY"}]""",
+                usdRest("placeMultipleOrders") to """[{"symbol":"BTCUSDT","side":"BUY","type":"LIMIT","newClientOrderId":"!"}]""",
+                usdRest("modifyMultipleOrders") to """[{"symbol":"BTCUSDT","side":"BUY","orderId":0}]""",
+                usdRest("modifyMultipleOrders") to """[{"symbol":"BTCUSDT","side":"BUY","orderId":1,"origClientOrderId":"t"}]""",
             )
             for ((endpoint, orders) in malformed) {
-                assertFailsWith<IllegalArgumentException> { client.request(endpoint, mapOf("batchOrders" to orders)) }
+                assertFailsWith<IllegalArgumentException> { exchange.request(endpoint, arguments("batchOrders" to json.parseToJsonElement(orders))) }
             }
             for (invalid in listOf("[0]", "[1,1]", """["x"]""", "[1,2,3,4,5,6,7,8,9,10,11]")) {
                 assertFailsWith<IllegalArgumentException> {
-                    client.request(Endpoint.CANCEL_BATCH, mapOf("symbol" to "XYZ", "orderIdList" to invalid))
+                    client.cancelMultipleOrders("XYZ", orderIdList = json.parseToJsonElement(invalid).jsonArray)
                 }
             }
             assertFailsWith<IllegalArgumentException> {
-                client.request(Endpoint.CANCEL_BATCH, mapOf("symbol" to "XYZ", "orderIdList" to "[1]", "origClientOrderIdList" to "[]"))
+                client.cancelMultipleOrders(
+                    "XYZ", json.parseToJsonElement("[1]").jsonArray, json.parseToJsonElement("[]").jsonArray,
+                )
             }
             assertTrue(tape.requests.isEmpty())
         }
-        BinanceFutures(BinanceConfig(), tape).use { client ->
-            assertFailsWith<BinanceException.DemoOnly> { client.batches.place(listOf(first)) }
-            assertFailsWith<BinanceException.DemoOnly> { client.batches.modify(listOf(change)) }
-            assertFailsWith<BinanceException.DemoOnly> { client.batches.cancel(btc, listOf(OrderRef.Client("abc"))) }
+        BinanceClient(ApiConfig(), tape).use { exchange ->
+            val client = exchange.usdFutures
+            assertFailsWith<BinanceException.AccessDenied> { client.batches.place(listOf(first)) }
+            assertFailsWith<BinanceException.AccessDenied> { client.batches.modify(listOf(change)) }
+            assertFailsWith<BinanceException.AccessDenied> { client.batches.cancel(btc, listOf(OrderRef.Client("abc"))) }
             assertTrue(tape.requests.isEmpty())
         }
     }
