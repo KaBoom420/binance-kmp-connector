@@ -21,6 +21,8 @@ import kotlinx.serialization.json.long
 /**
  * A combined subscription envelope from [FuturesStreams.combined].
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect)
+ *
  * @property stream Exact subscription name from [Stream.name]. Use this to route arrays as well as objects.
  * @property data Original JSON event or event array. The outer combined-stream envelope is removed.
  */
@@ -28,6 +30,8 @@ public data class StreamEvent(public val stream: String, public val data: JsonEl
 
 /**
  * Live kline for one contract and interval. The same open time can appear many times.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#kline-candlestick-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#kline-candlestick-streams)
  *
  * @property symbol Contract matching the subscription.
  * @property eventTime Exchange publication time in epoch milliseconds.
@@ -45,6 +49,8 @@ public data class CandleUpdate(
  * A diff for one Futures order book. Each changed level carries an absolute quantity.
  * Zero removes the level. Compare [previousId] with the last applied [finalId] after the
  * initial snapshot bridge. [orderBook] implements this sequence check.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/public#diff-book-depth-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#diff-book-depth-streams)
  *
  * @property symbol Contract whose price levels changed.
  * @property firstId First update ID covered by the diff, the Binance `U` field.
@@ -73,6 +79,8 @@ public data class DepthUpdate(
  *
  * Malformed messages and unexpected symbols produce [BinanceException.Protocol]. Collect
  * from a shared scope with `shareIn` when several consumers need the same data.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect)
  */
 public class FuturesStreams internal constructor(
     private val config: BinanceConfig,
@@ -81,6 +89,8 @@ public class FuturesStreams internal constructor(
 ) {
     /**
      * Subscribe to one public channel and expose each unwrapped JSON payload.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect)
      *
      * @param stream A [Stream] supported by the current [Product].
      * @return A cold flow of JSON objects or arrays, with no transparent reconnect.
@@ -95,6 +105,8 @@ public class FuturesStreams internal constructor(
      * Merge channels while retaining the source [StreamEvent.stream] for each event.
      * A separate connection is created for each required Binance route. Event order is preserved
      * within each connection. Losing any connection cancels the group to avoid silent partial data.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect)
      *
      * @param streams At least one public stream. Duplicates are removed. Each route accepts up to 1,024 names.
      * @return A cold flow of tagged events. Cancel and recollect to change the subscription set.
@@ -126,6 +138,8 @@ public class FuturesStreams internal constructor(
     /**
      * Collect private account, execution and session events as raw JSON objects.
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/user-data-streams) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/user-data-streams)
+     *
      * @param listenKey A key created for the same product and environment via [Account.startUserStream].
      * @return One private session per collector. Watch for `listenKeyExpired` and schedule renewal yourself.
      * @see orderUpdates
@@ -139,6 +153,8 @@ public class FuturesStreams internal constructor(
     /**
      * Subscribe to live aggregate executions for [symbol].
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#aggregate-trade-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#aggregate-trade-streams)
+     *
      * @return Each aggregate as received, without deduplication or backfill. Use [tradeFeed] to recover gaps.
      */
     public fun aggregateTrades(symbol: Symbol): Flow<AggregateTrade> =
@@ -149,6 +165,8 @@ public class FuturesStreams internal constructor(
     /**
      * Collect mark and index prices for [symbol] at the requested [speed].
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#mark-price-stream) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#mark-price-stream)
+     *
      * @return Valuation snapshots. Use [pairMarkPrices] for every active contract of an underlying pair.
      */
     public fun markPrice(symbol: Symbol, speed: PriceSpeed = PriceSpeed.S3): Flow<MarkPriceUpdate> =
@@ -156,6 +174,8 @@ public class FuturesStreams internal constructor(
 
     /**
      * Follow every best-bid or best-ask update reported for [symbol].
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/public#individual-symbol-book-ticker-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#individual-symbol-book-ticker-streams)
      *
      * @return Best prices, quantities, exchange transaction time and update ID.
      */
@@ -173,6 +193,8 @@ public class FuturesStreams internal constructor(
 
     /**
      * Subscribe to the forming and final candles of [symbol] for [interval].
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#kline-candlestick-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#kline-candlestick-streams)
      *
      * @return Updates keyed by [Candle.openTime]. Use [CandleUpdate.closed] to select completed bars.
      */
@@ -195,6 +217,8 @@ public class FuturesStreams internal constructor(
 
     /**
      * Receive absolute depth changes for [symbol] at the selected [speed].
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/public#diff-book-depth-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#diff-book-depth-streams)
      *
      * @return Raw diffs with sequence numbers. Each event alone is insufficient to reconstruct the book.
      * @see orderBook
@@ -235,6 +259,8 @@ public class FuturesStreams internal constructor(
 /**
  * One streaming valuation for a single contract.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#mark-price-stream) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#mark-price-stream)
+ *
  * @property symbol Contract producing the event.
  * @property eventTime Event time in epoch milliseconds.
  * @property markPrice Mark price for this contract.
@@ -255,6 +281,8 @@ public data class MarkPriceUpdate(
  * Resolve trading contracts from [MarketData.exchangeInfo] once per collection and subscribe
  * to individual symbol mark prices over one combined socket. Each event identifies its contract.
  * Recollect after a listing or expiry to refresh the instrument list.
+ *
+ * Binance documentation · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#mark-price-of-all-symbols-of-a-pair)
  *
  * @param pair Underlying exchange pair, for example `BTCUSD` for inverse BTC contracts.
  * @param speed Requested price update interval for all selected symbols.

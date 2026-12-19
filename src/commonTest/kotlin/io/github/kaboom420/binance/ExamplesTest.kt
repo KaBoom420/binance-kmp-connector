@@ -2,6 +2,7 @@ package io.github.kaboom420.binance
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.flow
@@ -70,6 +71,18 @@ class ExamplesTest {
             readOrderUpdates(client, ListenKey("local-example"))
             assertTrue(tape.requests.all { it.url.startsWith("https://demo-fapi.binance.com/") })
             assertEquals(listOf(Verb.POST, Verb.PUT, Verb.DELETE), tape.requests.map { it.verb })
+        }
+
+        // Even a client with explicit trading access must fail these Demo examples locally.
+        val untouched = Tape()
+        val policy = ProductionAccess.allow(ProductionPermission.TRADING)
+        val live = BinanceConfig(credentials = demo().credentials).withProductionAccess(policy)
+        BinanceFutures(live, untouched).use { client ->
+            assertTrue(client.liveTradingEnabled)
+            assertFailsWith<IllegalStateException> { submitDemoBatch(client) }
+            assertFailsWith<IllegalStateException> { amendDemoBatch(client, 42) }
+            assertFailsWith<IllegalStateException> { cancelDemoBatch(client) }
+            assertTrue(untouched.requests.isEmpty())
         }
     }
 }

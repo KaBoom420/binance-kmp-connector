@@ -14,6 +14,8 @@ import kotlinx.serialization.json.long
  * [filledQuantity] is cumulative. Summing this value across updates would double-count fills.
  * The execution field describes the event and the status field describes the resulting state.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/user-data-streams) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/user-data-streams)
+ *
  * @property symbol Contract to which this order belongs.
  * @property orderId Exchange order ID, unique within a symbol.
  * @property clientOrderId Original client ID or an exchange-generated reference.
@@ -63,6 +65,8 @@ public data class OrderUpdate(
 /**
  * Collect regular order events from the private user-data stream. Account events and lightweight
  * trade notifications are ignored so that a single execution is not counted twice.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/user-data-streams) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/user-data-streams)
  *
  * @param listenKey Active credential returned by [Account.startUserStream].
  * @return One [OrderUpdate] per full order notification. Keepalive remains the caller's responsibility.

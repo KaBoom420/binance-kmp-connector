@@ -14,7 +14,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.kaboom420:binance-kmp-connector:0.1.0")
+    implementation("io.github.kaboom420:binance-kmp-connector:0.2.0")
 }
 
 kotlin { jvmToolchain(21) }

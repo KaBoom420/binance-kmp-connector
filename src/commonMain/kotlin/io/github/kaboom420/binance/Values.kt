@@ -8,6 +8,8 @@ import kotlinx.serialization.Serializable
  * `1.00` and `1` remain distinct. Use decimal arithmetic for calculations. The order helpers
  * also require positive, fixed-point values that meet the symbol's trading filters.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition)
+ *
  * @throws IllegalArgumentException If the value is malformed or longer than 128 characters.
  *
  * @property text Original decimal representation with an optional sign and exponent.
@@ -29,6 +31,8 @@ private val DECIMAL = Regex("""-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?""")
  * Instrument name or underlying pair, such as `BTCUSDT` or `BTCUSD_PERP`. Copy the spelling
  * from [Contract.symbol] or [Contract.pair]. Validation checks syntax only.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition)
+ *
  * @property value Wire name. Stream factories lowercase it while REST requests preserve its case.
  */
 @JvmInline
@@ -47,6 +51,8 @@ public value class Symbol(public val value: String) {
 
 /**
  * Supported exchange candle durations. Case matters, particularly for [MONTH] and [M1].
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition)
  *
  * @property wire Exact REST and WebSocket interval suffix.
  */
@@ -97,7 +103,11 @@ public enum class Interval(public val wire: String) {
     MONTH("1M"),
 }
 
-/** Contract series used by [Stream.continuousCandles]. */
+/**
+ * Contract series used by [Stream.continuousCandles].
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition)
+ */
 public enum class ContractType {
     /** Perpetual series with no fixed expiry. */
     PERPETUAL,
@@ -109,7 +119,11 @@ public enum class ContractType {
     NEXT_QUARTER,
 }
 
-/** Buy or sell side of an order or the aggressor in a reported trade. */
+/**
+ * Buy or sell side of an order or the aggressor in a reported trade.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition)
+ */
 public enum class Side {
     /** Buy the contract or identify a buyer-initiated trade. */
     BUY,
@@ -121,6 +135,8 @@ public enum class Side {
 /**
  * Sensitive user-stream token, bound to one account and environment. Pass the object directly
  * to [FuturesStreams.userData]. Avoid logging the underlying value.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/user-data-streams) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/user-data-streams)
  *
  * @property value Unescaped token returned by the listen-key endpoint.
  */

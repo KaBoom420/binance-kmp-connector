@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="312" viewBox="0 0 1440 312" role="img" aria-labelledby="title description">
   <title id="title">Binance KMP Connector</title>
-  <desc id="description">Kotlin Multiplatform Futures client. REST and WebSocket streams for USD-margined and coin-margined contracts. The illustration shows bid and ask depth.</desc>
+  <desc id="description">Independent Kotlin Multiplatform connector for Binance REST, WebSocket RPC and data streams. The illustration shows bid and ask depth.</desc>
   <defs>
     <linearGradient id="back" x2="1" y2=".25">
       <stop stop-color="#0d1729"/>
@@ -35,7 +35,7 @@
     <g font-family="Arial, Liberation Sans, sans-serif">
       <text x="116" y="76" font-size="21" font-weight="700" letter-spacing="3.4" fill="#ffce53">KOTLIN MULTIPLATFORM</text>
       <text x="58" y="169" textLength="720" lengthAdjust="spacingAndGlyphs" font-size="67" font-weight="700" letter-spacing="-2.7" fill="#f3f7ff">Binance KMP Connector</text>
-      <text x="62" y="242" font-size="28" fill="#c0cfe5">Futures REST <tspan fill="#627792"> / </tspan> WebSockets <tspan fill="#627792"> / </tspan> Coroutines</text>
+      <text x="62" y="242" font-size="28" fill="#c0cfe5">REST <tspan fill="#627792"> / </tspan> WebSocket API <tspan fill="#627792"> / </tspan> Streams <tspan fill="#627792"> / </tspan> Coroutines</text>
     </g>
     <g stroke-linecap="round" stroke-linejoin="round">
       <path fill="url(#bids)" d="M850 96h26v12h17v6h29v19h20v7h17v16h23v8h16v6h32v29h21v6h18v9h15v19h14v5h17v16h15v58H850Z"/>

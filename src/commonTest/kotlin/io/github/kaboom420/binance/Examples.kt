@@ -59,6 +59,7 @@ internal suspend fun closedCandles(client: BinanceFutures) {
 }
 
 internal suspend fun submitDemoBatch(demoClient: BinanceFutures) {
+    check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val symbol = Symbol("BTCUSDT")
     val order = BatchOrder.Limit(
         symbol = symbol, side = Side.BUY, clientOrderId = "idea-42-a",
@@ -77,6 +78,7 @@ internal suspend fun submitDemoBatch(demoClient: BinanceFutures) {
 }
 
 internal suspend fun amendDemoBatch(demoClient: BinanceFutures, orderId: Long) {
+    check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val replacement = Amendment(
         symbol = Symbol("BTCUSDT"),
         reference = OrderRef.Exchange(orderId),
@@ -90,6 +92,7 @@ internal suspend fun amendDemoBatch(demoClient: BinanceFutures, orderId: Long) {
 }
 
 internal suspend fun cancelDemoBatch(demoClient: BinanceFutures) {
+    check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val ids = listOf(OrderRef.Client("idea-42-a"), OrderRef.Client("idea-42-b"))
     val outcomes = demoClient.batches.cancel(Symbol("BTCUSDT"), ids).data
     println("Needs reconciliation: ${outcomes.needsReconciliation}")

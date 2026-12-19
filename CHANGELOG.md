@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.2.0) · 2026-12-19
+
+### Product APIs
+
+- Added `BinanceClient` with [38 products](docs/products.md) including Spot, USDⓈ-M and COIN-M Futures, Options, Margin, Portfolio Margin, Wallet, Convert and Earn.
+- Generated named Kotlin functions for 954 REST operations, 85 WebSocket commands and 100 stream templates. Every binding has a direct link to the corresponding Binance reference. [Reproduce the catalogue checks](catalog/README.md).
+- Added concurrent [WebSocket requests](docs/streams.md#send-websocket-requests), private event delivery, grouped subscriptions across products and cancellation handling. Failed requests are never replayed automatically.
+- Added a public Spot stream and a Spot WebSocket RPC mode to the [sample](samples/market-reader/src/main/kotlin/Main.kt).
+
+### Safety and compatibility
+
+- Existing constructors keep production trading disabled. Use `BinanceClient.liveTrading(keys)` or `BinanceFutures.liveTrading(keys)` for explicit order entry. Other capabilities require their own permissions. The [access guide](docs/access.md) covers Demo, credentials and migration.
+- Added external signing support and separate credentials for restricted partner APIs. Product access remains subject to Binance approval.
+- Kept the typed Futures helpers, including [partial batch results](docs/batches.md), the trade recorder and synchronized books. The 164 helper routes overlap the catalogue totals.
+- Recompile consumers and handle `BinanceException.AccessDenied` and `BinanceException.Rejected` in exhaustive exception handling.
+- Published through GitHub with local Maven artifacts, offline KDoc and SHA-256 checksums. Maven Central is pending. See [the test matrix and limitations](docs/testing.md) before integrating.
+
 ## [0.1.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.1.0) · 2026-12-19
 
 Initial source release for Binance USDⓈ-M and COIN-M Futures.

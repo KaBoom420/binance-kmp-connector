@@ -12,7 +12,7 @@ plugins {
 }
 
 group = "io.github.kaboom420"
-version = "0.1.0"
+version = "0.2.0"
 
 kotlin {
     explicitApi()
@@ -110,7 +110,9 @@ dokka {
 }
 
 // The generated site contains distributed JavaScript, icons and fonts.
-val documentationNotices = listOf("LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt", "licenses/Binance-MIT.txt")
+val projectNotices = listOf("LICENSE", "NOTICE", "TRADEMARKS.md", "THIRD-PARTY-NOTICES.txt")
+val licenseNotices = listOf("licenses/Binance-MIT.txt", "licenses/Binance-Postman-MIT.txt")
+val documentationNotices = (projectNotices + licenseNotices)
     .map { layout.projectDirectory.file(it).asFile to it }
 val documentationFolder = layout.buildDirectory.dir("dokka/html")
 tasks.named("dokkaGeneratePublicationHtml") {
@@ -124,8 +126,8 @@ tasks.named("dokkaGeneratePublicationHtml") {
 
 tasks.withType<Jar>().configureEach {
     if (name == "jvmJar" || name.endsWith("SourcesJar") || name.endsWith("DokkaJavadocJar")) {
-        from(listOf("LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt")) { into("META-INF") }
-        from("licenses/Binance-MIT.txt") { into("META-INF/licenses") }
+        from(projectNotices) { into("META-INF") }
+        from(licenseNotices) { into("META-INF/licenses") }
     }
 }
 
@@ -137,7 +139,7 @@ mavenPublishing {
     }
     pom {
         name.set("Binance KMP Connector")
-        description.set("Unofficial Kotlin Multiplatform REST and WebSocket client for Binance Futures")
+        description.set("Independent Kotlin Multiplatform connector for Binance REST, WebSocket RPC and streams across Spot, Futures, Options and other products.")
         url.set(repositoryUrl)
         licenses {
             license {
@@ -180,7 +182,7 @@ val jvmTests = tasks.named<Test>("jvmTest") {
 
 tasks.register<Test>("publicApiTest") {
     group = "verification"
-    description = "Read public Binance Futures REST and WebSocket data without credentials"
+    description = "Read public Binance market data via REST, WebSocket RPC and streams without credentials"
     testClassesDirs = jvmTests.get().testClassesDirs
     classpath = jvmTests.get().classpath
     include("**/Public*Test.class")

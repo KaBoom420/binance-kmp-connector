@@ -2,9 +2,13 @@
 
 # Batch orders and reconciliation
 
-**Signed changes are limited to Binance Demo.** The client rejects production mutations before dispatch, including calls through `request(Endpoint, …)`. You can run the packaged sample and the entire test suite without an account.
+**Batch orders follow the client's environment.** Production order entry requires [explicit trading access](access.md). The examples on this page check for Demo before placing, amending or cancelling an order. The sample app and automated tests require no account.
 
 A batch is one request for several independent operations. Acknowledgment, execution and settlement are different events. Some items can succeed while others fail. The connector does not split a batch, undo successful items or automatically repeat a write.
+
+## Futures batches
+
+The following limits apply to the typed `BinanceFutures` helpers for USDⓈ-M and COIN-M.
 
 | Operation | Typed API | Items | Identifier |
 | --- | --- | ---: | --- |
@@ -20,13 +24,7 @@ The following snippets use `io.github.kaboom420.binance.*` and `kotlinx.coroutin
 
 ```kotlin
 fun demoClient(credentials: Credentials): BinanceFutures =
-    BinanceFutures(
-        BinanceConfig(
-            product = Product.USD_M,
-            environment = Environment.DEMO,
-            credentials = credentials,
-        )
-    )
+    BinanceFutures.demo(credentials)
 ```
 
 Use an API key and its matching HMAC secret for signed operations. Close the client when finished. The connector creates the timestamp, receive window, encoded query and signature. Keep the host clock synchronized. Raw parameter values must be unescaped.
@@ -37,6 +35,7 @@ The prices, quantities and client IDs below are fixtures from the [compiled exam
 
 ```kotlin
 suspend fun submitDemoBatch(demoClient: BinanceFutures) {
+    check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val symbol = Symbol("BTCUSDT")
     val order = BatchOrder.Limit(
         symbol = symbol, side = Side.BUY, clientOrderId = "idea-42-a",
@@ -73,6 +72,7 @@ Amendments use absolute replacement terms. The optional `modifyId` helps correla
 
 ```kotlin
 suspend fun amendDemoBatch(demoClient: BinanceFutures, orderId: Long) {
+    check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val replacement = Amendment(
         symbol = Symbol("BTCUSDT"),
         reference = OrderRef.Exchange(orderId),
@@ -90,11 +90,18 @@ Use `OrderRef.Exchange(id)` for exchange IDs or `OrderRef.Client(id)` for caller
 
 ```kotlin
 suspend fun cancelDemoBatch(demoClient: BinanceFutures) {
+    check(demoClient.environment == Environment.DEMO) { "A Demo client is required" }
     val ids = listOf(OrderRef.Client("idea-42-a"), OrderRef.Client("idea-42-b"))
     val outcomes = demoClient.batches.cancel(Symbol("BTCUSDT"), ids).data
     println("Needs reconciliation: ${outcomes.needsReconciliation}")
 }
 ```
+
+## Options and other products
+
+For [Options batch placement](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-options/api/rest-api/trade#place-multiple-orders), `client.options.placeMultipleOrders(orders)` takes a `JsonArray` of 1–10 orders. It returns the original JSON and rate-limit counters. Inspect every result and reconcile ambiguous outcomes against the Options account. The `BatchItem` types and the Futures limits above apply only to `BinanceFutures.batches`.
+
+An aggregate trade event groups market executions. A batch groups order instructions. Never infer the status of an individual order from public aggregate trades. Use the [product catalogue](products.md) to find the appropriate order lookup and private stream.
 
 ## Watch execution
 

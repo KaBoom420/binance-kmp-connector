@@ -62,10 +62,12 @@ def verify(suffix, extension, version):
     if not suffix:
         require(targets == {MODULE + s for s in FORMATS if s}, "Incomplete root target metadata")
     with ZipFile(folder / (prefix + "-sources.jar")) as sources:
-        require(any(f.endswith("/BinanceFutures.kt") for f in sources.namelist()), f"Missing sources for {module}")
+        for name in ("BinanceFutures", "BinanceClient", "SpotApi", "OptionsApi", "SpotSocket", "Channels"):
+            require(any(f.endswith(f"/{name}.kt") for f in sources.namelist()), f"Missing {name} for {module}")
     with ZipFile(folder / (prefix + "-javadoc.jar")) as docs:
         require("index.html" in docs.namelist(), f"Missing documentation for {module}")
-        for notice in ("LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt", "licenses/Binance-MIT.txt"):
+        for notice in ("LICENSE", "NOTICE", "TRADEMARKS.md", "THIRD-PARTY-NOTICES.txt",
+                       "licenses/Binance-MIT.txt", "licenses/Binance-Postman-MIT.txt"):
             require(docs.read(notice) == (ROOT / notice).read_bytes(), f"Missing or stale {notice} in {module}")
     count = 0
     for path in folder.iterdir():

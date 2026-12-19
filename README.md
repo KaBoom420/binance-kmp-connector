@@ -3,65 +3,84 @@
 </h1>
 
 <p align="center">
-  <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
-  <a href="docs/streams.md">WebSockets</a> &nbsp;·&nbsp;
-  <a href="docs/batches.md">Batch orders</a> &nbsp;·&nbsp;
-  <a href="docs/coverage.md">API coverage</a> &nbsp;·&nbsp;
-  <a href="docs/testing.md">Test matrix</a> &nbsp;·&nbsp;
-  <a href="docs/beta.md">Beta testing</a> &nbsp;·&nbsp;
-  <a href="https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.1.0/binance-kmp-connector-0.1.0-dokka.zip">API docs (ZIP)</a>
+  <a href="https://github.com/KaBoom420/binance-kmp-connector/releases/latest"><img src="https://img.shields.io/github/v/release/KaBoom420/binance-kmp-connector?display_name=tag&amp;label=latest%20release&amp;labelColor=111e33&amp;color=ffce53&amp;style=for-the-badge&amp;logo=github&amp;logoColor=white" height="28" alt="Latest GitHub release"></a>
 </p>
 
-An independent **Kotlin Multiplatform** client for **Binance USDⓈ-M and COIN-M Futures**. Read quotes, follow aggregate trades in order and maintain a local order book from shared Kotlin code.
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
+  <a href="docs/products.md">38 products</a> &nbsp;·&nbsp;
+  <a href="docs/streams.md">WebSockets</a> &nbsp;·&nbsp;
+  <a href="docs/batches.md">Batch orders</a> &nbsp;·&nbsp;
+  <a href="#switch-to-live-trading">Trading modes</a> &nbsp;·&nbsp;
+  <a href="docs/testing.md">Test matrix</a> &nbsp;·&nbsp;
+  <a href="docs/beta.md">Beta testing</a>
+</p>
 
-**[v0.1.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.1.0)** &nbsp; · &nbsp; Kotlin 2.5.0 &nbsp; · &nbsp; Ktor 3.6.3 &nbsp; · &nbsp; Coroutines 1.11.0 &nbsp; · &nbsp; [Apache 2.0](LICENSE)
+**An independent Kotlin Multiplatform client for the Binance API.** Read Spot prices, stream Futures trades, query Options and access Margin, Wallet, Convert, Earn and other products from shared Kotlin code. Built with Ktor, coroutines, Flow and kotlinx.serialization.
 
-## Read a quote and follow trades
+**[v0.2.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.2.0)** &nbsp; · &nbsp; [Starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/binance-kmp-connector-0.2.0-starter.zip) &nbsp; · &nbsp; [API docs (ZIP)](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/binance-kmp-connector-0.2.0-dokka.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/SHA256SUMS) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
 
-The default configuration reads public market data without an API key. Signed trading and account changes are restricted to **Binance Demo**, including calls through the low-level REST API.
+| REST methods | WebSocket commands | Stream topics | Kotlin targets |
+| ---: | ---: | ---: | ---: |
+| **954** | **85** | **100** | **8** |
+
+The [product catalogue](docs/products.md) maps **1,139 operations** to the 49 published schemas in this [Binance API reference snapshot](catalog/README.md). Every method links to its official specification. Some products require Binance approval. [Test results](docs/testing.md) distinguish local checks from public exchange tests.
+
+> **Production trading is disabled by default.** Public data needs no key. Supplying keys alone leaves order entry and account changes disabled. Start with public data or [Demo](docs/access.md) for testing.
+
+## Try three APIs in one coroutine
 
 ```kotlin
 import io.github.kaboom420.binance.*
 import kotlinx.coroutines.flow.take
 
 suspend fun readMarket() {
-    val symbol = Symbol("BTCUSDT")
-    BinanceFutures().use { client ->
-        val quote = client.market.bookTicker(symbol)
-        println("bid=${quote.data.bidPrice} ask=${quote.data.askPrice}")
+    BinanceClient().use { client ->
+        // REST. Keep the unmodified response fields and inspect rate-limit counters.
+        val quote = client.spot.tickerBookTicker(symbol = "BTCUSDT")
+        println(quote.data)
+        println(quote.usage)
 
-        client.tradeFeed(symbol).take(5).collect { event ->
-            val t = event.trade
-            println("${t.id} ${t.aggressor} ${t.quantity} @ ${t.price} (${event.source})")
+        // RPC. One connection supports concurrent requests with separate response IDs.
+        client.spot.withWebSocket {
+            println(tradesAggregate("BTCUSDT", limit = 3).result)
         }
+
+        // Streaming. Taking five events closes this subscription.
+        client.stream(Channels.usdFutures.aggregateTradeStreams("BTCUSDT"))
+            .take(5)
+            .collect { event -> println(event.data) }
     }
 }
 ```
 
-`Decimal` keeps the original text, including trailing zeros. Identifiers are Kotlin `Long` values on every target. Keep the client alive while collecting. Share a client across coroutines and call `close()` once when done.
-
 ## Quick start
 
-**Try the prebuilt library.** Download the [starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.1.0/binance-kmp-connector-0.1.0-starter.zip) and [checksums](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.1.0/SHA256SUMS). Extract the archive, open its top-level folder and run the sample with JDK 21. Gradle downloads the external dependencies on first use. No Android SDK, account or API key is needed for this sample.
+Download the [starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.2.0/binance-kmp-connector-0.2.0-starter.zip), [verify its checksum](docs/testing.md#verify-the-packaged-library) and extract it. With JDK 21, run one of these commands from the archive root. The [sample](samples/market-reader/src/main/kotlin/Main.kt) uses the included local Maven repository. It requires no account, keys or Android SDK. Gradle retrieves external dependencies on first use.
 
 ```sh
+./gradlew -p samples/market-reader run --args="BTCUSDT 5 SPOT"
+./gradlew -p samples/market-reader run --args="BTCUSDT 5 SPOT_RPC"
 ./gradlew -p samples/market-reader run --args="BTCUSDT 5 USD_M"
+./gradlew -p samples/market-reader run --args="BTCUSD_PERP 5 COIN_M"
 ```
 
-**Build from source.** To rebuild all publications, use JDK 21, the Android SDK with platform 37 and the included Gradle wrapper. Set `ANDROID_HOME` to your SDK directory.
+The first command streams five live Spot events. The second reads five recent aggregates in one WebSocket request. The Futures examples check trade IDs and mark any records recovered over REST.
+
+### Build from source
+
+Use the included Gradle wrapper, JDK 21 and Android SDK platform 37. Set `ANDROID_HOME` to your SDK directory. On Windows, use `gradlew.bat`.
 
 ```sh
-git clone --branch v0.1.0 https://github.com/KaBoom420/binance-kmp-connector.git
+git clone --branch v0.2.0 https://github.com/KaBoom420/binance-kmp-connector.git
 cd binance-kmp-connector
 ./gradlew publishAllPublicationsToStagingRepository
-./gradlew -p samples/market-reader run --args="BTCUSDT 5 USD_M"
+./gradlew -p samples/market-reader run --args="BTCUSDT 5 SPOT"
 ```
-
-For inverse contracts, try `BTCUSD_PERP 5 COIN_M`. The [runnable sample](samples/market-reader/src/main/kotlin/Main.kt) prints the bid and ask, then five aggregate trades and their source.
 
 ### Use it in another Kotlin project
 
-The starter ZIP and the source build both provide a local Maven repository under `build/staging`. Point Gradle at its absolute path and keep the usual repositories for transitive dependencies. Maven Central publication is pending.
+This release is available through GitHub. **Maven Central publication is pending.** Use the absolute path to `build/staging` from the starter ZIP or the source build. Keep the other repositories for transitive dependencies.
 
 ```kotlin
 // settings.gradle.kts
@@ -82,25 +101,48 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kaboom420:binance-kmp-connector:0.1.0")
+            implementation("io.github.kaboom420:binance-kmp-connector:0.2.0")
         }
     }
 }
 ```
 
+## Switch to live trading
+
+**Choose a constructor.** To switch from Demo to live order entry, replace `BinanceClient.demo(demoKeys)` with `BinanceClient.liveTrading(keys)` using a separate production key pair. The change applies only to the new client.
+
+| Mode | Product APIs | Typed Futures helpers |
+| --- | --- | --- |
+| Public reads | `BinanceClient()` | `BinanceFutures()` |
+| Private reads | `BinanceClient(keys)` | `BinanceFutures(BinanceConfig(credentials = keys))` |
+| Virtual orders | `BinanceClient.demo(demoKeys)` | `BinanceFutures.demo(demoKeys)` |
+| **Real orders** | **`BinanceClient.liveTrading(keys)`** | **`BinanceFutures.liveTrading(keys)`** |
+
+```kotlin
+import io.github.kaboom420.binance.*
+
+fun tradingClient(keys: Credentials): BinanceClient {
+    val client = BinanceClient.liveTrading(keys)
+    check(client.liveTradingEnabled)
+    return client // The caller owns this client and closes it when finished.
+}
+```
+
+Creating a client sends no request. A live client can place, modify and cancel orders, including batches, and execute conversions. Withdrawals, transfers, borrowing and leverage changes need separate permissions. `liveTradingEnabled` reports local policy only. The exchange decides which operations your account and key may use. See [access and key handling](docs/access.md) for scope, migration and Demo limits.
+
 ## Choose an API
 
-| What you need | Entry point | Behavior |
+| Goal | Entry point | Details |
 | --- | --- | --- |
-| Recent trades, quotes, candles and funding | `market` | Typed results with rate-limit counters |
-| Raw or combined streams | `streams.events`, `streams.combined` | Partitions subscriptions by route and closes sockets on cancellation |
-| Consecutive aggregate trades | `tradeFeed` | Deduplicates IDs, marks REST replays and stops at unresolved gaps |
-| A synchronized book | `orderBook`, `watchOrderBook` | Checks update IDs and refreshes the snapshot on the active socket when the verified range runs out |
-| Demo batch orders | `batches` | Per-item acknowledgments, rejections and uncertain results |
-| Order updates | `streams.orderUpdates` | Distinguishes the last fill from cumulative volume |
-| Other REST operations | `request(Endpoint, …)` | 164 product-specific routes with fixed hosts, verbs and authentication |
+| Find a product or request | `BinanceClient`, `BinanceCatalog` | [Product index and official references](docs/products.md) |
+| Receive one or many event streams | `client.stream(Channels.…, …)` | [Grouping, routing and cancellation](docs/streams.md#subscribe-to-several-products) |
+| Use a bidirectional connection | `client.spot.withWebSocket { … }` | [Request IDs, user updates and timeouts](docs/streams.md#send-websocket-requests) |
+| Get typed Futures data | `BinanceFutures().market` | [Quotes, candles, executions, funding and order books](docs/coverage.md) |
+| Record consecutive Futures trades | `tradeFeed` | [Deduplication, checkpointing and gap recovery](docs/streams.md#resume-an-aggregate-trade-recorder) |
+| Maintain a synchronized Futures book | `watchOrderBook` | [Snapshot and sequence checks](docs/streams.md#keep-a-local-order-book) |
+| Submit or reconcile Futures batches | `batches`, `streams.orderUpdates` | [Per-item outcomes and partial fills](docs/batches.md) |
 
-For a multi-symbol feed, see [a watchlist of 50 symbols](docs/streams.md#a-watchlist-of-50-symbols). For a recorder, start with [durable checkpoints and gap recovery](docs/streams.md#resume-an-aggregate-trade-recorder). Each [batch result](docs/batches.md#place-and-inspect-every-result) preserves the input index, including partial failures.
+Use the product APIs for named parameters and full JSON responses. The Futures helpers add typed models and recovery. Their [164 product-specific routes](docs/coverage.md) overlap the main catalogue and are counted once. `Decimal` preserves text and trailing zeros. Keep high-precision values out of floating-point conversions.
 
 ## Targets
 
@@ -112,28 +154,25 @@ For a multi-symbol feed, see [a watchlist of 50 symbols](docs/streams.md#a-watch
 | macOS arm64, iOS arm64, iOS Simulator arm64 | Darwin | Apple Silicon and iOS devices |
 | JS, Wasm JS | Ktor JS | Node.js and browsers with Fetch and WebSocket support |
 
-Browser requests depend on CORS and local network access. Keep API secrets on trusted servers. The connector does not load environment variables, files or credentials on its own.
+Browser access depends on CORS and browser WebSocket restrictions. Keep signing keys on a trusted backend. The library never loads credentials from files or environment variables by itself.
 
 ## Build and test
 
+Built with Kotlin 2.5.0, Ktor 3.6.3 and Coroutines 1.11.0.
+
 ```sh
+python3 tools/generate.py --check
 ./gradlew check
 ./gradlew publicApiTest
 ./gradlew streamSoakTest -PsoakSeconds=600
 ./gradlew dokkaGenerate
+python3 tools/verify_docs.py
 ```
 
-`check` runs deterministic tests for enabled host targets and checks the public ABI. The network tasks are opt-in and use only keyless endpoints. The [API reference](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.1.0/binance-kmp-connector-0.1.0-dokka.zip) includes the complete HTML site. For local search and navigation, [serve the generated documentation](docs/testing.md#build-locally) on localhost. See the [test matrix](docs/testing.md) for platform prerequisites, device checks and known limits.
+`check` uses local fixtures and checks the public ABI. The two network tasks use public market data without credentials. See the [verification guide](docs/testing.md), [beta checklist](docs/beta.md) and [changelog](CHANGELOG.md). To browse locally, [serve the generated documentation](docs/testing.md#build-locally).
 
-## Project map
+## License and trademarks
 
-- [Public API and wire models](src/commonMain/kotlin/io/github/kaboom420/binance) · shared Kotlin code
-- [Compiled examples](src/commonTest/kotlin/io/github/kaboom420/binance/Examples.kt) · examples used by Dokka and the test suite
-- [Market reader](samples/market-reader) · a separate JVM project consuming the staged artifacts
-- [Release notes](CHANGELOG.md) · changes and limitations by version
+**BINANCE is a trademark of Binance Holdings Limited.** This project is independent. Binance does not sponsor, endorse or certify it. The name describes API compatibility. See the [trademark notice](TRADEMARKS.md), [WIPO record](https://www.wipo.int/amc/en/domains/decisions/pdf/2023/dae2023-0008.pdf#page=2) and [Binance terms](https://www.binance.com/en/terms).
 
-## Scope and license
-
-This is an unofficial Futures client. Spot, Options, the request/response WebSocket trading API and live order placement are outside this release. The connector provides data and transport, with no trading strategy or background service.
-
-[Apache License 2.0](LICENSE) · [Notice and upstream attribution](NOTICE) · [Binance MIT license](licenses/Binance-MIT.txt) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
+[Apache License 2.0](LICENSE) · [Attribution](NOTICE) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Binance Developer Docs](https://developers.binance.com/en/docs/catalog)

@@ -1,0 +1,397 @@
+field	description
+accountIds	List of account identifiers to associate with the group.
+accountInfo	Payment account data in the format required by the selected rail.
+accountList	Linked accounts and their identity data.
+accountType	Account category used by the product.
+activatePrice	Activation threshold for a trailing order.
+activationPrice	Price threshold for activating the trailing order.
+activeOnly	Limit the result to active entries.
+address	Destination address for the selected network.
+addressName	User-defined address book label.
+addressTag	Destination tag or memo where required by the network.
+adjustmentAmount	Amount by which to adjust the existing balance or collateral.
+after	Continuation cursor from a prior response.
+algoId	Exchange identifier of an algorithmic order.
+algoType	Algorithm family used for the order.
+amount	Amount in the units of the requested asset.
+amountIn	Amount supplied as input to a conversion.
+apiAgentCode	Agent code assigned to the integration.
+apiKey	Target margin key being managed. This field is separate from authentication.
+apiKeyPublicKey	Public key for asymmetric API access.
+apiName	Human-readable name assigned to the managed key.
+apiPaymentMethod	Payment rail selected for this currency.
+aprPeriod	Window over which the annualized rate was measured.
+archived	Include or select archived data according to this product.
+asset	Asset code used by the selected product.
+assetCode	Exchange asset identifier.
+assetName	Name of the asset to filter.
+assetNames	Set of names to include in the result.
+assets	Requested asset list in the format required by this endpoint.
+autoCloseType	Reason or mechanism for an automatic close.
+autoRepay	Whether the account should automatically repay applicable debt.
+autoRepayAtCancel	Whether cancellation attempts to repay associated borrowing.
+autoSubscribe	Whether future eligible balances should be subscribed automatically.
+balance	Balance threshold or supplied account amount.
+baseAmount	Amount in units of the base asset.
+baseAsset	Asset traded against the quote currency.
+baseToken	Code of the source token.
+baseTokenAmount	Quantity of the base token.
+batchOrders	Array of complete order objects. Futures placement and amendment accept one to five entries.
+beginDay	First day of the reporting period.
+beginNavDay	First day of the net asset value range.
+beginTime	Lower timestamp for the requested period.
+beneficiaryPii	Beneficiary identity data. Keep it out of application logs.
+blockOrderMatchingKey	Reference shared by participants in a block order.
+borrowCoin	Asset being borrowed.
+borrowUid	Identifier of the borrower.
+brokerId	Binance-issued broker identifier.
+brokerMainAccountId	Primary broker account identifier.
+brokerSubAccountId	Identifier assigned to the broker's linked account.
+callbackRate	Trailing order callback rate in the units specified by the market.
+canFixApiReading	Read permission for FIX sessions.
+canFixApiTrading	Trading permission for FIX sessions.
+canFuturesTrade	Futures trading permission for the managed key.
+canMarginLoanRepay	Margin borrowing and repayment permission.
+canTrade	Trading permission or filter for the specified account.
+canUniversalTransfer	Permission to use universal transfers.
+canVanillaOptions	Options trading permission.
+cancelInfoList	Array of cancellation references for this wallet.
+cancelNewClientOrderId	New client reference for the cancellation.
+cancelOrderId	Exchange ID of the order being replaced.
+cancelOrigClientOrderId	Original client reference of the order being replaced.
+cancelReplaceMode	Whether the replacement can proceed if cancellation fails.
+cancelRestrictions	Restrict cancellation to a specified order state.
+chainId	Chain identifier used by the token contract.
+channelId	Identifier of the channel handling this request.
+clientAlgoId	Client reference for the algorithmic order.
+clientId	Client identifier assigned to the integration.
+clientOrderId	Application-supplied reference for matching a response to an order.
+clientOrderIds	Array of client order references.
+clientTranId	Application-supplied transaction reference. Keep it for reconciliation.
+closePosition	Whether triggering closes the entire position.
+code	Product-specific code. A redeemable code must be kept secret.
+coin	Coin code as returned by the product catalogue.
+collateralAccountId	Account supplying collateral.
+collateralAmount	Amount of the collateral asset.
+collateralCoin	Asset posted as collateral.
+collateralReturn	Whether collateral should be returned when repaying the debt.
+computeCommissionRates	Request commission rate estimates for the simulated order.
+contractAddress	Token contract address on the specified network.
+contractType	Series such as perpetual or a dated contract.
+convertType	Direction or type of the conversion.
+countdownTime	Cancellation countdown in milliseconds. Use zero only where the product supports disarming it.
+countryCode	Country code for this customer's payment method.
+currency	Currency of the payment.
+current	Page number for this query.
+customerId	Customer identifier used by the partner.
+date	Calendar date of the requested report.
+deltaEnabled	Whether to use the account's delta mode.
+deltaLimit	Exposure threshold for market maker protection.
+depositAmount	Amount of the deposited asset.
+depositId	Exchange deposit reference.
+destAccount	Account that will receive the transfer.
+direction	Requested movement or sort direction.
+downloadId	Identifier returned when requesting an asynchronous report.
+dt	Date used to select the reporting period.
+dualSidePosition	Whether to use separate long and short legs.
+duration	Requested duration in the product's documented units.
+dustQuotaAssetToTargetAssetPrice	Conversion price for residual balances.
+email	Account email address. Treat it as sensitive.
+enableEuropeanOptions	Whether to enable European options for this account.
+enableFutureTrade	Whether to allow futures trading on the managed key.
+enableMargin	Whether to enable margin features for this account.
+enableSpot	Whether the linked account participates in the Spot service.
+enableTrade	Whether to permit trading on the managed key.
+enabled	Requested state of the setting.
+endDate	End of the requested date range in the format accepted by this service.
+endDay	Last day of the reporting period.
+endNavDay	Last day of the net asset value range.
+endTime	Upper time bound in Unix milliseconds.
+endTimestamp	Upper timestamp for the requested period.
+endpoint	Endpoint label to report in usage statistics.
+entityCustomerId	Customer identifier assigned by the integrating business.
+eventId	Identifier of the relevant event.
+eventType	Category of events to return.
+eventTypes	Array of event categories to include.
+exercisedCoin	Asset delivered on exercise.
+expiration	Expiry timestamp or date in the product's wire format.
+expirationDate	Expiry date exactly as listed by the options market.
+expiredType	Filter by the manner of expiration.
+ext	Additional payment provider fields.
+externalUid	Corresponding user identifier on the partner platform.
+faceToken	Verification token from the identity workflow. Treat it as sensitive.
+feeBurn	Whether to pay applicable trading fees with BNB.
+feeRateBps	Fee rate in basis points.
+fileDataList	Array of requested supporting documents. Never log the body.
+filter	Subscription filter in the format defined for this stream.
+filterResult	Filter applied to the returned records.
+first	Number of records requested from the current cursor.
+fromAccountType	Account type supplying the transferred assets.
+fromAllocationId	First allocation identifier for pagination.
+fromAmount	Amount to spend in the source asset.
+fromAsset	Asset to exchange or transfer.
+fromEmail	Email of the source account.
+fromExecutionId	First execution identifier for pagination.
+fromId	Starting identifier for ID-based pagination.
+fromPreventedMatchId	First prevented match identifier for pagination.
+fromSymbol	Source instrument of the transfer.
+fromToken	Token to exchange.
+fromTokenAmount	Number of source tokens.
+fromUserEmail	Email of the account sending the assets.
+frozenTimeInMilliseconds	Duration of the protection freeze in milliseconds.
+fullRepayment	Whether to clear the entire outstanding amount.
+fundTransferAmount	Optional auto-transfer amount in wei. Placing an order with this field also requires TRANSFERS.
+fundingSource	Source of funds for the requested purchase.
+futureType	Futures market category.
+futures	Futures permission or filter for the account.
+futuresTrade	Whether to allow futures trading.
+futuresType	Futures account family.
+goodTillDate	Expiration timestamp for the order, in Unix milliseconds.
+groupCode	Code of the existing commission group.
+groupId	Identifier assigned to a subaccount group or a risk unit.
+groupName	Name of the new or updated group.
+icebergQty	Visible quantity of an iceberg order.
+id	Identifier of the record in this product.
+idList	List of identifiers to process.
+includeSource	Whether to include source metadata in the response.
+incomeType	Category of income to include in the results.
+interestBNBBurn	Whether to pay margin interest in BNB.
+interval	Candle interval or stream frequency. Uppercase and lowercase units can differ.
+investAsset	Asset committed to this investment.
+investCoin	Currency of the investment.
+investorId	Identifier of the investor in this portfolio.
+ip	IP address or address list in the required format.
+ipAddress	Address associated with the requested IP filter or allowlist.
+ipAddresses	IP addresses to add to or remove from the allowlist.
+isFlexibleRate	Select variable-rate borrowing.
+isFreeze	Requested freeze state.
+isIsolated	Select isolated margin instead of cross margin.
+isMmp	Whether market maker protection applies to this order.
+isolatedSymbol	Market whose isolated margin account is being addressed.
+issuerRequestId	Reference supplied by the issuing application.
+kycInfo	Structured identity verification payload. Contains sensitive information.
+kycType	Identity verification category for this customer.
+l1Category	Top-level prediction market category.
+l2Category	Second-level prediction market category.
+lang	Locale passed in the language header.
+lastId	Cursor taken from the previous page.
+lastTime	Time cursor from the previous page.
+legs	Array of instrument legs participating in a block order.
+level	Number of price levels on each side.
+levels	Number of top order book levels per side.
+leverage	Requested initial leverage for this contract.
+limit	Maximum number of records or order book levels to request.
+limitPrice	Maximum buy or minimum sell price.
+limitStrategyId	Strategy reference for the limit leg.
+limitStrategyType	Strategy classification for the limit leg.
+liquidity	Requested liquidity classification.
+listClientOrderId	Client reference shared by the order list.
+listenKey	Private stream credential from the listen-key endpoint.
+loanAccountId	Account associated with the debt.
+loanAmount	Principal amount of the loan.
+loanCoin	Currency of the debt.
+loanTerm	Requested borrowing term.
+locale	Language or locale tag expected by the product.
+makerAdjustment	Adjustment to the maker rate.
+makerAmount	Amount offered by the maker.
+makerCommission	Maker commission rate.
+makerMarkup	Markup applied to the maker rate.
+marginAsset	Asset providing margin for the position.
+marginCallLevel	Threshold for a margin call.
+marginMakerCommission	Maker rate for margin trades.
+marginTakerCommission	Taker rate for margin trades.
+marginTrade	Margin trading permission.
+marginType	Cross or isolated collateral mode.
+marketId	Prediction market identifier.
+marketTopicId	Event or topic identifier in the prediction market catalogue.
+maxLeverage	Maximum leverage for this account.
+modifyId	Identifier of a particular order amendment.
+multiAssetsMargin	Whether multiple assets contribute to futures margin.
+name	User-defined label for this resource.
+needBalanceDetail	Whether to include detailed balances.
+needBtcValuation	Whether to include the BTC equivalent.
+network	Network identifier for this coin.
+newClientOrderId	Unique client reference for reconciliation after an uncertain submission.
+newClientStrategyId	Strategy reference supplied for the new order.
+newOrderRespType	Response detail requested after order submission.
+newQty	Revised quantity remaining on the order.
+notional	Value of the position or order in the quoted currency.
+oauthClientId	Identifier issued to the OAuth application.
+offset	Pagination offset.
+omitZeroBalances	Leave out assets with a zero balance.
+openId	Identity reference from the OAuth flow.
+optionType	Option right, typically a call or put.
+orderArgs	Array of instructions for moving positions.
+orderBy	Field controlling the result order.
+orderId	Exchange-assigned order identifier.
+orderIdList	Array of exchange order IDs. Use one identifier family per futures cancellation.
+orderIds	Array of exchange order identifiers.
+orderListId	Exchange-assigned identifier of the entire order list.
+orderNo	Product-specific order number.
+orderRateLimitExceededMode	Requested behavior if the unfilled order limit has been reached.
+orderStatus	Filter by order state.
+orderType	Execution or order variant supported by this market.
+orders	Array of new option orders. Up to ten are supported.
+origClientOrderId	Client reference supplied with the original order.
+origClientOrderIdList	Array of original client references. Do not mix with exchange IDs.
+originatorPii	Originator identity data. Keep it out of application logs.
+page	Requested page number.
+pageIndex	Page index expected by the service.
+pageSize	Maximum records per page.
+pair	Underlying trading pair without an expiry suffix.
+pegOffsetType	Unit used to express distance from the peg.
+pegOffsetValue	Offset from the selected peg, using the supplied offset type.
+pegPriceType	Order book reference from which to derive a pegged price.
+pendingQuestionnaire	Filter for incomplete compliance submissions.
+period	Aggregation period for the requested statistics.
+permissionMode	Scope to grant to the managed key.
+permissions	Permissions to match in the instrument catalogue.
+portfolioAccountId	Identifier of a managed portfolio account.
+portfolioId	Identifier of the portfolio.
+positionId	Identifier of the existing position.
+positionIntent	Whether the order opens or closes exposure.
+positionSide	Position leg for one-way or hedge mode.
+postOnly	Require the order to provide liquidity.
+preventedMatchId	Exchange-assigned self-trade prevention event ID.
+price	Price in quote units. Keep the exchange tick size and decimal precision.
+priceLimit	Boundary on the acceptable execution price.
+priceMatch	Price derivation mode for a matched order. Check whether an explicit price is allowed.
+pricePerShare	Quoted price for one share.
+priceProtect	Whether to enforce the exchange trigger protection rule.
+productId	Product identifier from the relevant listing endpoint.
+productType	Product category or variant.
+projectId	Identifier of the investment project.
+publicKey	Public key material required by this operation. Never pass a private key.
+purchaseId	Purchase or subscription identifier.
+q1BalanceDeclared	Customer's own answer to the balance declaration.
+q2IncomeDeclared	Customer's own answer to the income declaration.
+q3LiquidAssetsDeclared	Customer's own answer to the liquid asset declaration.
+q4ExperienceDeclared	Customer's own answer to the experience declaration.
+qtyLimit	Quantity threshold for market maker protection.
+quantity	Quantity in base units, shares or contracts for this market.
+query	Search terms or filter for the result set.
+questionnaire	Completed compliance form in the format expected by this service.
+quoteAmount	Amount denominated in quote currency.
+quoteAsset	Asset used to express prices.
+quoteId	Identifier from a previous quote. Verify it is still valid before acceptance.
+quoteNotionalLimit	Limit on the quote amount of the order.
+quoteOrderQty	Quote currency amount for a market order.
+recordId	Identifier for a previously created record.
+redeemAll	Whether to redeem the entire eligible position.
+redeemId	Redemption reference from the product.
+redeemTo	Wallet or account receiving redeemed assets.
+reduceOnly	Restrict execution to reducing an existing position.
+referenceNo	Original transaction reference.
+repayAmount	Amount of principal or debt being repaid.
+repayFrom	Source of the repayment assets.
+repaymentType	Product-specific repayment method.
+requestNo	Unique business request reference for follow-up queries.
+result	Filter for the processing outcome.
+retrieveQuestionnaire	Request the associated compliance questionnaire.
+returnFailHistory	Whether failed records should be included.
+rootSymbol	Root contract symbol common to related expiries.
+rows	Number of results to include per page.
+secretToken	Private verification token. Keep it out of logs.
+selfTradePreventionMode	Action if the order would match your own resting liquidity.
+settlementKey	Reference required for settlement of the selected trade.
+showAllStatus	Whether to include results of all statuses.
+showPermissionSets	Include the full set of permission rules on each symbol.
+side	Buy or sell direction, as defined for this market.
+sideEffectType	Borrowing or repayment behavior. Production credit effects require a separate grant.
+size	Page size or requested result count.
+slippageBps	Maximum slippage in basis points.
+softStaking	Whether to enable the automatic soft staking setting.
+sortBy	Sort field or ordering specified by the product.
+sourceAccount	Account providing the funds.
+sourceBiz	Originating business line.
+specifyRepayAssets	Assets to use for repayment.
+spotBNBBurn	Whether Spot fees should be paid in BNB.
+startDate	Beginning of the requested date range in the format accepted by this service.
+startTime	Lower time bound in Unix milliseconds.
+startTimestamp	Lower timestamp for the requested period.
+status	Status filter for the requested resource.
+stopLimitPrice	Price of the limit order to place after the stop triggers.
+stopLimitTimeInForce	Lifetime of the limit order activated by the stop.
+stopPrice	Price at which the conditional leg is triggered.
+stopStrategyId	Strategy identifier for the stop leg.
+stopStrategyType	Strategy classification for the stop leg.
+strategyId	Client-assigned strategy identifier.
+strategyType	Strategy classification number accepted by the exchange.
+subAccountApiKey	Public identifier of the subaccount key being managed. Never supply its secret.
+subAccountId	Identifier assigned to the linked subaccount.
+subAccountString	Subaccount reference in the service's expected representation.
+subEmail	Email assigned to the subaccount.
+subUserId	User identifier of a linked subaccount.
+subUserIds	Array of subaccount user identifiers.
+subscriptionId	Subscription identifier returned by the WebSocket server.
+supplyRequest	Requested supply information for the travel rule workflow.
+symbol	Instrument code in exchange notation. Subscription factories apply the required case.
+symbolStatus	Filter symbols by their current trading state.
+symbols	Array of instrument codes to query together.
+tab	Category of results to return.
+tag	Tag used by the selected operation.
+takerAdjustment	Adjustment to the taker rate.
+takerAmount	Amount offered by the taker.
+takerCommission	Taker commission rate.
+takerMarkup	Markup applied to the taker rate.
+targetAsset	Asset to receive after conversion.
+thirdPartyClientId	Identifier assigned to the third-party application.
+thirdPartyName	Registered name of the third-party integration.
+tier	Tier number for the requested rate or threshold.
+timeInForce	How long an unfilled order can remain active.
+timeZone	Offset for candle boundaries. Request timestamps still use UTC.
+toAccountType	Account type receiving the transfer.
+toAmount	Desired amount in the target asset.
+toAsset	Target asset for the operation.
+toEmail	Email of the destination account.
+toId	Last identifier to include in the requested range.
+toSymbol	Target instrument of the transfer.
+toToken	Token to receive after conversion.
+toUserEmail	Email of the account receiving assets.
+token	Token identifier or service-specific credential. Keep access tokens private.
+tokenId	Token or prediction outcome identifier.
+tokenIds	Array of token identifiers.
+tokenSymbol	Token ticker used by the service.
+tokenize	Whether settlement should use tokenized assets.
+tokenizedAsset	Token representing the underlying asset.
+tokenizedAssetAmount	Quantity of the tokenized asset.
+tokenizedAssetSettleWalletType	Wallet used to settle the tokenized asset.
+topK	Maximum number of highest-ranked entries.
+trId	Travel rule submission identifier.
+tradeSide	Requested direction of the trade.
+tradeType	Trade category or direction supported by this product.
+tradingSession	Trading session in which the order may execute.
+trailingDelta	Movement from the reference extreme required to trigger the order.
+tranId	Identifier of a prior transaction.
+transactionFeeFlag	Select the fee treatment for this transfer.
+transactionType	Transaction category to include.
+transferDate	Date used to select transfers.
+transferFunctionAccountType	Account type used by the transfer function.
+transferId	Identifier returned by the transfer service.
+transferSide	Direction of movement between the accounts.
+transferType	Source and destination account combination.
+transfers	Transfer instructions for this request.
+travelRuleStatus	Compliance processing state.
+triggerPrice	Threshold used to activate a conditional order.
+txHash	Transaction hash on the relevant network.
+txId	Transaction identifier issued by the exchange or network.
+type	Operation or order variant. Additional fields can depend on this choice.
+underlying	Reference market for a derivative.
+underlyingAsset	Asset represented by the instrument.
+underlyingAssetAmount	Quantity of the underlying asset.
+underlyingSymbol	Symbol of the underlying asset.
+underlyings	Underlying symbols to include in this request.
+updateSpeed	Optional push frequency suffix. Omit it for the exchange default.
+urgency	Execution urgency setting for the algorithm.
+userId	Identifier of the linked user.
+validTime	Requested validity period of the quote.
+vendor	Vendor or provider identifier.
+vipLevel	Account fee tier.
+vpTimeLimit	Time limit of the volume participation algorithm.
+walletAddress	Network-specific wallet address. Keep it out of public logs.
+walletId	Wallet identifier associated with the request.
+walletType	Source or destination wallet category.
+windowSize	Duration of a rolling ticker window.
+windowTimeInMilliseconds	Duration of the protection window in milliseconds.
+withdrawOrderId	Withdrawal reference supplied by the caller.
+workingType	Price feed used to evaluate a conditional trigger.

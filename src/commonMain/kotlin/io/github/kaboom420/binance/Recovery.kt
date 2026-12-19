@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.transform
  * chosen between half the current ceiling and the ceiling, with a one-millisecond minimum.
  * Set [maxAttempts] to zero to disable recovery.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect)
+ *
  * @throws IllegalArgumentException For a negative budget, sub-millisecond initial delay or invalid upper bound.
  *
  * @property maxAttempts Number of reconnects allowed after the original subscription for one collection.
@@ -45,6 +47,8 @@ public class ReconnectPolicy(
  * Notification delivered before a recovery delay. Discard any old order book immediately.
  * An exception thrown by the callback ends recovery.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect)
+ *
  * @property attempt One-based reconnect attempt within this collection.
  * @property delay Selected wait before the next connection attempt.
  * @property cause Redacted transport failure or order book synchronization error.
@@ -55,7 +59,11 @@ public data class Reconnect(
     public val cause: BinanceException,
 )
 
-/** Origin of an individual trade delivered by [tradeFeed]. */
+/**
+ * Origin of an individual trade delivered by [tradeFeed].
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#aggregate-trade-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#aggregate-trade-streams)
+ */
 public enum class TradeSource {
     /** Received from the current WebSocket session. */
     WEBSOCKET,
@@ -67,6 +75,8 @@ public enum class TradeSource {
 /**
  * Sequenced aggregate execution with its source. Use the symbol, product and aggregate ID
  * as the durable checkpoint key. Backfilled rows can lack a WebSocket event timestamp.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#aggregate-trade-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#aggregate-trade-streams)
  *
  * @property symbol Subscribed contract.
  * @property trade Validated aggregate execution, including the exchange trade timestamp.
@@ -86,6 +96,8 @@ public data class TradeEvent(
  *
  * Save the symbol, product and last processed ID together with the corresponding data.
  * This cold flow has no durable state. Recovery on a quiet contract waits for a new trade.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#aggregate-trade-streams) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-streams/~#aggregate-trade-streams) · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list)
  *
  * @param symbol Contract to follow. Use separate checkpoints for each product and environment.
  * @param afterId Last committed aggregate ID. Use null to skip historical catch-up.
@@ -141,6 +153,8 @@ public fun BinanceFutures.tradeFeed(
  * at most once per 30 seconds per socket and does not consume a reconnect attempt.
  * A second failure during that interval falls back to the reconnect budget.
  * Invalidate the old view on either callback and when collection ends.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly)
  *
  * @param symbol Contract to subscribe to.
  * @param levels Visible depth per side from 1 through [snapshotLimit].

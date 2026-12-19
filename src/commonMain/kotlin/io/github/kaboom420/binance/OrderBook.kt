@@ -10,7 +10,11 @@ import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.produceIn
 
-/** Reason the local order book can no longer guarantee the requested depth. */
+/**
+ * Reason the local order book can no longer guarantee the requested depth.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly)
+ */
 public enum class BookIssue {
     /** First usable stream event did not span the REST snapshot's last update ID. */
     NO_BRIDGE,
@@ -30,6 +34,8 @@ public enum class BookIssue {
  * Each collector waits for the first socket event before starting the snapshot. Stale diffs
  * are ignored. The first usable diff must span the snapshot ID. Every subsequent diff must
  * reference the previously applied update. The implementation uses decimal price ordering.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/How-to-manage-a-local-order-book-correctly)
  *
  * @param symbol Exact contract name from the selected product.
  * @param levels Number of verified prices returned per side, starting at the best price.

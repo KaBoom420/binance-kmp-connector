@@ -12,6 +12,19 @@ internal actual fun platformClient(): HttpClient = HttpClient(OkHttp) {
             retryOnConnectionFailure(false)
             followRedirects(false)
             followSslRedirects(false)
+            // One SAPI mutation uses GET. A request body is illegal for GET, so suppress
+            // the immediate replay hint at the network layer for this route only.
+            addNetworkInterceptor { chain ->
+                val request = chain.request()
+                val response = chain.proceed(request)
+                if (request.method == "GET" && request.url.encodedPath == "/sapi/v1/soft-staking/set" &&
+                    response.code == 503 && response.header("Retry-After")?.toLongOrNull() == 0L
+                ) {
+                    response.newBuilder().removeHeader("Retry-After").build()
+                } else {
+                    response
+                }
+            }
             // OkHttp can replay HTTP 503 with Retry-After: 0 even when connection retries
             // are disabled. Mark every mutation as one-shot, including bodyless DELETE.
             addInterceptor { chain ->

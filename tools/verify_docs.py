@@ -7,6 +7,8 @@ import re
 import hashlib
 from urllib.parse import unquote, urlsplit
 
+from generate import reference, rows
+
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "build" / "dokka" / "html"
 REPOSITORY = "https://github.com/KaBoom420/binance-kmp-connector/"
@@ -87,9 +89,26 @@ def check_routes():
     return len(contracts)
 
 
+def check_reference_links(pages):
+    """Check that the offline HTML retained every operation's Binance deep link."""
+    sources = {(r["product"], r["surface"]): r for r in rows("sources.tsv")}
+    operations = rows("operations.tsv")
+    expected = {reference(r, sources[r["product"], r["surface"]]) for r in operations}
+    if not expected or len(expected) != len(operations):
+        raise ValueError("Missing or duplicate Binance documentation links in the catalogue")
+    prefix = "https://developers.binance.com/en/docs/catalog/"
+    rendered = {link for page, data in pages.items() if page.is_relative_to(HTML)
+                for link in data.links if link.startswith(prefix) and "#" in link}
+    missing = expected - rendered
+    if missing:
+        raise ValueError(f"Dokka is missing {len(missing)} Binance references: {sorted(missing)[:5]}")
+    return len(expected)
+
+
 def check_assets():
     """Require a license review whenever a redistributed documentation asset changes."""
-    for name in ("LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt", "licenses/Binance-MIT.txt"):
+    for name in ("LICENSE", "NOTICE", "TRADEMARKS.md", "THIRD-PARTY-NOTICES.txt",
+                 "licenses/Binance-MIT.txt", "licenses/Binance-Postman-MIT.txt"):
         if (HTML / name).read_bytes() != (ROOT / name).read_bytes():
             raise ValueError(f"Stale legal notice in documentation: {name}")
     manifest = (ROOT / "tools/dokka-assets.sha256").read_text().splitlines()
@@ -109,7 +128,7 @@ def main():
     if not (HTML / "index.html").is_file():
         raise FileNotFoundError("Run ./gradlew dokkaGenerate first")
     check_assets()
-    files = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"), *HTML.rglob("*.html")]
+    files = [*ROOT.glob("*.md"), *(ROOT / "catalog").glob("*.md"), *(ROOT / "docs").rglob("*.md"), *HTML.rglob("*.html")]
     pages = {file: read_page(file) for file in files}
     invalid = []
     for page, data in pages.items():
@@ -119,7 +138,8 @@ def main():
     if invalid:
         raise ValueError(f"Broken references ({len(invalid)}), first ten: {invalid[:10]}")
     links = sum(len(refs.links) for refs in pages.values())
-    print(f"Checked {len(files)} pages, {links} references and {check_routes()} product routes.")
+    print(f"Checked {len(files)} pages, {links} references, {check_reference_links(pages)} Binance "
+          f"deep links and {check_routes()} Futures routes.")
 
 
 if __name__ == "__main__":

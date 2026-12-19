@@ -11,10 +11,12 @@ A useful beta report describes an observable difference between what you expecte
 3. Run the independent sample. It uses the prebuilt library in the archive.
 
 ```sh
+./gradlew -p samples/market-reader run --args="BTCUSDT 5 SPOT"
+./gradlew -p samples/market-reader run --args="BTCUSDT 5 SPOT_RPC"
 ./gradlew -p samples/market-reader run --args="BTCUSDT 5 USD_M"
 ```
 
-Look for a quote followed by five rows. Consecutive rows for one contract should have consecutive aggregate IDs. `WEBSOCKET` identifies live events and `REST` identifies replayed events. An inverse contract may be quieter. Try `BTCUSD_PERP 5 COIN_M` as a second check.
+Each run prints a quote and five rows. `SPOT` waits for new trades. `SPOT_RPC` requests recent history, so the two sets of IDs will usually differ. For `USD_M`, check for consecutive aggregate IDs. `WEBSOCKET` identifies live trades and `REST` identifies recovered trades. Try `BTCUSD_PERP 5 COIN_M` for an inverse contract. Quiet markets can take longer.
 
 ## Where testing helps
 
@@ -22,6 +24,8 @@ Look for a quote followed by five rows. Consecutive rows for one contract should
 | --- | --- | --- |
 | Integration | Add the [local dependency](../README.md#use-it-in-another-kotlin-project) to a small app. | Target, Kotlin version and any missing variant |
 | Streams | Start and cancel a subscription several times. | Time to first event and whether the collector closes |
+| WebSocket RPC | Run [two concurrent public requests](streams.md#send-websocket-requests). | Product, command names, status codes and request order |
+| Other products | Compare a public operation from the [catalogue](products.md) with its linked Binance documentation. | Operation ID, expected field and observed JSON type |
 | Recovery | Run [publicApiTest](testing.md#exercise-public-endpoints) on a supported build host. | Test name and redacted error, including the first unexpected aggregate ID |
 | Order book | Compare a time-aligned snapshot and update sequence. | Symbol, update IDs and UTC times |
 | Order batches | Run `./gradlew jvmTest` with the included synthetic fixtures. | Input order, result indexes and statuses in a minimal reproducer |

@@ -28,6 +28,8 @@ private inline fun <reified T> JsonElement.tradePage(symbol: Symbol): List<T> =
  * inconsistent fields produce [BinanceException.Protocol]. Network failures surface as
  * [BinanceException.Transport]. Cancellation propagates to the caller.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/general-info) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/general-info)
+ *
  * @see Endpoint
  */
 public class MarketData internal constructor(private val client: BinanceFutures) {
@@ -48,6 +50,8 @@ public class MarketData internal constructor(private val client: BinanceFutures)
     /**
      * Check HTTPS reachability for the configured product and environment.
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#test-connectivity) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#test-connectivity)
+     *
      * @return A Unit response with usage headers when the exchange returns the expected empty object.
      */
     public suspend fun ping(): BinanceResponse<Unit> = read(Endpoint.PING) {
@@ -57,6 +61,8 @@ public class MarketData internal constructor(private val client: BinanceFutures)
     /**
      * Read the exchange clock. This call leaves [BinanceConfig.clock] unchanged.
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#check-server-time) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#check-server-time)
+     *
      * @return Server time in Unix epoch milliseconds, useful for diagnosing timestamp errors.
      */
     public suspend fun serverTime(): BinanceResponse<Long> =
@@ -64,6 +70,8 @@ public class MarketData internal constructor(private val client: BinanceFutures)
 
     /**
      * Fetch contract names, trading states and order filters.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#exchange-information) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#exchange-information)
      *
      * @return The current [ExchangeInfo] catalogue. Filter active contracts before choosing a symbol.
      */
@@ -73,12 +81,16 @@ public class MarketData internal constructor(private val client: BinanceFutures)
     /**
      * Read the most recent trade price for [symbol].
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-price-ticker-v2) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#symbol-price-ticker)
+     *
      * @return One [Price], unwrapping the COIN-M single-symbol array when needed.
      */
     public suspend fun price(symbol: Symbol): BinanceResponse<Price> = single(Endpoint.TICKER_PRICE, symbol)
 
     /**
      * Fetch the best bid, best ask and available quantities for [symbol].
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-order-book-ticker) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#symbol-order-book-ticker)
      *
      * @return One quote. To receive changes over time, collect [FuturesStreams.bookTicker].
      * @sample io.github.kaboom420.binance.readQuote
@@ -88,12 +100,16 @@ public class MarketData internal constructor(private val client: BinanceFutures)
     /**
      * Read mark and index prices for [symbol] together with available funding fields.
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#mark-price) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#index-price-and-mark-price)
+     *
      * @return Valuation data for one contract. Use [price] for the last execution.
      */
     public suspend fun markPrice(symbol: Symbol): BinanceResponse<MarkPrice> = single(Endpoint.MARK_PRICE, symbol)
 
     /**
      * Fetch the current open interest for [symbol] in exchange order units.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#open-interest) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#open-interest)
      *
      * @return The reported quantity and observation time.
      */
@@ -102,6 +118,8 @@ public class MarketData internal constructor(private val client: BinanceFutures)
 
     /**
      * Request a one-time order book snapshot. Larger limits can consume more request weight.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#order-book) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#order-book)
      *
      * @param symbol Contract whose book should be read.
      * @param limit Maximum levels per side. Allowed values are 5, 10, 20, 50, 100, 500 and 1000.
@@ -120,6 +138,8 @@ public class MarketData internal constructor(private val client: BinanceFutures)
     /**
      * Read recent individual executions, preserving trade IDs.
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#recent-trades-list) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#recent-trades-list)
+     *
      * @param symbol Exact contract name from [exchangeInfo].
      * @param limit Maximum number of executions, from 1 through 1,000.
      * @return Recent trades in the exchange's response order.
@@ -130,6 +150,8 @@ public class MarketData internal constructor(private val client: BinanceFutures)
 
     /**
      * Fetch trades grouped by the exchange at the same price and on the same taker side.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list)
      *
      * @param symbol Contract to query. An aggregate ID belongs to one symbol.
      * @param limit Number of aggregates to request, from 1 through 1,000.
@@ -151,6 +173,8 @@ public class MarketData internal constructor(private val client: BinanceFutures)
 
     /**
      * Load one page of contract OHLCV bars. The final bar may still change.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#kline-candlestick-data) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#kline-candlestick-data)
      *
      * @param symbol Contract whose executions form the bars.
      * @param interval Bar duration. [Interval.MONTH] is a calendar month.
@@ -176,6 +200,8 @@ public class MarketData internal constructor(private val client: BinanceFutures)
 
     /**
      * Fetch historical funding observations, preserving signed rates as decimals.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#get-funding-rate-history) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#get-funding-rate-history-of-perpetual-futures)
      *
      * @param symbol Perpetual contract to query.
      * @param limit Maximum records, from 1 through 1,000.

@@ -7,6 +7,7 @@ import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.plugins.websocket.webSocketSession
 import io.ktor.client.request.header
 import io.ktor.client.request.prepareRequest
+import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsChannel
 import io.ktor.http.HttpMethod
 import io.ktor.utils.io.readBuffer
@@ -17,9 +18,16 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.io.readByteArray
 
+internal interface Duplex : AutoCloseable {
+    suspend fun send(text: String)
+    suspend fun receive(): String
+    suspend fun ping()
+}
+
 internal interface Transport : AutoCloseable {
     suspend fun execute(request: Request): Reply
     fun socket(url: String): Flow<String>
+    suspend fun connect(url: String, key: String? = null): Duplex = throw BinanceException.Transport()
 }
 
 internal expect fun platformClient(): HttpClient
@@ -40,6 +48,8 @@ internal class KtorTransport(private val client: HttpClient = platformClient()) 
     override suspend fun execute(request: Request): Reply = client.prepareRequest(request.url) {
         method = HttpMethod.parse(request.verb.name)
         request.key?.let { header("X-MBX-APIKEY", it) }
+        request.headers.forEach { (name, value) -> header(name, value) }
+        request.body?.let { setBody(it.encodeToByteArray()) }
     }.execute { response ->
         val bytes = response.bodyAsChannel().readBuffer(MAX_BODY_BYTES + 1).readByteArray()
         if (bytes.size > MAX_BODY_BYTES) throw BinanceException.Protocol()
@@ -47,21 +57,43 @@ internal class KtorTransport(private val client: HttpClient = platformClient()) 
         Reply(response.status.value, bytes.decodeToString(throwOnInvalidSequence = true), headers)
     }
 
-    override fun socket(url: String): Flow<String> = flow {
-        val session = client.webSocketSession(urlString = url)
-        try {
-            for (frame in session.incoming) {
-                if (frame.data.size > MAX_BODY_BYTES) throw BinanceException.Protocol()
-                when (frame) {
-                    is Frame.Text -> emit(frame.readText())
-                    is Frame.Binary -> throw BinanceException.Protocol()
-                    else -> Unit
-                }
+    override suspend fun connect(url: String, key: String?): Duplex {
+        val session = client.webSocketSession(urlString = url) {
+            key?.let { header("X-MBX-APIKEY", it) }
+        }
+        return object : Duplex {
+            override suspend fun send(text: String) {
+                val frame = Frame.Text(text)
+                require(frame.data.size <= MAX_BODY_BYTES) { "WebSocket message too large" }
+                session.send(frame)
             }
-            // Market subscriptions have no natural end. A graceful peer close also loses data.
-            throw BinanceException.Transport()
-        } finally {
-            session.cancel()
+
+            override suspend fun ping() {
+                session.send(Frame.Ping(ByteArray(0)))
+            }
+
+            override suspend fun receive(): String {
+                for (frame in session.incoming) {
+                    if (frame.data.size > MAX_BODY_BYTES) throw BinanceException.Protocol()
+                    when (frame) {
+                        is Frame.Text -> return frame.readText()
+                        is Frame.Binary -> throw BinanceException.Protocol()
+                        else -> Unit
+                    }
+                }
+                // A graceful close can lose just as many pending replies as a reset.
+                throw BinanceException.Transport()
+            }
+
+            override fun close() {
+                session.cancel()
+            }
+        }
+    }
+
+    override fun socket(url: String): Flow<String> = flow {
+        connect(url).use { session ->
+            while (true) emit(session.receive())
         }
     }
 

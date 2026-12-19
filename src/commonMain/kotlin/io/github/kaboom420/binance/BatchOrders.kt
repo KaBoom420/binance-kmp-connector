@@ -8,7 +8,11 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
 
-/** Position leg affected by an order. This must agree with the demo account's position mode. */
+/**
+ * Position leg affected by an order. This must agree with the account's position mode.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition)
+ */
 public enum class PositionSide {
     /** Use the single net position in one-way mode. */
     BOTH,
@@ -20,7 +24,11 @@ public enum class PositionSide {
     SHORT,
 }
 
-/** Lifetime and matching policy for a typed limit order. */
+/**
+ * Lifetime and matching policy for a typed limit order.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition)
+ */
 public enum class TimeInForce {
     /** Good till canceled. A remaining quantity can rest on the order book. */
     GTC,
@@ -38,10 +46,14 @@ public enum class TimeInForce {
 /**
  * A reference for cancellation or amendment. Pair the identifier with its symbol and account.
  * Use [Exchange] for the Binance ID or [Client] for an original client ID.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-multiple-orders)
  */
 public sealed interface OrderRef {
     /**
      * References an existing order by its exchange identifier.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-multiple-orders)
      *
      * @property id Positive Binance order ID, scoped to the symbol.
      */
@@ -51,6 +63,8 @@ public sealed interface OrderRef {
 
     /**
      * References an order by the caller's original client order ID.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-multiple-orders)
      *
      * @property id One to 36 ASCII letters, digits or characters from `. _ : / -` without spaces.
      */
@@ -62,6 +76,8 @@ public sealed interface OrderRef {
 /**
  * A typed input for [BatchOrders.place]. A batch is an ordered list of independent orders.
  * Quantity and price use exchange units and keep their original decimal scale.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders)
  */
 public sealed interface BatchOrder {
     /** Contract on which the order will be placed. */
@@ -78,8 +94,10 @@ public sealed interface BatchOrder {
     public val reduceOnly: Boolean
 
     /**
-     * A demo order with a price constraint. The exchange may fill, rest or reject it according to
+     * A order with a price constraint. The exchange may fill, rest or reject it according to
      * [timeInForce] and available liquidity.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders)
      *
      * @property symbol Contract to trade, as listed in [ExchangeInfo.symbols].
      * @property side Buy or sell direction of the order.
@@ -102,7 +120,9 @@ public sealed interface BatchOrder {
     ) : BatchOrder
 
     /**
-     * A demo market order specified by quantity. Actual execution prices are unknown at submission.
+     * A market order specified by quantity. Actual execution prices are unknown at submission.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders)
      *
      * @property symbol Contract to trade, as listed in [ExchangeInfo.symbols].
      * @property side Buy or sell direction of the order.
@@ -122,8 +142,10 @@ public sealed interface BatchOrder {
 }
 
 /**
- * Replacement terms for an existing demo limit order. Price and quantity are absolute values.
+ * Replacement terms for an existing limit order. Price and quantity are absolute values.
  * A modification may change queue priority. Use [OrderUpdate] for subsequent execution events.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#modify-multiple-orders)
  *
  * @property symbol Symbol of the original order.
  * @property reference Exchange ID or original client ID to amend.
@@ -145,6 +167,8 @@ public data class Amendment(
 /**
  * Result at the [index] of one input order. Match definitive acknowledgments against [OrderUpdate].
  * If an outcome is [Unconfirmed], query the exchange before deciding what to do next.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders)
  */
 public sealed interface BatchItem {
     /** Zero-based index in the caller's original input list. */
@@ -152,6 +176,8 @@ public sealed interface BatchItem {
 
     /**
      * A valid order response with matching identifiers. Acceptance alone says nothing about fill quantity.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders)
      *
      * @property index Zero-based request index.
      * @property symbol Contract that matched the request.
@@ -175,6 +201,8 @@ public sealed interface BatchItem {
     /**
      * The exchange returned a definitive per-item error. Other items can still be accepted.
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/error-code) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/error-code)
+     *
      * @property index Zero-based input position of the failed item.
      * @property code Negative Binance error code.
      * @property message Exchange-provided description when present. It may echo input values.
@@ -188,6 +216,8 @@ public sealed interface BatchItem {
     /**
      * The response is incomplete, ambiguous or inconsistent with the request. Never replay it blindly.
      *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/error-code) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/error-code)
+     *
      * @property index Zero-based index of the unresolved input item.
      * @property code Exchange code if an explicit unknown-execution status was returned.
      */
@@ -197,6 +227,8 @@ public sealed interface BatchItem {
 /**
  * Outcomes in the original input order. The server may execute the items in any order.
  * When response length differs from request length, all indices are considered unresolved.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders)
  *
  * @property items Exactly one outcome per input after an HTTP response was decoded.
  */
@@ -208,18 +240,22 @@ public class BatchResult internal constructor(public val items: List<BatchItem>)
 }
 
 /**
- * Demo-only Futures batch operations. One method invocation sends exactly one REST request.
+ * Futures batch operations. Live batches require [ProductionPermission.TRADING]. One method invocation sends exactly one REST request.
  * No splitting, automatic resubmission or rollback is performed.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders)
  */
 public class BatchOrders internal constructor(private val client: BinanceFutures) {
     /**
-     * Submit 1–5 demo limit or market orders as a single signed POST.
+     * Submit 1–5 limit or market orders as a single signed POST.
      * Never splits a request. Validate tick sizes, quantity increments and account mode at the call site.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#place-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders)
      *
      * @param orders Inputs with distinct client IDs. Order in this list determines [BatchItem.index].
      * @return Per-order outcomes and response counters. Inspect all items even on HTTP 200.
      * @throws IllegalArgumentException For malformed inputs, duplicate IDs or missing credentials.
-     * @throws BinanceException.DemoOnly When using production hosts.
+     * @throws BinanceException.DemoOnly Without trading access on production.
      * @throws BinanceException.Transport On lost responses. Reconcile before resubmitting anything.
      * @sample io.github.kaboom420.binance.submitDemoBatch
      */
@@ -232,12 +268,14 @@ public class BatchOrders internal constructor(private val client: BinanceFutures
     }
 
     /**
-     * Amend 1–5 existing demo limit orders using one signed PUT.
+     * Amend 1–5 existing limit orders using one signed PUT.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#modify-multiple-orders)
      *
      * @param changes Unique targets identified by symbol and one [OrderRef].
      * @return Ordered outcomes. Each echoed modify ID is checked against the supplied identifier.
      * @throws IllegalArgumentException For duplicates, invalid size, nonpositive terms or missing credentials.
-     * @throws BinanceException.DemoOnly If the client points at production.
+     * @throws BinanceException.DemoOnly Without trading access on production.
      * @sample io.github.kaboom420.binance.amendDemoBatch
      */
     public suspend fun modify(changes: List<Amendment>): BinanceResponse<BatchResult> {
@@ -249,13 +287,15 @@ public class BatchOrders internal constructor(private val client: BinanceFutures
     }
 
     /**
-     * Request cancellation of 1–10 demo orders using one signed DELETE.
+     * Request cancellation of 1–10 orders using one signed DELETE.
+     *
+     * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#cancel-multiple-orders) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-multiple-orders)
      *
      * @param symbol Contract shared by all cancellation targets.
      * @param orders Distinct references, either all [OrderRef.Exchange] or all [OrderRef.Client].
      * @return One outcome per target. An order may have filled before cancellation was processed.
      * @throws IllegalArgumentException For invalid size, mixed ID types, duplicates or missing credentials.
-     * @throws BinanceException.DemoOnly If the client points at production.
+     * @throws BinanceException.DemoOnly Without trading access on production.
      * @sample io.github.kaboom420.binance.cancelDemoBatch
      */
     public suspend fun cancel(symbol: Symbol, orders: List<OrderRef>): BinanceResponse<BatchResult> {

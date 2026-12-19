@@ -19,7 +19,13 @@ internal fun parsePayload(body: String): JsonElement = json.parseToJsonElement(b
     require(it is JsonArray || it is JsonObject) { "Expected a Binance JSON object or array" }
 }
 
-internal class Request(val verb: Verb, val url: String, val key: String?) {
+internal class Request(
+    val verb: Verb,
+    val url: String,
+    val key: String?,
+    val headers: Map<String, String> = emptyMap(),
+    val body: String? = null,
+) {
     override fun toString(): String = "Request($verb, [redacted])"
 }
 
@@ -28,7 +34,10 @@ internal class Reply(val status: Int, val body: String, val headers: Map<String,
 internal class Rest(private val config: BinanceConfig, private val transport: Transport) {
     fun prepare(endpoint: Endpoint, parameters: Map<String, String>): Request {
         val path = requireNotNull(endpoint.path(config.product)) { "Endpoint unavailable for this product" }
-        if (endpoint.demoOnly && config.environment != Environment.DEMO) throw BinanceException.DemoOnly(endpoint)
+        val permission = endpoint.productionPermission
+        if (config.environment == Environment.PRODUCTION && permission != null && permission !in config.productionAccess) {
+            throw BinanceException.DemoOnly(endpoint)
+        }
         val params = parameters.toMutableMap()
         require(params.keys.all { PARAMETER.matches(it) && it.lowercase() !in RESERVED }) {
             "Parameter names must be non-reserved Binance identifiers"
@@ -38,10 +47,10 @@ internal class Rest(private val config: BinanceConfig, private val transport: Tr
         val credentials = if (endpoint.authentication == Authentication.PUBLIC) null
         else requireNotNull(config.credentials) { "Endpoint requires credentials" }
 
-        val secret = if (endpoint.authentication == Authentication.SIGNED) {
+        val signingKey = if (endpoint.authentication == Authentication.SIGNED) {
             params["recvWindow"] = config.receiveWindow.inWholeMilliseconds.toString()
             params["timestamp"] = config.clock.now().toEpochMilliseconds().toString()
-            requireNotNull(credentials?.secret) { "Endpoint requires a signing secret" }
+            requireNotNull(credentials) { "Endpoint requires credentials" }
         } else null
 
         // Sign exactly the bytes sent on the wire. In particular, keep the order of batch JSON.
@@ -50,7 +59,7 @@ internal class Rest(private val config: BinanceConfig, private val transport: Tr
             append(config.restBase)
             append(path)
             if (payload.isNotEmpty()) append('?').append(payload)
-            if (secret != null) append("&signature=").append(sign(secret, payload))
+            if (signingKey != null) append("&signature=").append(signingKey.signature(payload).encodeURLParameter())
         }
         return Request(endpoint.verb, url, credentials?.apiKey)
     }
@@ -58,17 +67,7 @@ internal class Rest(private val config: BinanceConfig, private val transport: Tr
     suspend fun call(endpoint: Endpoint, parameters: Map<String, String>): BinanceResponse<JsonElement> {
         currentCoroutineContext().ensureActive()
         val request = prepare(endpoint, parameters)
-        val reply = try {
-            transport.execute(request)
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (problem: BinanceException) {
-            throw problem
-        } catch (_: Exception) {
-            currentCoroutineContext().ensureActive()
-            // Transport exceptions can contain the URL, including a signature or listen key.
-            throw BinanceException.Transport()
-        }
+        val reply = transport.executeOnce(request)
         val usage = usage(reply.headers)
         val data = try {
             parsePayload(reply.body)

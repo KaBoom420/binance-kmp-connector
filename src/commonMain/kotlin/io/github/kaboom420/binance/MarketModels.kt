@@ -13,6 +13,8 @@ import kotlinx.serialization.json.long
 /**
  * A snapshot of the exchange catalogue for the selected Futures family.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#exchange-information) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#exchange-information)
+ *
  * @property serverTime Exchange time in epoch milliseconds when the catalogue was generated.
  * @property symbols Listed contracts, including entries that may be suspended or awaiting settlement.
  */
@@ -25,6 +27,8 @@ public data class ExchangeInfo(
 /**
  * A tradable instrument as described by the exchange. A pair can have several expiries.
  * Check the trading status and applicable filters before constructing a demo order.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#exchange-information) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#exchange-information)
  *
  * @property symbol Unique instrument code, such as `BTCUSD_PERP`.
  * @property pair Underlying pair that groups perpetual and dated contracts, such as `BTCUSD`.
@@ -50,6 +54,8 @@ public data class Contract(
 /**
  * Latest contract trade price from [MarketData.price]. This price can differ from [MarkPrice].
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-price-ticker-v2) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#symbol-price-ticker)
+ *
  * @property symbol Contract queried.
  * @property price Last trade price in quote currency per base unit.
  * @property time Exchange transaction time in epoch milliseconds.
@@ -63,6 +69,8 @@ public data class Price(
 
 /**
  * Best bid and ask from REST or the public book-ticker stream. This is a top-of-book quote.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#symbol-order-book-ticker) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#symbol-order-book-ticker)
  *
  * @property symbol Contract producing this quote.
  * @property bidPrice Highest quoted bid.
@@ -86,6 +94,8 @@ public data class BookTicker(
 /**
  * A contract valuation and its underlying index from [MarketData.markPrice].
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#mark-price) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#index-price-and-mark-price)
+ *
  * @property symbol Contract being valued.
  * @property markPrice Exchange mark price used for risk calculations.
  * @property indexPrice Reference index price of the underlying.
@@ -106,6 +116,8 @@ public data class MarkPrice(
 /**
  * One historical funding observation. Rates are fractions, so `0.0001` is 0.01%.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#get-funding-rate-history) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#get-funding-rate-history-of-perpetual-futures)
+ *
  * @property symbol Perpetual contract to which the funding applies.
  * @property fundingTime Settlement time in epoch milliseconds.
  * @property fundingRate Signed funding fraction for this settlement interval.
@@ -122,6 +134,8 @@ public data class FundingRate(
 /**
  * Outstanding open positions reported for a single contract.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#open-interest) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#open-interest)
+ *
  * @property symbol Contract being measured.
  * @property openInterest Total open interest in the exchange's contract units. No currency conversion is applied.
  * @property time Observation time in epoch milliseconds.
@@ -135,6 +149,8 @@ public data class OpenInterest(
 
 /**
  * An individual execution from [MarketData.trades]. Compare [AggregateTrade] for grouped executions.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#recent-trades-list) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#recent-trades-list)
  *
  * @property id Trade ID in the symbol's individual trade sequence.
  * @property price Executed price in quote currency per base unit.
@@ -155,6 +171,8 @@ public data class Trade(
  * One exchange aggregate grouped by price and taker side. Identifiers remain 64-bit on every target.
  * Use [id] for recovery. The inclusive span from [firstTradeId] to [lastTradeId] is a different
  * identifier space and should not be used to infer the number of fills in an aggregate.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#compressed-aggregate-trades-list)
  *
  * @property id Aggregate trade ID scoped to the current product and symbol.
  * @property price Execution price shared by the fills in this aggregate.
@@ -191,6 +209,8 @@ public data class AggregateTrade(
 /**
  * Price level in a snapshot or a depth update.
  *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#order-book) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#order-book)
+ *
  * @property price Price of this level. Compare numerically when sorting levels.
  * @property quantity Absolute resting quantity. Zero in an update removes the level.
  */
@@ -198,6 +218,8 @@ public data class Level(public val price: Decimal, public val quantity: Decimal)
 
 /**
  * One view of the order book. A synchronized book keeps only the requested number of known levels.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#order-book) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#order-book)
  *
  * @property lastUpdateId Final exchange update ID represented in both sides.
  * @property bids Bids ordered from highest to lowest price, best bid first.
@@ -216,6 +238,8 @@ public data class Depth(
 /**
  * REST and live candles use the same coordinates. A live candle remains provisional until
  * [CandleUpdate.closed] is true. Volume units differ between linear and inverse Futures.
+ *
+ * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#kline-candlestick-data) · [COIN-M](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data#kline-candlestick-data)
  *
  * @property openTime First millisecond of this interval on the exchange clock.
  * @property closeTime Last millisecond of this interval, including on an unfinished candle.

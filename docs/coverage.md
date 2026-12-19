@@ -1,18 +1,18 @@
 [Home](../README.md) / Coverage &nbsp; · &nbsp; [WebSockets](streams.md) &nbsp; · &nbsp; [Batch orders](batches.md) &nbsp; · &nbsp; [Testing](testing.md)
 
-# Futures API coverage
+# Futures helpers and REST routes
 
-Version 0.1.0 exposes **95 REST operations** through `Endpoint`. An operation can have a different path, version or availability for each product. Counting each supported product separately yields **164 routes**. These tables describe the implemented client, with no promise that an exchange account or a demo environment has access to every service.
+`BinanceFutures` exposes **95 REST operations** through `Endpoint`. For the full set of REST, WebSocket RPC and streaming APIs in `BinanceClient`, see the [38-product catalogue](products.md). An operation can have a different path, version or availability for each product. Counting each supported product separately yields **164 routes**. These tables describe the implemented client, with no promise that an exchange account or a Demo environment has access to every service.
 
 | Access | USDⓈ-M | COIN-M | Tested against Binance |
 | --- | ---: | ---: | --- |
 | [Public market data](#public-market-data) | 34 | 25 | All 59 routes, credential-free |
 | [API key](#api-key) | 4 | 4 | Offline fixtures |
 | [Signed reads](#signed-reads) | 36 | 26 | Offline fixtures |
-| [Signed demo changes](#signed-demo-changes) | 20 | 15 | Offline fixtures |
+| [Signed changes](#signed-changes) | 20 | 15 | Offline fixtures |
 | **Total** | **94** | **70** | **164 route contracts checked locally** |
 
-The reference is the [Binance connector catalogue, December 17, 2026](https://github.com/binance/binance-connector-python/tree/4a34b44f75c38919b5f0e01988727b61146e313b/clients). The connector omits the stock-contract agreement operation. It does not accept legal terms on a user's behalf. Legacy leveraged-token candles and portfolio-margin exchange information are outside this catalogue. Spot, Options, Portfolio Margin and the WebSocket request/response trading API are separate products.
+The reference is the [Binance connector catalogue, December 17, 2026](https://github.com/binance/binance-connector-python/tree/4a34b44f75c38919b5f0e01988727b61146e313b/clients). The 164 routes in this table are a subset of the [REST bindings](products.md). The specialized Futures helpers omit stock-contract agreements. In the general client, agreement operations require a separate production permission. None are invoked automatically.
 
 ## Using the catalogue
 
@@ -128,32 +128,32 @@ Use a matching API key and HMAC secret. Account history, export requests, identi
 | `INCOME_EXPORT`<br>Read the status or download URL for a private income-history export. Protect the returned URL. | GET | `/fapi/v1/income/asyn/id` | `/dapi/v1/income/asyn/id` |
 | `CONVERT_STATUS`<br>Check a conversion's status by order ID or quote ID. | GET | `/fapi/v1/convert/orderStatus` | — |
 
-## Signed demo changes
+## Signed changes
 
-These routes require `Environment.DEMO` and a matching HMAC credential. A production request fails locally with `BinanceException.DemoOnly`. No automatic retries or blind batch resubmissions are made.
+Use matching signing credentials for the selected environment. In production, the six `CHANGE_` operations below require `ACCOUNT_SETTINGS`. Order, batch and conversion operations require `TRADING`. The default policy rejects these changes locally with `BinanceException.DemoOnly`. The [access guide](access.md) explains how to opt in. Never resubmit an order after a timeout without reconciling its original ID.
 
 | Operation | Method | USDⓈ-M | COIN-M |
 | --- | --- | --- | --- |
-| `CHANGE_POSITION_MODE`<br>Switch the demo account between one-way and hedge mode. Check existing positions first. | POST | `/fapi/v1/positionSide/dual` | `/dapi/v1/positionSide/dual` |
-| `CHANGE_MULTI_ASSETS_MODE`<br>Enable or disable multi-assets mode on the demo USDⓈ-M account. | POST | `/fapi/v1/multiAssetsMargin` | — |
-| `CHANGE_LEVERAGE`<br>Change initial leverage for one symbol on the demo account. | POST | `/fapi/v1/leverage` | `/dapi/v1/leverage` |
-| `CHANGE_MARGIN_TYPE`<br>Select isolated or cross margin for a demo symbol. | POST | `/fapi/v1/marginType` | `/dapi/v1/marginType` |
-| `CHANGE_POSITION_MARGIN`<br>Add or remove isolated margin for a demo position in the specified direction. | POST | `/fapi/v1/positionMargin` | `/dapi/v1/positionMargin` |
-| `CHANGE_FEE_BURN`<br>Set the USDⓈ-M demo account's BNB fee-payment preference. | POST | `/fapi/v1/feeBurn` | — |
-| `NEW_ORDER`<br>Submit a regular demo order. Additional fields depend on the order type. | POST | `/fapi/v1/order` | `/dapi/v1/order` |
-| `TEST_ORDER`<br>Validate a demo USDⓈ-M order through the exchange test route. | POST | `/fapi/v1/order/test` | — |
-| `MODIFY_ORDER`<br>Amend a demo limit order by exchange ID or original client ID. Queue priority may change. | PUT | `/fapi/v1/order` | `/dapi/v1/order` |
-| `CANCEL_ORDER`<br>Cancel a single regular demo order, identified by symbol and one order reference. | DELETE | `/fapi/v1/order` | `/dapi/v1/order` |
-| `NEW_BATCH`<br>Submit up to five independent demo orders. Prefer `BatchOrders.place` for typed results. | POST | `/fapi/v1/batchOrders` | `/dapi/v1/batchOrders` |
-| `MODIFY_BATCH`<br>Amend up to five demo limit orders using `BatchOrders.modify` or a raw JSON array. | PUT | `/fapi/v1/batchOrders` | `/dapi/v1/batchOrders` |
-| `CANCEL_BATCH`<br>Cancel up to ten demo orders on one symbol. Prefer `BatchOrders.cancel`. | DELETE | `/fapi/v1/batchOrders` | `/dapi/v1/batchOrders` |
-| `CANCEL_ALL`<br>Cancel all open regular demo orders for one symbol. Algorithmic orders have a separate route. | DELETE | `/fapi/v1/allOpenOrders` | `/dapi/v1/allOpenOrders` |
-| `COUNTDOWN_CANCEL_ALL`<br>Arm or disarm the exchange's demo countdown cancellation timer. Countdown is in milliseconds. | POST | `/fapi/v1/countdownCancelAll` | `/dapi/v1/countdownCancelAll` |
-| `NEW_ALGO_ORDER`<br>Submit a conditional or algorithmic demo order. Required fields depend on the algorithm and order type. | POST | `/fapi/v1/algoOrder` | `/dapi/v1/algoOrder` |
-| `CANCEL_ALGO_ORDER`<br>Cancel one demo algorithmic order using an algorithm ID or a client algorithm ID. | DELETE | `/fapi/v1/algoOrder` | `/dapi/v1/algoOrder` |
-| `CANCEL_ALL_ALGO_ORDERS`<br>Cancel all open demo algorithmic orders for one symbol. | DELETE | `/fapi/v1/algoOpenOrders` | `/dapi/v1/algoOpenOrders` |
-| `CONVERT_QUOTE`<br>Request a demo conversion quote by source or destination amount. A quote alone does not accept a conversion. | POST | `/fapi/v1/convert/getQuote` | — |
-| `ACCEPT_QUOTE`<br>Accept a previously issued conversion quote on a demo account. | POST | `/fapi/v1/convert/acceptQuote` | — |
+| `CHANGE_POSITION_MODE`<br>Switch the account between one-way and hedge mode. Check existing positions first. | POST | `/fapi/v1/positionSide/dual` | `/dapi/v1/positionSide/dual` |
+| `CHANGE_MULTI_ASSETS_MODE`<br>Enable or disable multi-assets mode on the USDⓈ-M account. | POST | `/fapi/v1/multiAssetsMargin` | — |
+| `CHANGE_LEVERAGE`<br>Change initial leverage for one symbol on the account. | POST | `/fapi/v1/leverage` | `/dapi/v1/leverage` |
+| `CHANGE_MARGIN_TYPE`<br>Select isolated or cross margin for a symbol. | POST | `/fapi/v1/marginType` | `/dapi/v1/marginType` |
+| `CHANGE_POSITION_MARGIN`<br>Add or remove isolated margin for a position in the specified direction. | POST | `/fapi/v1/positionMargin` | `/dapi/v1/positionMargin` |
+| `CHANGE_FEE_BURN`<br>Set the USDⓈ-M account's BNB fee-payment preference. | POST | `/fapi/v1/feeBurn` | — |
+| `NEW_ORDER`<br>Submit a regular order. Additional fields depend on the order type. | POST | `/fapi/v1/order` | `/dapi/v1/order` |
+| `TEST_ORDER`<br>Validate a USDⓈ-M order through the exchange test route. | POST | `/fapi/v1/order/test` | — |
+| `MODIFY_ORDER`<br>Amend a limit order by exchange ID or original client ID. Queue priority may change. | PUT | `/fapi/v1/order` | `/dapi/v1/order` |
+| `CANCEL_ORDER`<br>Cancel a single regular order, identified by symbol and one order reference. | DELETE | `/fapi/v1/order` | `/dapi/v1/order` |
+| `NEW_BATCH`<br>Submit up to five independent orders. Prefer `BatchOrders.place` for typed results. | POST | `/fapi/v1/batchOrders` | `/dapi/v1/batchOrders` |
+| `MODIFY_BATCH`<br>Amend up to five limit orders using `BatchOrders.modify` or a raw JSON array. | PUT | `/fapi/v1/batchOrders` | `/dapi/v1/batchOrders` |
+| `CANCEL_BATCH`<br>Cancel up to ten orders on one symbol. Prefer `BatchOrders.cancel`. | DELETE | `/fapi/v1/batchOrders` | `/dapi/v1/batchOrders` |
+| `CANCEL_ALL`<br>Cancel all open regular orders for one symbol. Algorithmic orders have a separate route. | DELETE | `/fapi/v1/allOpenOrders` | `/dapi/v1/allOpenOrders` |
+| `COUNTDOWN_CANCEL_ALL`<br>Arm or disarm the exchange's countdown cancellation timer. Countdown is in milliseconds. | POST | `/fapi/v1/countdownCancelAll` | `/dapi/v1/countdownCancelAll` |
+| `NEW_ALGO_ORDER`<br>Submit a conditional or algorithmic order. Required fields depend on the algorithm and order type. | POST | `/fapi/v1/algoOrder` | `/dapi/v1/algoOrder` |
+| `CANCEL_ALGO_ORDER`<br>Cancel one algorithmic order using an algorithm ID or a client algorithm ID. | DELETE | `/fapi/v1/algoOrder` | `/dapi/v1/algoOrder` |
+| `CANCEL_ALL_ALGO_ORDERS`<br>Cancel all open algorithmic orders for one symbol. | DELETE | `/fapi/v1/algoOpenOrders` | `/dapi/v1/algoOpenOrders` |
+| `CONVERT_QUOTE`<br>Request a conversion quote by source or destination amount. A quote alone does not accept a conversion. | POST | `/fapi/v1/convert/getQuote` | — |
+| `ACCEPT_QUOTE`<br>Accept a previously issued conversion quote on a account. | POST | `/fapi/v1/convert/acceptQuote` | — |
 
 ## WebSocket subscriptions
 

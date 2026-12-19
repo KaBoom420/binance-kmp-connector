@@ -27,3 +27,6 @@ secrets/
 *.secret
 **/key.properties
 **/secrets.properties
+
+__pycache__/
+*.pyc

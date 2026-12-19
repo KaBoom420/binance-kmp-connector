@@ -1,6 +1,66 @@
 [Home](../README.md) / WebSockets &nbsp; · &nbsp; [Batch orders](batches.md) &nbsp; · &nbsp; [Coverage](coverage.md) &nbsp; · &nbsp; [Testing](testing.md)
 
-# Working with WebSocket streams
+# WebSocket streams and requests
+
+Use `BinanceClient.stream` for push updates and `withWebSocket` for request and response calls. The [product catalogue](products.md) lists the available channels and commands. The [typed Futures helpers](#typed-futures-streams) add recovery and sequence validation.
+
+## Subscribe to several products
+
+The following example watches the same symbol in two markets. Both streams are public. It collects eight events in total, so a busy market can supply all eight.
+
+```kotlin
+import io.github.kaboom420.binance.*
+import kotlinx.coroutines.flow.take
+
+suspend fun watchMarkets() {
+    BinanceClient().use { client ->
+        val spot = Channels.spot.aggTrade("BTCUSDT")
+        val perpetual = Channels.usdFutures.aggregateTradeStreams("BTCUSDT")
+        client.stream(spot, perpetual).take(8).collect { event ->
+            val market = if (event.topic === spot) "Spot" else "Perpetual"
+            println("$market ${event.data}")
+        }
+    }
+}
+```
+
+- A cold `Flow` opens connections when collected. Cancellation closes them. Reuse a single subscription with `shareIn` when several consumers need the same events.
+- Topics are grouped by destination, delivery protocol and security. Each group is split into connections of up to 100 topics. Duplicate names on one route are rejected. A failure ends the merged collection. Each socket preserves its own order. Events from separate markets can arrive in either order.
+- `event.topic` is the original topic instance. `event.data` holds the JSON object or array without the combined-stream envelope. Never log private payloads. Treat a listen key as a secret.
+- This API does not replay missed events. An application that needs continuity must store checkpoints, fill gaps or rebuild its state. For Futures aggregate trades, see [the recorder](#resume-an-aggregate-trade-recorder).
+
+See the [Spot stream protocol](https://developers.binance.com/en/docs/products/spot/web-socket-streams) and the [USDⓈ-M stream routes](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect).
+
+## Send WebSocket requests
+
+Use one session for related calls. The example runs two public [Spot WebSocket API](https://developers.binance.com/en/docs/products/spot/web-socket-api) requests concurrently. Replies are matched by ID even if the second one arrives first.
+
+```kotlin
+import io.github.kaboom420.binance.*
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+
+suspend fun requestSpotData() {
+    BinanceClient().use { client ->
+        client.spot.withWebSocket {
+            coroutineScope {
+                val clock = async { time() }
+                val trades = async { tradesAggregate("BTCUSDT", limit = 3) }
+                println(clock.await().result)
+                println(trades.await().result)
+            }
+        }
+    }
+}
+```
+
+`withWebSocket` closes the connection when the block ends. The session accepts up to 256 pending calls. `ApiConfig.socketTimeout` defaults to 20 seconds for each send and reply. A call that times out or is cancelled releases its ID. Late replies cannot complete a different call. Disconnection fails pending calls. The client never replays requests automatically.
+
+For [user data](https://developers.binance.com/en/docs/products/spot/user-data-stream), start **one** collector of `session.events` before subscribing and cancel it when done. Multiple collectors compete for events. The queue holds 256 unsolicited messages. If the consumer falls behind and the queue fills, the session fails so the application can reconnect and reconcile. An event or a successful RPC reply alone may not establish the final order status.
+
+**Trading commands follow the same [access policy](access.md) as REST.** A timeout does not cancel an order. Persist the original client order ID and reconcile its status before deciding what to do next.
+
+## Typed Futures streams
 
 Choose a stream by what your application can tolerate losing. A price widget usually needs the latest quote. A trade recorder needs contiguous IDs. A local order book needs a verified snapshot and every relevant update after it.
 
