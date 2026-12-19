@@ -75,6 +75,8 @@ An unbooted simulator can fail certificate validation even when the offline test
 
 ## Verify the packaged library
 
+The [starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.1.0/binance-kmp-connector-0.1.0-starter.zip) contains the tagged source tree and a prebuilt local repository. To verify the download on Linux, put [SHA256SUMS](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.1.0/SHA256SUMS) beside the archive and run `sha256sum --check --ignore-missing SHA256SUMS`. On macOS, compare `shasum -a 256 binance-kmp-connector-0.1.0-starter.zip` with the matching line in that file. Extract it and skip the first command below to check the packaged files before rebuilding.
+
 ```sh
 ./gradlew publishAllPublicationsToStagingRepository
 python3 tools/verify_publication.py

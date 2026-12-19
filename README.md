@@ -41,9 +41,13 @@ suspend fun readMarket() {
 
 ## Quick start
 
-This release builds from source. Maven Central publication is pending. The sample resolves the packaged library from `build/staging` and uses no account or API keys.
+**Try the prebuilt library.** Download the [starter ZIP](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.1.0/binance-kmp-connector-0.1.0-starter.zip) and [checksums](https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.1.0/SHA256SUMS). Extract the archive, open its top-level folder and run the sample with JDK 21. Gradle downloads the external dependencies on first use. No Android SDK, account or API key is needed for this sample.
 
-Use JDK 21, the Android SDK with platform 37 and the included Gradle wrapper. Set `ANDROID_HOME` to your SDK directory.
+```sh
+./gradlew -p samples/market-reader run --args="BTCUSDT 5 USD_M"
+```
+
+**Build from source.** To rebuild all publications, use JDK 21, the Android SDK with platform 37 and the included Gradle wrapper. Set `ANDROID_HOME` to your SDK directory.
 
 ```sh
 git clone --branch v0.1.0 https://github.com/KaBoom420/binance-kmp-connector.git
@@ -56,7 +60,7 @@ For inverse contracts, try `BTCUSD_PERP 5 COIN_M`. The [runnable sample](samples
 
 ### Use it in another Kotlin project
 
-Point Gradle at the local staging directory from the previous step. Keep the usual repositories for transitive dependencies.
+The starter ZIP and the source build both provide a local Maven repository under `build/staging`. Point Gradle at its absolute path and keep the usual repositories for transitive dependencies. Maven Central publication is pending.
 
 ```kotlin
 // settings.gradle.kts

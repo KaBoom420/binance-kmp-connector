@@ -22,4 +22,4 @@ Initial source release for Binance USDⓈ-M and COIN-M Futures.
 
 - JVM, Android, Linux x64, macOS arm64, iOS arm64, iOS Simulator arm64, JavaScript and Wasm JS.
 - Versioned KDoc, offline HTML reference, an executable market reader and ABI baselines.
-- Available from GitHub source. Maven Central publication is pending. See [verification](docs/testing.md) for what was exercised with live data and what was simulated.
+- Available on GitHub as source and a starter ZIP with a prebuilt local Maven repository. Maven Central publication is pending. See [verification](docs/testing.md) for what was exercised with live data and what was simulated.
