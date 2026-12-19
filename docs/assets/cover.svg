@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="312" viewBox="0 0 1440 312" role="img" aria-labelledby="title description">
+  <title id="title">Binance KMP Connector</title>
+  <desc id="description">Kotlin Multiplatform Futures client. REST and WebSocket streams for USD-margined and coin-margined contracts. The illustration shows bid and ask depth.</desc>
+  <defs>
+    <linearGradient id="back" x2="1" y2=".25">
+      <stop stop-color="#0d1729"/>
+      <stop offset="1" stop-color="#101c30"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".27" stop-color="white"/>
+    </linearGradient>
+    <linearGradient id="bids" x2="0" y2="1">
+      <stop stop-color="#38e6bd" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#38e6bd" stop-opacity=".027"/>
+    </linearGradient>
+    <linearGradient id="asks" x2="0" y2="1">
+      <stop stop-color="#ff778b" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#ff778b" stop-opacity=".022"/>
+    </linearGradient>
+    <pattern id="grid" patternUnits="userSpaceOnUse" x="0" y="12" width="56" height="40">
+      <path d="M56 0H0V40" fill="none" stroke="#7992bb" stroke-opacity=".23"/>
+      <circle r="2" fill="#8095b9" opacity=".3"/>
+    </pattern>
+    <clipPath id="crop"><rect width="1440" height="312" rx="26"/></clipPath>
+    <mask id="gridMask"><rect x="710" width="730" height="312" fill="url(#fade)"/></mask>
+  </defs>
+  <g clip-path="url(#crop)">
+    <rect width="1440" height="312" fill="url(#back)"/>
+    <rect x="710" width="730" height="312" fill="url(#grid)" mask="url(#gridMask)"/>
+    <g transform="translate(62 51)" stroke="#ffce53" stroke-width="4" stroke-linecap="round">
+      <path d="M4 13v20M17 0v28M30 7v24"/>
+      <path stroke-width="9" d="M4 19v6M17 8v9M30 14v10"/>
+    </g>
+    <g font-family="Arial, Liberation Sans, sans-serif">
+      <text x="116" y="76" font-size="21" font-weight="700" letter-spacing="3.4" fill="#ffce53">KOTLIN MULTIPLATFORM</text>
+      <text x="58" y="169" textLength="720" lengthAdjust="spacingAndGlyphs" font-size="67" font-weight="700" letter-spacing="-2.7" fill="#f3f7ff">Binance KMP Connector</text>
+      <text x="62" y="242" font-size="28" fill="#c0cfe5">Futures REST <tspan fill="#627792"> / </tspan> WebSockets <tspan fill="#627792"> / </tspan> Coroutines</text>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path fill="url(#bids)" d="M850 96h26v12h17v6h29v19h20v7h17v16h23v8h16v6h32v29h21v6h18v9h15v19h14v5h17v16h15v58H850Z"/>
+      <path fill="url(#asks)" d="M1166 254h20v-12h24v-14h14v-6h23v-30h15v-7h17v-6h16v-14h35v-8h8v-31h20v-13h36v-28h14v-9h32v236h-274Z"/>
+      <path stroke-width="4" stroke="#43e3bc" fill="none" d="M850 96h26v12h17v6h29v19h20v7h17v16h23v8h16v6h32v29h21v6h18v9h15v19h14v5h17v16h15"/>
+      <path stroke-width="4" stroke="#ff8292" fill="none" d="M1166 254h20v-12h24v-14h14v-6h23v-30h15v-7h17v-6h16v-14h35v-8h8v-31h20v-13h36v-28h14v-9h32"/>
+      <path d="M1148 44V282" stroke="#90a6c8" stroke-dasharray="4 8" stroke-width="2" opacity=".65"/>
+      <circle cx="1130" cy="254" r="6" fill="#43e3bc"/>
+      <circle cx="1166" cy="254" r="6" fill="#ff8292"/>
+      <circle cx="850" cy="96" r="6" fill="#43e3bc"/>
+    </g>
+    <g font-family="Liberation Mono, Menlo, monospace" font-size="20" font-weight="bold" letter-spacing="2">
+      <text x="964" y="78" fill="#55e4bf">BIDS</text>
+      <text x="1257" y="78" fill="#ff91a2">ASKS</text>
+    </g>
+  </g>
+</svg>

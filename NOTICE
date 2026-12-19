@@ -1,0 +1,7 @@
+Binance KMP Connector
+Copyright 2026 KaBoom420
+
+An independent Kotlin Multiplatform implementation of the Binance Futures APIs.
+The endpoint inventory and migration work draw on the Binance Futures Java connector.
+Copyright (c) 2022 Binance. See licenses/Binance-MIT.txt.
+Binance is a trademark of its respective owner. This project has no affiliation with Binance.

@@ -1,0 +1,30 @@
+[versions]
+kotlin = "2.5.0"
+agp = "9.4.1"
+coroutines = "1.11.0"
+serialization = "1.13.0"
+ktor = "3.6.3"
+hmac = "0.8.0"
+dokka = "2.3.1"
+maven = "0.37.0"
+
+[libraries]
+android-runner = { module = "androidx.test:runner", version = "1.7.0" }
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+ktor-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-websockets = { module = "io.ktor:ktor-client-websockets", version.ref = "ktor" }
+ktor-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
+ktor-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+ktor-curl = { module = "io.ktor:ktor-client-curl", version.ref = "ktor" }
+ktor-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }
+ktor-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
+hmac-sha2 = { module = "org.kotlincrypto.macs:hmac-sha2", version.ref = "hmac" }
+
+[plugins]
+kmp = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+android = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+maven = { id = "com.vanniktech.maven.publish", version.ref = "maven" }

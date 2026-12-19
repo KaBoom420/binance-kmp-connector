@@ -1,0 +1,1383 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, linuxX64, macosArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.kaboom420:binance-kmp-connector>
+final enum class io.github.kaboom420.binance/Authentication : kotlin/Enum<io.github.kaboom420.binance/Authentication> { // io.github.kaboom420.binance/Authentication|null[0]
+    enum entry API_KEY // io.github.kaboom420.binance/Authentication.API_KEY|null[0]
+    enum entry PUBLIC // io.github.kaboom420.binance/Authentication.PUBLIC|null[0]
+    enum entry SIGNED // io.github.kaboom420.binance/Authentication.SIGNED|null[0]
+
+    final val entries // io.github.kaboom420.binance/Authentication.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Authentication> // io.github.kaboom420.binance/Authentication.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Authentication // io.github.kaboom420.binance/Authentication.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/Authentication> // io.github.kaboom420.binance/Authentication.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/BookIssue : kotlin/Enum<io.github.kaboom420.binance/BookIssue> { // io.github.kaboom420.binance/BookIssue|null[0]
+    enum entry CROSSED // io.github.kaboom420.binance/BookIssue.CROSSED|null[0]
+    enum entry INSUFFICIENT_DEPTH // io.github.kaboom420.binance/BookIssue.INSUFFICIENT_DEPTH|null[0]
+    enum entry NO_BRIDGE // io.github.kaboom420.binance/BookIssue.NO_BRIDGE|null[0]
+    enum entry SEQUENCE_GAP // io.github.kaboom420.binance/BookIssue.SEQUENCE_GAP|null[0]
+
+    final val entries // io.github.kaboom420.binance/BookIssue.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/BookIssue> // io.github.kaboom420.binance/BookIssue.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/BookIssue // io.github.kaboom420.binance/BookIssue.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/BookIssue> // io.github.kaboom420.binance/BookIssue.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/ContractType : kotlin/Enum<io.github.kaboom420.binance/ContractType> { // io.github.kaboom420.binance/ContractType|null[0]
+    enum entry CURRENT_QUARTER // io.github.kaboom420.binance/ContractType.CURRENT_QUARTER|null[0]
+    enum entry NEXT_QUARTER // io.github.kaboom420.binance/ContractType.NEXT_QUARTER|null[0]
+    enum entry PERPETUAL // io.github.kaboom420.binance/ContractType.PERPETUAL|null[0]
+
+    final val entries // io.github.kaboom420.binance/ContractType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/ContractType> // io.github.kaboom420.binance/ContractType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/ContractType // io.github.kaboom420.binance/ContractType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/ContractType> // io.github.kaboom420.binance/ContractType.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/DepthSpeed : kotlin/Enum<io.github.kaboom420.binance/DepthSpeed> { // io.github.kaboom420.binance/DepthSpeed|null[0]
+    enum entry MS_100 // io.github.kaboom420.binance/DepthSpeed.MS_100|null[0]
+    enum entry MS_250 // io.github.kaboom420.binance/DepthSpeed.MS_250|null[0]
+    enum entry MS_500 // io.github.kaboom420.binance/DepthSpeed.MS_500|null[0]
+
+    final val entries // io.github.kaboom420.binance/DepthSpeed.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/DepthSpeed> // io.github.kaboom420.binance/DepthSpeed.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/DepthSpeed // io.github.kaboom420.binance/DepthSpeed.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/DepthSpeed> // io.github.kaboom420.binance/DepthSpeed.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/Endpoint : kotlin/Enum<io.github.kaboom420.binance/Endpoint> { // io.github.kaboom420.binance/Endpoint|null[0]
+    enum entry ACCEPT_QUOTE // io.github.kaboom420.binance/Endpoint.ACCEPT_QUOTE|null[0]
+    enum entry ACCOUNT // io.github.kaboom420.binance/Endpoint.ACCOUNT|null[0]
+    enum entry ACCOUNT_CONFIG // io.github.kaboom420.binance/Endpoint.ACCOUNT_CONFIG|null[0]
+    enum entry ACCOUNT_V2 // io.github.kaboom420.binance/Endpoint.ACCOUNT_V2|null[0]
+    enum entry ADL_QUANTILE // io.github.kaboom420.binance/Endpoint.ADL_QUANTILE|null[0]
+    enum entry ADL_RISK // io.github.kaboom420.binance/Endpoint.ADL_RISK|null[0]
+    enum entry AGGREGATE_TRADES // io.github.kaboom420.binance/Endpoint.AGGREGATE_TRADES|null[0]
+    enum entry ALGO_ORDER // io.github.kaboom420.binance/Endpoint.ALGO_ORDER|null[0]
+    enum entry ALL_ALGO_ORDERS // io.github.kaboom420.binance/Endpoint.ALL_ALGO_ORDERS|null[0]
+    enum entry ALL_ORDERS // io.github.kaboom420.binance/Endpoint.ALL_ORDERS|null[0]
+    enum entry AMENDMENT_HISTORY // io.github.kaboom420.binance/Endpoint.AMENDMENT_HISTORY|null[0]
+    enum entry ASSET_INDEX // io.github.kaboom420.binance/Endpoint.ASSET_INDEX|null[0]
+    enum entry BALANCE // io.github.kaboom420.binance/Endpoint.BALANCE|null[0]
+    enum entry BALANCE_V2 // io.github.kaboom420.binance/Endpoint.BALANCE_V2|null[0]
+    enum entry BASIS // io.github.kaboom420.binance/Endpoint.BASIS|null[0]
+    enum entry BOOK_TICKER // io.github.kaboom420.binance/Endpoint.BOOK_TICKER|null[0]
+    enum entry CANCEL_ALGO_ORDER // io.github.kaboom420.binance/Endpoint.CANCEL_ALGO_ORDER|null[0]
+    enum entry CANCEL_ALL // io.github.kaboom420.binance/Endpoint.CANCEL_ALL|null[0]
+    enum entry CANCEL_ALL_ALGO_ORDERS // io.github.kaboom420.binance/Endpoint.CANCEL_ALL_ALGO_ORDERS|null[0]
+    enum entry CANCEL_BATCH // io.github.kaboom420.binance/Endpoint.CANCEL_BATCH|null[0]
+    enum entry CANCEL_ORDER // io.github.kaboom420.binance/Endpoint.CANCEL_ORDER|null[0]
+    enum entry CHANGE_FEE_BURN // io.github.kaboom420.binance/Endpoint.CHANGE_FEE_BURN|null[0]
+    enum entry CHANGE_LEVERAGE // io.github.kaboom420.binance/Endpoint.CHANGE_LEVERAGE|null[0]
+    enum entry CHANGE_MARGIN_TYPE // io.github.kaboom420.binance/Endpoint.CHANGE_MARGIN_TYPE|null[0]
+    enum entry CHANGE_MULTI_ASSETS_MODE // io.github.kaboom420.binance/Endpoint.CHANGE_MULTI_ASSETS_MODE|null[0]
+    enum entry CHANGE_POSITION_MARGIN // io.github.kaboom420.binance/Endpoint.CHANGE_POSITION_MARGIN|null[0]
+    enum entry CHANGE_POSITION_MODE // io.github.kaboom420.binance/Endpoint.CHANGE_POSITION_MODE|null[0]
+    enum entry CLOSE_USER_STREAM // io.github.kaboom420.binance/Endpoint.CLOSE_USER_STREAM|null[0]
+    enum entry COMMISSION_RATE // io.github.kaboom420.binance/Endpoint.COMMISSION_RATE|null[0]
+    enum entry COMPOSITE_INDEX // io.github.kaboom420.binance/Endpoint.COMPOSITE_INDEX|null[0]
+    enum entry CONTINUOUS_KLINES // io.github.kaboom420.binance/Endpoint.CONTINUOUS_KLINES|null[0]
+    enum entry CONVERT_PAIRS // io.github.kaboom420.binance/Endpoint.CONVERT_PAIRS|null[0]
+    enum entry CONVERT_QUOTE // io.github.kaboom420.binance/Endpoint.CONVERT_QUOTE|null[0]
+    enum entry CONVERT_STATUS // io.github.kaboom420.binance/Endpoint.CONVERT_STATUS|null[0]
+    enum entry COUNTDOWN_CANCEL_ALL // io.github.kaboom420.binance/Endpoint.COUNTDOWN_CANCEL_ALL|null[0]
+    enum entry DELIVERY_PRICE // io.github.kaboom420.binance/Endpoint.DELIVERY_PRICE|null[0]
+    enum entry DEPTH // io.github.kaboom420.binance/Endpoint.DEPTH|null[0]
+    enum entry EXCHANGE_INFO // io.github.kaboom420.binance/Endpoint.EXCHANGE_INFO|null[0]
+    enum entry FEE_BURN // io.github.kaboom420.binance/Endpoint.FEE_BURN|null[0]
+    enum entry FORCE_ORDERS // io.github.kaboom420.binance/Endpoint.FORCE_ORDERS|null[0]
+    enum entry FUNDING_INFO // io.github.kaboom420.binance/Endpoint.FUNDING_INFO|null[0]
+    enum entry FUNDING_RATE // io.github.kaboom420.binance/Endpoint.FUNDING_RATE|null[0]
+    enum entry GLOBAL_ACCOUNT_RATIO // io.github.kaboom420.binance/Endpoint.GLOBAL_ACCOUNT_RATIO|null[0]
+    enum entry HISTORICAL_TRADES // io.github.kaboom420.binance/Endpoint.HISTORICAL_TRADES|null[0]
+    enum entry INCOME // io.github.kaboom420.binance/Endpoint.INCOME|null[0]
+    enum entry INCOME_EXPORT // io.github.kaboom420.binance/Endpoint.INCOME_EXPORT|null[0]
+    enum entry INDEX_CONSTITUENTS // io.github.kaboom420.binance/Endpoint.INDEX_CONSTITUENTS|null[0]
+    enum entry INDEX_PRICE_KLINES // io.github.kaboom420.binance/Endpoint.INDEX_PRICE_KLINES|null[0]
+    enum entry INSURANCE_BALANCE // io.github.kaboom420.binance/Endpoint.INSURANCE_BALANCE|null[0]
+    enum entry KEEP_USER_STREAM // io.github.kaboom420.binance/Endpoint.KEEP_USER_STREAM|null[0]
+    enum entry KLINES // io.github.kaboom420.binance/Endpoint.KLINES|null[0]
+    enum entry LEVERAGE_BRACKETS // io.github.kaboom420.binance/Endpoint.LEVERAGE_BRACKETS|null[0]
+    enum entry MARK_PRICE // io.github.kaboom420.binance/Endpoint.MARK_PRICE|null[0]
+    enum entry MARK_PRICE_KLINES // io.github.kaboom420.binance/Endpoint.MARK_PRICE_KLINES|null[0]
+    enum entry MODIFY_BATCH // io.github.kaboom420.binance/Endpoint.MODIFY_BATCH|null[0]
+    enum entry MODIFY_ORDER // io.github.kaboom420.binance/Endpoint.MODIFY_ORDER|null[0]
+    enum entry MULTI_ASSETS_MODE // io.github.kaboom420.binance/Endpoint.MULTI_ASSETS_MODE|null[0]
+    enum entry NEW_ALGO_ORDER // io.github.kaboom420.binance/Endpoint.NEW_ALGO_ORDER|null[0]
+    enum entry NEW_BATCH // io.github.kaboom420.binance/Endpoint.NEW_BATCH|null[0]
+    enum entry NEW_ORDER // io.github.kaboom420.binance/Endpoint.NEW_ORDER|null[0]
+    enum entry OPEN_ALGO_ORDERS // io.github.kaboom420.binance/Endpoint.OPEN_ALGO_ORDERS|null[0]
+    enum entry OPEN_INTEREST // io.github.kaboom420.binance/Endpoint.OPEN_INTEREST|null[0]
+    enum entry OPEN_INTEREST_HISTORY // io.github.kaboom420.binance/Endpoint.OPEN_INTEREST_HISTORY|null[0]
+    enum entry OPEN_ORDER // io.github.kaboom420.binance/Endpoint.OPEN_ORDER|null[0]
+    enum entry OPEN_ORDERS // io.github.kaboom420.binance/Endpoint.OPEN_ORDERS|null[0]
+    enum entry ORDER // io.github.kaboom420.binance/Endpoint.ORDER|null[0]
+    enum entry ORDERS_EXPORT // io.github.kaboom420.binance/Endpoint.ORDERS_EXPORT|null[0]
+    enum entry ORDER_RATE_LIMIT // io.github.kaboom420.binance/Endpoint.ORDER_RATE_LIMIT|null[0]
+    enum entry PAIR_LEVERAGE_BRACKETS // io.github.kaboom420.binance/Endpoint.PAIR_LEVERAGE_BRACKETS|null[0]
+    enum entry PING // io.github.kaboom420.binance/Endpoint.PING|null[0]
+    enum entry PORTFOLIO_MARGIN_ACCOUNT // io.github.kaboom420.binance/Endpoint.PORTFOLIO_MARGIN_ACCOUNT|null[0]
+    enum entry POSITIONS // io.github.kaboom420.binance/Endpoint.POSITIONS|null[0]
+    enum entry POSITIONS_V2 // io.github.kaboom420.binance/Endpoint.POSITIONS_V2|null[0]
+    enum entry POSITION_MARGIN_HISTORY // io.github.kaboom420.binance/Endpoint.POSITION_MARGIN_HISTORY|null[0]
+    enum entry POSITION_MODE // io.github.kaboom420.binance/Endpoint.POSITION_MODE|null[0]
+    enum entry PREMIUM_INDEX_KLINES // io.github.kaboom420.binance/Endpoint.PREMIUM_INDEX_KLINES|null[0]
+    enum entry RECENT_TRADES // io.github.kaboom420.binance/Endpoint.RECENT_TRADES|null[0]
+    enum entry REQUEST_INCOME_EXPORT // io.github.kaboom420.binance/Endpoint.REQUEST_INCOME_EXPORT|null[0]
+    enum entry REQUEST_ORDERS_EXPORT // io.github.kaboom420.binance/Endpoint.REQUEST_ORDERS_EXPORT|null[0]
+    enum entry REQUEST_TRADES_EXPORT // io.github.kaboom420.binance/Endpoint.REQUEST_TRADES_EXPORT|null[0]
+    enum entry RPI_DEPTH // io.github.kaboom420.binance/Endpoint.RPI_DEPTH|null[0]
+    enum entry START_USER_STREAM // io.github.kaboom420.binance/Endpoint.START_USER_STREAM|null[0]
+    enum entry SYMBOL_CONFIG // io.github.kaboom420.binance/Endpoint.SYMBOL_CONFIG|null[0]
+    enum entry TAKER_VOLUME // io.github.kaboom420.binance/Endpoint.TAKER_VOLUME|null[0]
+    enum entry TEST_ORDER // io.github.kaboom420.binance/Endpoint.TEST_ORDER|null[0]
+    enum entry TICKER_24H // io.github.kaboom420.binance/Endpoint.TICKER_24H|null[0]
+    enum entry TICKER_PRICE // io.github.kaboom420.binance/Endpoint.TICKER_PRICE|null[0]
+    enum entry TICKER_PRICE_V1 // io.github.kaboom420.binance/Endpoint.TICKER_PRICE_V1|null[0]
+    enum entry TIME // io.github.kaboom420.binance/Endpoint.TIME|null[0]
+    enum entry TOP_ACCOUNT_RATIO // io.github.kaboom420.binance/Endpoint.TOP_ACCOUNT_RATIO|null[0]
+    enum entry TOP_POSITION_RATIO // io.github.kaboom420.binance/Endpoint.TOP_POSITION_RATIO|null[0]
+    enum entry TRADES_EXPORT // io.github.kaboom420.binance/Endpoint.TRADES_EXPORT|null[0]
+    enum entry TRADING_SCHEDULE // io.github.kaboom420.binance/Endpoint.TRADING_SCHEDULE|null[0]
+    enum entry TRADING_STATUS // io.github.kaboom420.binance/Endpoint.TRADING_STATUS|null[0]
+    enum entry USER_TRADES // io.github.kaboom420.binance/Endpoint.USER_TRADES|null[0]
+
+    final val authentication // io.github.kaboom420.binance/Endpoint.authentication|{}authentication[0]
+        final fun <get-authentication>(): io.github.kaboom420.binance/Authentication // io.github.kaboom420.binance/Endpoint.authentication.<get-authentication>|<get-authentication>(){}[0]
+    final val demoOnly // io.github.kaboom420.binance/Endpoint.demoOnly|{}demoOnly[0]
+        final fun <get-demoOnly>(): kotlin/Boolean // io.github.kaboom420.binance/Endpoint.demoOnly.<get-demoOnly>|<get-demoOnly>(){}[0]
+    final val entries // io.github.kaboom420.binance/Endpoint.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Endpoint> // io.github.kaboom420.binance/Endpoint.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val verb // io.github.kaboom420.binance/Endpoint.verb|{}verb[0]
+        final fun <get-verb>(): io.github.kaboom420.binance/Verb // io.github.kaboom420.binance/Endpoint.verb.<get-verb>|<get-verb>(){}[0]
+
+    final fun path(io.github.kaboom420.binance/Product): kotlin/String? // io.github.kaboom420.binance/Endpoint.path|path(io.github.kaboom420.binance.Product){}[0]
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Endpoint // io.github.kaboom420.binance/Endpoint.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/Endpoint> // io.github.kaboom420.binance/Endpoint.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/Environment : kotlin/Enum<io.github.kaboom420.binance/Environment> { // io.github.kaboom420.binance/Environment|null[0]
+    enum entry DEMO // io.github.kaboom420.binance/Environment.DEMO|null[0]
+    enum entry PRODUCTION // io.github.kaboom420.binance/Environment.PRODUCTION|null[0]
+
+    final val entries // io.github.kaboom420.binance/Environment.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Environment> // io.github.kaboom420.binance/Environment.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Environment // io.github.kaboom420.binance/Environment.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/Environment> // io.github.kaboom420.binance/Environment.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/Interval : kotlin/Enum<io.github.kaboom420.binance/Interval> { // io.github.kaboom420.binance/Interval|null[0]
+    enum entry D1 // io.github.kaboom420.binance/Interval.D1|null[0]
+    enum entry D3 // io.github.kaboom420.binance/Interval.D3|null[0]
+    enum entry H1 // io.github.kaboom420.binance/Interval.H1|null[0]
+    enum entry H12 // io.github.kaboom420.binance/Interval.H12|null[0]
+    enum entry H2 // io.github.kaboom420.binance/Interval.H2|null[0]
+    enum entry H4 // io.github.kaboom420.binance/Interval.H4|null[0]
+    enum entry H6 // io.github.kaboom420.binance/Interval.H6|null[0]
+    enum entry H8 // io.github.kaboom420.binance/Interval.H8|null[0]
+    enum entry M1 // io.github.kaboom420.binance/Interval.M1|null[0]
+    enum entry M15 // io.github.kaboom420.binance/Interval.M15|null[0]
+    enum entry M3 // io.github.kaboom420.binance/Interval.M3|null[0]
+    enum entry M30 // io.github.kaboom420.binance/Interval.M30|null[0]
+    enum entry M5 // io.github.kaboom420.binance/Interval.M5|null[0]
+    enum entry MONTH // io.github.kaboom420.binance/Interval.MONTH|null[0]
+    enum entry W1 // io.github.kaboom420.binance/Interval.W1|null[0]
+
+    final val entries // io.github.kaboom420.binance/Interval.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Interval> // io.github.kaboom420.binance/Interval.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val wire // io.github.kaboom420.binance/Interval.wire|{}wire[0]
+        final fun <get-wire>(): kotlin/String // io.github.kaboom420.binance/Interval.wire.<get-wire>|<get-wire>(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Interval // io.github.kaboom420.binance/Interval.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/Interval> // io.github.kaboom420.binance/Interval.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/PositionSide : kotlin/Enum<io.github.kaboom420.binance/PositionSide> { // io.github.kaboom420.binance/PositionSide|null[0]
+    enum entry BOTH // io.github.kaboom420.binance/PositionSide.BOTH|null[0]
+    enum entry LONG // io.github.kaboom420.binance/PositionSide.LONG|null[0]
+    enum entry SHORT // io.github.kaboom420.binance/PositionSide.SHORT|null[0]
+
+    final val entries // io.github.kaboom420.binance/PositionSide.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/PositionSide> // io.github.kaboom420.binance/PositionSide.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/PositionSide // io.github.kaboom420.binance/PositionSide.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/PositionSide> // io.github.kaboom420.binance/PositionSide.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/PriceSpeed : kotlin/Enum<io.github.kaboom420.binance/PriceSpeed> { // io.github.kaboom420.binance/PriceSpeed|null[0]
+    enum entry S1 // io.github.kaboom420.binance/PriceSpeed.S1|null[0]
+    enum entry S3 // io.github.kaboom420.binance/PriceSpeed.S3|null[0]
+
+    final val entries // io.github.kaboom420.binance/PriceSpeed.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/PriceSpeed> // io.github.kaboom420.binance/PriceSpeed.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/PriceSpeed // io.github.kaboom420.binance/PriceSpeed.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/PriceSpeed> // io.github.kaboom420.binance/PriceSpeed.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/Product : kotlin/Enum<io.github.kaboom420.binance/Product> { // io.github.kaboom420.binance/Product|null[0]
+    enum entry COIN_M // io.github.kaboom420.binance/Product.COIN_M|null[0]
+    enum entry USD_M // io.github.kaboom420.binance/Product.USD_M|null[0]
+
+    final val entries // io.github.kaboom420.binance/Product.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Product> // io.github.kaboom420.binance/Product.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Product // io.github.kaboom420.binance/Product.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/Product> // io.github.kaboom420.binance/Product.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/Side : kotlin/Enum<io.github.kaboom420.binance/Side> { // io.github.kaboom420.binance/Side|null[0]
+    enum entry BUY // io.github.kaboom420.binance/Side.BUY|null[0]
+    enum entry SELL // io.github.kaboom420.binance/Side.SELL|null[0]
+
+    final val entries // io.github.kaboom420.binance/Side.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Side> // io.github.kaboom420.binance/Side.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/Side.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/Side> // io.github.kaboom420.binance/Side.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/TimeInForce : kotlin/Enum<io.github.kaboom420.binance/TimeInForce> { // io.github.kaboom420.binance/TimeInForce|null[0]
+    enum entry FOK // io.github.kaboom420.binance/TimeInForce.FOK|null[0]
+    enum entry GTC // io.github.kaboom420.binance/TimeInForce.GTC|null[0]
+    enum entry GTX // io.github.kaboom420.binance/TimeInForce.GTX|null[0]
+    enum entry IOC // io.github.kaboom420.binance/TimeInForce.IOC|null[0]
+
+    final val entries // io.github.kaboom420.binance/TimeInForce.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/TimeInForce> // io.github.kaboom420.binance/TimeInForce.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/TimeInForce // io.github.kaboom420.binance/TimeInForce.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/TimeInForce> // io.github.kaboom420.binance/TimeInForce.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/TradeSource : kotlin/Enum<io.github.kaboom420.binance/TradeSource> { // io.github.kaboom420.binance/TradeSource|null[0]
+    enum entry REST // io.github.kaboom420.binance/TradeSource.REST|null[0]
+    enum entry WEBSOCKET // io.github.kaboom420.binance/TradeSource.WEBSOCKET|null[0]
+
+    final val entries // io.github.kaboom420.binance/TradeSource.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/TradeSource> // io.github.kaboom420.binance/TradeSource.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/TradeSource // io.github.kaboom420.binance/TradeSource.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/TradeSource> // io.github.kaboom420.binance/TradeSource.values|values#static(){}[0]
+}
+
+final enum class io.github.kaboom420.binance/Verb : kotlin/Enum<io.github.kaboom420.binance/Verb> { // io.github.kaboom420.binance/Verb|null[0]
+    enum entry DELETE // io.github.kaboom420.binance/Verb.DELETE|null[0]
+    enum entry GET // io.github.kaboom420.binance/Verb.GET|null[0]
+    enum entry POST // io.github.kaboom420.binance/Verb.POST|null[0]
+    enum entry PUT // io.github.kaboom420.binance/Verb.PUT|null[0]
+
+    final val entries // io.github.kaboom420.binance/Verb.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.binance/Verb> // io.github.kaboom420.binance/Verb.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kaboom420.binance/Verb // io.github.kaboom420.binance/Verb.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.binance/Verb> // io.github.kaboom420.binance/Verb.values|values#static(){}[0]
+}
+
+sealed interface io.github.kaboom420.binance/BatchItem { // io.github.kaboom420.binance/BatchItem|null[0]
+    abstract val index // io.github.kaboom420.binance/BatchItem.index|{}index[0]
+        abstract fun <get-index>(): kotlin/Int // io.github.kaboom420.binance/BatchItem.index.<get-index>|<get-index>(){}[0]
+
+    final class Acknowledged : io.github.kaboom420.binance/BatchItem { // io.github.kaboom420.binance/BatchItem.Acknowledged|null[0]
+        constructor <init>(kotlin/Int, io.github.kaboom420.binance/Symbol, kotlin/Long, kotlin/String?, kotlin/String?, kotlinx.serialization.json/JsonObject) // io.github.kaboom420.binance/BatchItem.Acknowledged.<init>|<init>(kotlin.Int;io.github.kaboom420.binance.Symbol;kotlin.Long;kotlin.String?;kotlin.String?;kotlinx.serialization.json.JsonObject){}[0]
+
+        final val clientOrderId // io.github.kaboom420.binance/BatchItem.Acknowledged.clientOrderId|{}clientOrderId[0]
+            final fun <get-clientOrderId>(): kotlin/String? // io.github.kaboom420.binance/BatchItem.Acknowledged.clientOrderId.<get-clientOrderId>|<get-clientOrderId>(){}[0]
+        final val index // io.github.kaboom420.binance/BatchItem.Acknowledged.index|{}index[0]
+            final fun <get-index>(): kotlin/Int // io.github.kaboom420.binance/BatchItem.Acknowledged.index.<get-index>|<get-index>(){}[0]
+        final val orderId // io.github.kaboom420.binance/BatchItem.Acknowledged.orderId|{}orderId[0]
+            final fun <get-orderId>(): kotlin/Long // io.github.kaboom420.binance/BatchItem.Acknowledged.orderId.<get-orderId>|<get-orderId>(){}[0]
+        final val raw // io.github.kaboom420.binance/BatchItem.Acknowledged.raw|{}raw[0]
+            final fun <get-raw>(): kotlinx.serialization.json/JsonObject // io.github.kaboom420.binance/BatchItem.Acknowledged.raw.<get-raw>|<get-raw>(){}[0]
+        final val status // io.github.kaboom420.binance/BatchItem.Acknowledged.status|{}status[0]
+            final fun <get-status>(): kotlin/String? // io.github.kaboom420.binance/BatchItem.Acknowledged.status.<get-status>|<get-status>(){}[0]
+        final val symbol // io.github.kaboom420.binance/BatchItem.Acknowledged.symbol|{}symbol[0]
+            final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BatchItem.Acknowledged.symbol.<get-symbol>|<get-symbol>(){}[0]
+
+        final fun component1(): kotlin/Int // io.github.kaboom420.binance/BatchItem.Acknowledged.component1|component1(){}[0]
+        final fun component2(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BatchItem.Acknowledged.component2|component2(){}[0]
+        final fun component3(): kotlin/Long // io.github.kaboom420.binance/BatchItem.Acknowledged.component3|component3(){}[0]
+        final fun component4(): kotlin/String? // io.github.kaboom420.binance/BatchItem.Acknowledged.component4|component4(){}[0]
+        final fun component5(): kotlin/String? // io.github.kaboom420.binance/BatchItem.Acknowledged.component5|component5(){}[0]
+        final fun component6(): kotlinx.serialization.json/JsonObject // io.github.kaboom420.binance/BatchItem.Acknowledged.component6|component6(){}[0]
+        final fun copy(kotlin/Int = ..., io.github.kaboom420.binance/Symbol = ..., kotlin/Long = ..., kotlin/String? = ..., kotlin/String? = ..., kotlinx.serialization.json/JsonObject = ...): io.github.kaboom420.binance/BatchItem.Acknowledged // io.github.kaboom420.binance/BatchItem.Acknowledged.copy|copy(kotlin.Int;io.github.kaboom420.binance.Symbol;kotlin.Long;kotlin.String?;kotlin.String?;kotlinx.serialization.json.JsonObject){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/BatchItem.Acknowledged.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/BatchItem.Acknowledged.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.kaboom420.binance/BatchItem.Acknowledged.toString|toString(){}[0]
+    }
+
+    final class Rejected : io.github.kaboom420.binance/BatchItem { // io.github.kaboom420.binance/BatchItem.Rejected|null[0]
+        final val code // io.github.kaboom420.binance/BatchItem.Rejected.code|{}code[0]
+            final fun <get-code>(): kotlin/Int // io.github.kaboom420.binance/BatchItem.Rejected.code.<get-code>|<get-code>(){}[0]
+        final val index // io.github.kaboom420.binance/BatchItem.Rejected.index|{}index[0]
+            final fun <get-index>(): kotlin/Int // io.github.kaboom420.binance/BatchItem.Rejected.index.<get-index>|<get-index>(){}[0]
+        final val message // io.github.kaboom420.binance/BatchItem.Rejected.message|{}message[0]
+            final fun <get-message>(): kotlin/String? // io.github.kaboom420.binance/BatchItem.Rejected.message.<get-message>|<get-message>(){}[0]
+    }
+
+    final class Unconfirmed : io.github.kaboom420.binance/BatchItem { // io.github.kaboom420.binance/BatchItem.Unconfirmed|null[0]
+        constructor <init>(kotlin/Int, kotlin/Int? = ...) // io.github.kaboom420.binance/BatchItem.Unconfirmed.<init>|<init>(kotlin.Int;kotlin.Int?){}[0]
+
+        final val code // io.github.kaboom420.binance/BatchItem.Unconfirmed.code|{}code[0]
+            final fun <get-code>(): kotlin/Int? // io.github.kaboom420.binance/BatchItem.Unconfirmed.code.<get-code>|<get-code>(){}[0]
+        final val index // io.github.kaboom420.binance/BatchItem.Unconfirmed.index|{}index[0]
+            final fun <get-index>(): kotlin/Int // io.github.kaboom420.binance/BatchItem.Unconfirmed.index.<get-index>|<get-index>(){}[0]
+
+        final fun component1(): kotlin/Int // io.github.kaboom420.binance/BatchItem.Unconfirmed.component1|component1(){}[0]
+        final fun component2(): kotlin/Int? // io.github.kaboom420.binance/BatchItem.Unconfirmed.component2|component2(){}[0]
+        final fun copy(kotlin/Int = ..., kotlin/Int? = ...): io.github.kaboom420.binance/BatchItem.Unconfirmed // io.github.kaboom420.binance/BatchItem.Unconfirmed.copy|copy(kotlin.Int;kotlin.Int?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/BatchItem.Unconfirmed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/BatchItem.Unconfirmed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.kaboom420.binance/BatchItem.Unconfirmed.toString|toString(){}[0]
+    }
+}
+
+sealed interface io.github.kaboom420.binance/BatchOrder { // io.github.kaboom420.binance/BatchOrder|null[0]
+    abstract val clientOrderId // io.github.kaboom420.binance/BatchOrder.clientOrderId|{}clientOrderId[0]
+        abstract fun <get-clientOrderId>(): kotlin/String // io.github.kaboom420.binance/BatchOrder.clientOrderId.<get-clientOrderId>|<get-clientOrderId>(){}[0]
+    abstract val positionSide // io.github.kaboom420.binance/BatchOrder.positionSide|{}positionSide[0]
+        abstract fun <get-positionSide>(): io.github.kaboom420.binance/PositionSide // io.github.kaboom420.binance/BatchOrder.positionSide.<get-positionSide>|<get-positionSide>(){}[0]
+    abstract val quantity // io.github.kaboom420.binance/BatchOrder.quantity|{}quantity[0]
+        abstract fun <get-quantity>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BatchOrder.quantity.<get-quantity>|<get-quantity>(){}[0]
+    abstract val reduceOnly // io.github.kaboom420.binance/BatchOrder.reduceOnly|{}reduceOnly[0]
+        abstract fun <get-reduceOnly>(): kotlin/Boolean // io.github.kaboom420.binance/BatchOrder.reduceOnly.<get-reduceOnly>|<get-reduceOnly>(){}[0]
+    abstract val side // io.github.kaboom420.binance/BatchOrder.side|{}side[0]
+        abstract fun <get-side>(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/BatchOrder.side.<get-side>|<get-side>(){}[0]
+    abstract val symbol // io.github.kaboom420.binance/BatchOrder.symbol|{}symbol[0]
+        abstract fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BatchOrder.symbol.<get-symbol>|<get-symbol>(){}[0]
+
+    final class Limit : io.github.kaboom420.binance/BatchOrder { // io.github.kaboom420.binance/BatchOrder.Limit|null[0]
+        constructor <init>(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Side, kotlin/String, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/TimeInForce = ..., io.github.kaboom420.binance/PositionSide = ..., kotlin/Boolean = ...) // io.github.kaboom420.binance/BatchOrder.Limit.<init>|<init>(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Side;kotlin.String;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.TimeInForce;io.github.kaboom420.binance.PositionSide;kotlin.Boolean){}[0]
+
+        final val clientOrderId // io.github.kaboom420.binance/BatchOrder.Limit.clientOrderId|{}clientOrderId[0]
+            final fun <get-clientOrderId>(): kotlin/String // io.github.kaboom420.binance/BatchOrder.Limit.clientOrderId.<get-clientOrderId>|<get-clientOrderId>(){}[0]
+        final val positionSide // io.github.kaboom420.binance/BatchOrder.Limit.positionSide|{}positionSide[0]
+            final fun <get-positionSide>(): io.github.kaboom420.binance/PositionSide // io.github.kaboom420.binance/BatchOrder.Limit.positionSide.<get-positionSide>|<get-positionSide>(){}[0]
+        final val price // io.github.kaboom420.binance/BatchOrder.Limit.price|{}price[0]
+            final fun <get-price>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BatchOrder.Limit.price.<get-price>|<get-price>(){}[0]
+        final val quantity // io.github.kaboom420.binance/BatchOrder.Limit.quantity|{}quantity[0]
+            final fun <get-quantity>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BatchOrder.Limit.quantity.<get-quantity>|<get-quantity>(){}[0]
+        final val reduceOnly // io.github.kaboom420.binance/BatchOrder.Limit.reduceOnly|{}reduceOnly[0]
+            final fun <get-reduceOnly>(): kotlin/Boolean // io.github.kaboom420.binance/BatchOrder.Limit.reduceOnly.<get-reduceOnly>|<get-reduceOnly>(){}[0]
+        final val side // io.github.kaboom420.binance/BatchOrder.Limit.side|{}side[0]
+            final fun <get-side>(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/BatchOrder.Limit.side.<get-side>|<get-side>(){}[0]
+        final val symbol // io.github.kaboom420.binance/BatchOrder.Limit.symbol|{}symbol[0]
+            final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BatchOrder.Limit.symbol.<get-symbol>|<get-symbol>(){}[0]
+        final val timeInForce // io.github.kaboom420.binance/BatchOrder.Limit.timeInForce|{}timeInForce[0]
+            final fun <get-timeInForce>(): io.github.kaboom420.binance/TimeInForce // io.github.kaboom420.binance/BatchOrder.Limit.timeInForce.<get-timeInForce>|<get-timeInForce>(){}[0]
+
+        final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BatchOrder.Limit.component1|component1(){}[0]
+        final fun component2(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/BatchOrder.Limit.component2|component2(){}[0]
+        final fun component3(): kotlin/String // io.github.kaboom420.binance/BatchOrder.Limit.component3|component3(){}[0]
+        final fun component4(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BatchOrder.Limit.component4|component4(){}[0]
+        final fun component5(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BatchOrder.Limit.component5|component5(){}[0]
+        final fun component6(): io.github.kaboom420.binance/TimeInForce // io.github.kaboom420.binance/BatchOrder.Limit.component6|component6(){}[0]
+        final fun component7(): io.github.kaboom420.binance/PositionSide // io.github.kaboom420.binance/BatchOrder.Limit.component7|component7(){}[0]
+        final fun component8(): kotlin/Boolean // io.github.kaboom420.binance/BatchOrder.Limit.component8|component8(){}[0]
+        final fun copy(io.github.kaboom420.binance/Symbol = ..., io.github.kaboom420.binance/Side = ..., kotlin/String = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/TimeInForce = ..., io.github.kaboom420.binance/PositionSide = ..., kotlin/Boolean = ...): io.github.kaboom420.binance/BatchOrder.Limit // io.github.kaboom420.binance/BatchOrder.Limit.copy|copy(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Side;kotlin.String;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.TimeInForce;io.github.kaboom420.binance.PositionSide;kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/BatchOrder.Limit.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/BatchOrder.Limit.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.kaboom420.binance/BatchOrder.Limit.toString|toString(){}[0]
+    }
+
+    final class Market : io.github.kaboom420.binance/BatchOrder { // io.github.kaboom420.binance/BatchOrder.Market|null[0]
+        constructor <init>(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Side, kotlin/String, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/PositionSide = ..., kotlin/Boolean = ...) // io.github.kaboom420.binance/BatchOrder.Market.<init>|<init>(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Side;kotlin.String;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.PositionSide;kotlin.Boolean){}[0]
+
+        final val clientOrderId // io.github.kaboom420.binance/BatchOrder.Market.clientOrderId|{}clientOrderId[0]
+            final fun <get-clientOrderId>(): kotlin/String // io.github.kaboom420.binance/BatchOrder.Market.clientOrderId.<get-clientOrderId>|<get-clientOrderId>(){}[0]
+        final val positionSide // io.github.kaboom420.binance/BatchOrder.Market.positionSide|{}positionSide[0]
+            final fun <get-positionSide>(): io.github.kaboom420.binance/PositionSide // io.github.kaboom420.binance/BatchOrder.Market.positionSide.<get-positionSide>|<get-positionSide>(){}[0]
+        final val quantity // io.github.kaboom420.binance/BatchOrder.Market.quantity|{}quantity[0]
+            final fun <get-quantity>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BatchOrder.Market.quantity.<get-quantity>|<get-quantity>(){}[0]
+        final val reduceOnly // io.github.kaboom420.binance/BatchOrder.Market.reduceOnly|{}reduceOnly[0]
+            final fun <get-reduceOnly>(): kotlin/Boolean // io.github.kaboom420.binance/BatchOrder.Market.reduceOnly.<get-reduceOnly>|<get-reduceOnly>(){}[0]
+        final val side // io.github.kaboom420.binance/BatchOrder.Market.side|{}side[0]
+            final fun <get-side>(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/BatchOrder.Market.side.<get-side>|<get-side>(){}[0]
+        final val symbol // io.github.kaboom420.binance/BatchOrder.Market.symbol|{}symbol[0]
+            final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BatchOrder.Market.symbol.<get-symbol>|<get-symbol>(){}[0]
+
+        final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BatchOrder.Market.component1|component1(){}[0]
+        final fun component2(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/BatchOrder.Market.component2|component2(){}[0]
+        final fun component3(): kotlin/String // io.github.kaboom420.binance/BatchOrder.Market.component3|component3(){}[0]
+        final fun component4(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BatchOrder.Market.component4|component4(){}[0]
+        final fun component5(): io.github.kaboom420.binance/PositionSide // io.github.kaboom420.binance/BatchOrder.Market.component5|component5(){}[0]
+        final fun component6(): kotlin/Boolean // io.github.kaboom420.binance/BatchOrder.Market.component6|component6(){}[0]
+        final fun copy(io.github.kaboom420.binance/Symbol = ..., io.github.kaboom420.binance/Side = ..., kotlin/String = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/PositionSide = ..., kotlin/Boolean = ...): io.github.kaboom420.binance/BatchOrder.Market // io.github.kaboom420.binance/BatchOrder.Market.copy|copy(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Side;kotlin.String;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.PositionSide;kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/BatchOrder.Market.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/BatchOrder.Market.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.kaboom420.binance/BatchOrder.Market.toString|toString(){}[0]
+    }
+}
+
+sealed interface io.github.kaboom420.binance/OrderRef { // io.github.kaboom420.binance/OrderRef|null[0]
+    final class Client : io.github.kaboom420.binance/OrderRef { // io.github.kaboom420.binance/OrderRef.Client|null[0]
+        constructor <init>(kotlin/String) // io.github.kaboom420.binance/OrderRef.Client.<init>|<init>(kotlin.String){}[0]
+
+        final val id // io.github.kaboom420.binance/OrderRef.Client.id|{}id[0]
+            final fun <get-id>(): kotlin/String // io.github.kaboom420.binance/OrderRef.Client.id.<get-id>|<get-id>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.kaboom420.binance/OrderRef.Client.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): io.github.kaboom420.binance/OrderRef.Client // io.github.kaboom420.binance/OrderRef.Client.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/OrderRef.Client.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/OrderRef.Client.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.kaboom420.binance/OrderRef.Client.toString|toString(){}[0]
+    }
+
+    final class Exchange : io.github.kaboom420.binance/OrderRef { // io.github.kaboom420.binance/OrderRef.Exchange|null[0]
+        constructor <init>(kotlin/Long) // io.github.kaboom420.binance/OrderRef.Exchange.<init>|<init>(kotlin.Long){}[0]
+
+        final val id // io.github.kaboom420.binance/OrderRef.Exchange.id|{}id[0]
+            final fun <get-id>(): kotlin/Long // io.github.kaboom420.binance/OrderRef.Exchange.id.<get-id>|<get-id>(){}[0]
+
+        final fun component1(): kotlin/Long // io.github.kaboom420.binance/OrderRef.Exchange.component1|component1(){}[0]
+        final fun copy(kotlin/Long = ...): io.github.kaboom420.binance/OrderRef.Exchange // io.github.kaboom420.binance/OrderRef.Exchange.copy|copy(kotlin.Long){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/OrderRef.Exchange.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/OrderRef.Exchange.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.kaboom420.binance/OrderRef.Exchange.toString|toString(){}[0]
+    }
+}
+
+final class <#A: out kotlin/Any?> io.github.kaboom420.binance/BinanceResponse { // io.github.kaboom420.binance/BinanceResponse|null[0]
+    final val data // io.github.kaboom420.binance/BinanceResponse.data|{}data[0]
+        final fun <get-data>(): #A // io.github.kaboom420.binance/BinanceResponse.data.<get-data>|<get-data>(){}[0]
+    final val usage // io.github.kaboom420.binance/BinanceResponse.usage|{}usage[0]
+        final fun <get-usage>(): io.github.kaboom420.binance/Usage // io.github.kaboom420.binance/BinanceResponse.usage.<get-usage>|<get-usage>(){}[0]
+
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/BinanceResponse.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/Account { // io.github.kaboom420.binance/Account|null[0]
+    final suspend fun balances(): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/Account.balances|balances(){}[0]
+    final suspend fun cancelDemoOrder(io.github.kaboom420.binance/Symbol, kotlin/Long): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/Account.cancelDemoOrder|cancelDemoOrder(io.github.kaboom420.binance.Symbol;kotlin.Long){}[0]
+    final suspend fun closeUserStream(): io.github.kaboom420.binance/BinanceResponse<kotlin/Unit> // io.github.kaboom420.binance/Account.closeUserStream|closeUserStream(){}[0]
+    final suspend fun demoLimitOrder(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Side, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, kotlin/String): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/Account.demoLimitOrder|demoLimitOrder(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Side;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.String){}[0]
+    final suspend fun information(): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/Account.information|information(){}[0]
+    final suspend fun keepUserStream(): io.github.kaboom420.binance/BinanceResponse<kotlin/Unit> // io.github.kaboom420.binance/Account.keepUserStream|keepUserStream(){}[0]
+    final suspend fun openOrders(io.github.kaboom420.binance/Symbol? = ...): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/Account.openOrders|openOrders(io.github.kaboom420.binance.Symbol?){}[0]
+    final suspend fun order(io.github.kaboom420.binance/Symbol, kotlin/Long): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/Account.order|order(io.github.kaboom420.binance.Symbol;kotlin.Long){}[0]
+    final suspend fun positions(io.github.kaboom420.binance/Symbol? = ...): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/Account.positions|positions(io.github.kaboom420.binance.Symbol?){}[0]
+    final suspend fun startUserStream(): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/ListenKey> // io.github.kaboom420.binance/Account.startUserStream|startUserStream(){}[0]
+}
+
+final class io.github.kaboom420.binance/AggregateTrade { // io.github.kaboom420.binance/AggregateTrade|null[0]
+    constructor <init>(kotlin/Long, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, kotlin/Long, kotlin/Long, kotlin/Long, kotlin/Boolean, io.github.kaboom420.binance/Decimal? = ..., kotlin/Long? = ...) // io.github.kaboom420.binance/AggregateTrade.<init>|<init>(kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Boolean;io.github.kaboom420.binance.Decimal?;kotlin.Long?){}[0]
+
+    final val aggressor // io.github.kaboom420.binance/AggregateTrade.aggressor|{}aggressor[0]
+        final fun <get-aggressor>(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/AggregateTrade.aggressor.<get-aggressor>|<get-aggressor>(){}[0]
+    final val eventTime // io.github.kaboom420.binance/AggregateTrade.eventTime|{}eventTime[0]
+        final fun <get-eventTime>(): kotlin/Long? // io.github.kaboom420.binance/AggregateTrade.eventTime.<get-eventTime>|<get-eventTime>(){}[0]
+    final val firstTradeId // io.github.kaboom420.binance/AggregateTrade.firstTradeId|{}firstTradeId[0]
+        final fun <get-firstTradeId>(): kotlin/Long // io.github.kaboom420.binance/AggregateTrade.firstTradeId.<get-firstTradeId>|<get-firstTradeId>(){}[0]
+    final val id // io.github.kaboom420.binance/AggregateTrade.id|{}id[0]
+        final fun <get-id>(): kotlin/Long // io.github.kaboom420.binance/AggregateTrade.id.<get-id>|<get-id>(){}[0]
+    final val isBuyerMaker // io.github.kaboom420.binance/AggregateTrade.isBuyerMaker|{}isBuyerMaker[0]
+        final fun <get-isBuyerMaker>(): kotlin/Boolean // io.github.kaboom420.binance/AggregateTrade.isBuyerMaker.<get-isBuyerMaker>|<get-isBuyerMaker>(){}[0]
+    final val lastTradeId // io.github.kaboom420.binance/AggregateTrade.lastTradeId|{}lastTradeId[0]
+        final fun <get-lastTradeId>(): kotlin/Long // io.github.kaboom420.binance/AggregateTrade.lastTradeId.<get-lastTradeId>|<get-lastTradeId>(){}[0]
+    final val normalQuantity // io.github.kaboom420.binance/AggregateTrade.normalQuantity|{}normalQuantity[0]
+        final fun <get-normalQuantity>(): io.github.kaboom420.binance/Decimal? // io.github.kaboom420.binance/AggregateTrade.normalQuantity.<get-normalQuantity>|<get-normalQuantity>(){}[0]
+    final val price // io.github.kaboom420.binance/AggregateTrade.price|{}price[0]
+        final fun <get-price>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/AggregateTrade.price.<get-price>|<get-price>(){}[0]
+    final val quantity // io.github.kaboom420.binance/AggregateTrade.quantity|{}quantity[0]
+        final fun <get-quantity>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/AggregateTrade.quantity.<get-quantity>|<get-quantity>(){}[0]
+    final val tradeTime // io.github.kaboom420.binance/AggregateTrade.tradeTime|{}tradeTime[0]
+        final fun <get-tradeTime>(): kotlin/Long // io.github.kaboom420.binance/AggregateTrade.tradeTime.<get-tradeTime>|<get-tradeTime>(){}[0]
+
+    final fun component1(): kotlin/Long // io.github.kaboom420.binance/AggregateTrade.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/AggregateTrade.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/AggregateTrade.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // io.github.kaboom420.binance/AggregateTrade.component4|component4(){}[0]
+    final fun component5(): kotlin/Long // io.github.kaboom420.binance/AggregateTrade.component5|component5(){}[0]
+    final fun component6(): kotlin/Long // io.github.kaboom420.binance/AggregateTrade.component6|component6(){}[0]
+    final fun component7(): kotlin/Boolean // io.github.kaboom420.binance/AggregateTrade.component7|component7(){}[0]
+    final fun component8(): io.github.kaboom420.binance/Decimal? // io.github.kaboom420.binance/AggregateTrade.component8|component8(){}[0]
+    final fun component9(): kotlin/Long? // io.github.kaboom420.binance/AggregateTrade.component9|component9(){}[0]
+    final fun copy(kotlin/Long = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Boolean = ..., io.github.kaboom420.binance/Decimal? = ..., kotlin/Long? = ...): io.github.kaboom420.binance/AggregateTrade // io.github.kaboom420.binance/AggregateTrade.copy|copy(kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Boolean;io.github.kaboom420.binance.Decimal?;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/AggregateTrade.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/AggregateTrade.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/AggregateTrade.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/AggregateTrade> { // io.github.kaboom420.binance/AggregateTrade.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/AggregateTrade.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/AggregateTrade.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/AggregateTrade.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/AggregateTrade // io.github.kaboom420.binance/AggregateTrade.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/AggregateTrade) // io.github.kaboom420.binance/AggregateTrade.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.AggregateTrade){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/AggregateTrade.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/AggregateTrade> // io.github.kaboom420.binance/AggregateTrade.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/Amendment { // io.github.kaboom420.binance/Amendment|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/OrderRef, io.github.kaboom420.binance/Side, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, kotlin/Long? = ...) // io.github.kaboom420.binance/Amendment.<init>|<init>(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.OrderRef;io.github.kaboom420.binance.Side;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long?){}[0]
+
+    final val modifyId // io.github.kaboom420.binance/Amendment.modifyId|{}modifyId[0]
+        final fun <get-modifyId>(): kotlin/Long? // io.github.kaboom420.binance/Amendment.modifyId.<get-modifyId>|<get-modifyId>(){}[0]
+    final val price // io.github.kaboom420.binance/Amendment.price|{}price[0]
+        final fun <get-price>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Amendment.price.<get-price>|<get-price>(){}[0]
+    final val quantity // io.github.kaboom420.binance/Amendment.quantity|{}quantity[0]
+        final fun <get-quantity>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Amendment.quantity.<get-quantity>|<get-quantity>(){}[0]
+    final val reference // io.github.kaboom420.binance/Amendment.reference|{}reference[0]
+        final fun <get-reference>(): io.github.kaboom420.binance/OrderRef // io.github.kaboom420.binance/Amendment.reference.<get-reference>|<get-reference>(){}[0]
+    final val side // io.github.kaboom420.binance/Amendment.side|{}side[0]
+        final fun <get-side>(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/Amendment.side.<get-side>|<get-side>(){}[0]
+    final val symbol // io.github.kaboom420.binance/Amendment.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/Amendment.symbol.<get-symbol>|<get-symbol>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/Amendment.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/OrderRef // io.github.kaboom420.binance/Amendment.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/Amendment.component3|component3(){}[0]
+    final fun component4(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Amendment.component4|component4(){}[0]
+    final fun component5(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Amendment.component5|component5(){}[0]
+    final fun component6(): kotlin/Long? // io.github.kaboom420.binance/Amendment.component6|component6(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., io.github.kaboom420.binance/OrderRef = ..., io.github.kaboom420.binance/Side = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/Long? = ...): io.github.kaboom420.binance/Amendment // io.github.kaboom420.binance/Amendment.copy|copy(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.OrderRef;io.github.kaboom420.binance.Side;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Amendment.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Amendment.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Amendment.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/BatchOrders { // io.github.kaboom420.binance/BatchOrders|null[0]
+    final suspend fun cancel(io.github.kaboom420.binance/Symbol, kotlin.collections/List<io.github.kaboom420.binance/OrderRef>): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/BatchResult> // io.github.kaboom420.binance/BatchOrders.cancel|cancel(io.github.kaboom420.binance.Symbol;kotlin.collections.List<io.github.kaboom420.binance.OrderRef>){}[0]
+    final suspend fun modify(kotlin.collections/List<io.github.kaboom420.binance/Amendment>): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/BatchResult> // io.github.kaboom420.binance/BatchOrders.modify|modify(kotlin.collections.List<io.github.kaboom420.binance.Amendment>){}[0]
+    final suspend fun place(kotlin.collections/List<io.github.kaboom420.binance/BatchOrder>): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/BatchResult> // io.github.kaboom420.binance/BatchOrders.place|place(kotlin.collections.List<io.github.kaboom420.binance.BatchOrder>){}[0]
+}
+
+final class io.github.kaboom420.binance/BatchResult { // io.github.kaboom420.binance/BatchResult|null[0]
+    final val allAcknowledged // io.github.kaboom420.binance/BatchResult.allAcknowledged|{}allAcknowledged[0]
+        final fun <get-allAcknowledged>(): kotlin/Boolean // io.github.kaboom420.binance/BatchResult.allAcknowledged.<get-allAcknowledged>|<get-allAcknowledged>(){}[0]
+    final val items // io.github.kaboom420.binance/BatchResult.items|{}items[0]
+        final fun <get-items>(): kotlin.collections/List<io.github.kaboom420.binance/BatchItem> // io.github.kaboom420.binance/BatchResult.items.<get-items>|<get-items>(){}[0]
+    final val needsReconciliation // io.github.kaboom420.binance/BatchResult.needsReconciliation|{}needsReconciliation[0]
+        final fun <get-needsReconciliation>(): kotlin/Boolean // io.github.kaboom420.binance/BatchResult.needsReconciliation.<get-needsReconciliation>|<get-needsReconciliation>(){}[0]
+}
+
+final class io.github.kaboom420.binance/BinanceConfig { // io.github.kaboom420.binance/BinanceConfig|null[0]
+    constructor <init>(io.github.kaboom420.binance/Product = ..., io.github.kaboom420.binance/Environment = ..., io.github.kaboom420.binance/Credentials? = ..., kotlin.time/Duration = ..., kotlin.time/Clock = ...) // io.github.kaboom420.binance/BinanceConfig.<init>|<init>(io.github.kaboom420.binance.Product;io.github.kaboom420.binance.Environment;io.github.kaboom420.binance.Credentials?;kotlin.time.Duration;kotlin.time.Clock){}[0]
+
+    final val clock // io.github.kaboom420.binance/BinanceConfig.clock|{}clock[0]
+        final fun <get-clock>(): kotlin.time/Clock // io.github.kaboom420.binance/BinanceConfig.clock.<get-clock>|<get-clock>(){}[0]
+    final val credentials // io.github.kaboom420.binance/BinanceConfig.credentials|{}credentials[0]
+        final fun <get-credentials>(): io.github.kaboom420.binance/Credentials? // io.github.kaboom420.binance/BinanceConfig.credentials.<get-credentials>|<get-credentials>(){}[0]
+    final val environment // io.github.kaboom420.binance/BinanceConfig.environment|{}environment[0]
+        final fun <get-environment>(): io.github.kaboom420.binance/Environment // io.github.kaboom420.binance/BinanceConfig.environment.<get-environment>|<get-environment>(){}[0]
+    final val product // io.github.kaboom420.binance/BinanceConfig.product|{}product[0]
+        final fun <get-product>(): io.github.kaboom420.binance/Product // io.github.kaboom420.binance/BinanceConfig.product.<get-product>|<get-product>(){}[0]
+    final val receiveWindow // io.github.kaboom420.binance/BinanceConfig.receiveWindow|{}receiveWindow[0]
+        final fun <get-receiveWindow>(): kotlin.time/Duration // io.github.kaboom420.binance/BinanceConfig.receiveWindow.<get-receiveWindow>|<get-receiveWindow>(){}[0]
+}
+
+final class io.github.kaboom420.binance/BinanceFutures : kotlin/AutoCloseable { // io.github.kaboom420.binance/BinanceFutures|null[0]
+    constructor <init>(io.github.kaboom420.binance/BinanceConfig = ...) // io.github.kaboom420.binance/BinanceFutures.<init>|<init>(io.github.kaboom420.binance.BinanceConfig){}[0]
+
+    final val account // io.github.kaboom420.binance/BinanceFutures.account|{}account[0]
+        final fun <get-account>(): io.github.kaboom420.binance/Account // io.github.kaboom420.binance/BinanceFutures.account.<get-account>|<get-account>(){}[0]
+    final val batches // io.github.kaboom420.binance/BinanceFutures.batches|{}batches[0]
+        final fun <get-batches>(): io.github.kaboom420.binance/BatchOrders // io.github.kaboom420.binance/BinanceFutures.batches.<get-batches>|<get-batches>(){}[0]
+    final val market // io.github.kaboom420.binance/BinanceFutures.market|{}market[0]
+        final fun <get-market>(): io.github.kaboom420.binance/MarketData // io.github.kaboom420.binance/BinanceFutures.market.<get-market>|<get-market>(){}[0]
+    final val streams // io.github.kaboom420.binance/BinanceFutures.streams|{}streams[0]
+        final fun <get-streams>(): io.github.kaboom420.binance/FuturesStreams // io.github.kaboom420.binance/BinanceFutures.streams.<get-streams>|<get-streams>(){}[0]
+
+    final fun close() // io.github.kaboom420.binance/BinanceFutures.close|close(){}[0]
+    final suspend fun request(io.github.kaboom420.binance/Endpoint, kotlin.collections/Map<kotlin/String, kotlin/String> = ...): io.github.kaboom420.binance/BinanceResponse<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/BinanceFutures.request|request(io.github.kaboom420.binance.Endpoint;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+}
+
+final class io.github.kaboom420.binance/BookTicker { // io.github.kaboom420.binance/BookTicker|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, kotlin/Long, kotlin/Long) // io.github.kaboom420.binance/BookTicker.<init>|<init>(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;kotlin.Long){}[0]
+
+    final val askPrice // io.github.kaboom420.binance/BookTicker.askPrice|{}askPrice[0]
+        final fun <get-askPrice>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BookTicker.askPrice.<get-askPrice>|<get-askPrice>(){}[0]
+    final val askQty // io.github.kaboom420.binance/BookTicker.askQty|{}askQty[0]
+        final fun <get-askQty>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BookTicker.askQty.<get-askQty>|<get-askQty>(){}[0]
+    final val bidPrice // io.github.kaboom420.binance/BookTicker.bidPrice|{}bidPrice[0]
+        final fun <get-bidPrice>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BookTicker.bidPrice.<get-bidPrice>|<get-bidPrice>(){}[0]
+    final val bidQty // io.github.kaboom420.binance/BookTicker.bidQty|{}bidQty[0]
+        final fun <get-bidQty>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BookTicker.bidQty.<get-bidQty>|<get-bidQty>(){}[0]
+    final val lastUpdateId // io.github.kaboom420.binance/BookTicker.lastUpdateId|{}lastUpdateId[0]
+        final fun <get-lastUpdateId>(): kotlin/Long // io.github.kaboom420.binance/BookTicker.lastUpdateId.<get-lastUpdateId>|<get-lastUpdateId>(){}[0]
+    final val symbol // io.github.kaboom420.binance/BookTicker.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BookTicker.symbol.<get-symbol>|<get-symbol>(){}[0]
+    final val time // io.github.kaboom420.binance/BookTicker.time|{}time[0]
+        final fun <get-time>(): kotlin/Long // io.github.kaboom420.binance/BookTicker.time.<get-time>|<get-time>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BookTicker.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BookTicker.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BookTicker.component3|component3(){}[0]
+    final fun component4(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BookTicker.component4|component4(){}[0]
+    final fun component5(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/BookTicker.component5|component5(){}[0]
+    final fun component6(): kotlin/Long // io.github.kaboom420.binance/BookTicker.component6|component6(){}[0]
+    final fun component7(): kotlin/Long // io.github.kaboom420.binance/BookTicker.component7|component7(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/Long = ..., kotlin/Long = ...): io.github.kaboom420.binance/BookTicker // io.github.kaboom420.binance/BookTicker.copy|copy(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/BookTicker.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/BookTicker.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/BookTicker.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/BookTicker> { // io.github.kaboom420.binance/BookTicker.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/BookTicker.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/BookTicker.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/BookTicker.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/BookTicker // io.github.kaboom420.binance/BookTicker.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/BookTicker) // io.github.kaboom420.binance/BookTicker.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.BookTicker){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/BookTicker.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/BookTicker> // io.github.kaboom420.binance/BookTicker.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/Candle { // io.github.kaboom420.binance/Candle|null[0]
+    constructor <init>(kotlin/Long, kotlin/Long, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, kotlin/Long, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal) // io.github.kaboom420.binance/Candle.<init>|<init>(kotlin.Long;kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal){}[0]
+
+    final val close // io.github.kaboom420.binance/Candle.close|{}close[0]
+        final fun <get-close>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.close.<get-close>|<get-close>(){}[0]
+    final val closeTime // io.github.kaboom420.binance/Candle.closeTime|{}closeTime[0]
+        final fun <get-closeTime>(): kotlin/Long // io.github.kaboom420.binance/Candle.closeTime.<get-closeTime>|<get-closeTime>(){}[0]
+    final val high // io.github.kaboom420.binance/Candle.high|{}high[0]
+        final fun <get-high>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.high.<get-high>|<get-high>(){}[0]
+    final val low // io.github.kaboom420.binance/Candle.low|{}low[0]
+        final fun <get-low>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.low.<get-low>|<get-low>(){}[0]
+    final val open // io.github.kaboom420.binance/Candle.open|{}open[0]
+        final fun <get-open>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.open.<get-open>|<get-open>(){}[0]
+    final val openTime // io.github.kaboom420.binance/Candle.openTime|{}openTime[0]
+        final fun <get-openTime>(): kotlin/Long // io.github.kaboom420.binance/Candle.openTime.<get-openTime>|<get-openTime>(){}[0]
+    final val takerBuyTurnover // io.github.kaboom420.binance/Candle.takerBuyTurnover|{}takerBuyTurnover[0]
+        final fun <get-takerBuyTurnover>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.takerBuyTurnover.<get-takerBuyTurnover>|<get-takerBuyTurnover>(){}[0]
+    final val takerBuyVolume // io.github.kaboom420.binance/Candle.takerBuyVolume|{}takerBuyVolume[0]
+        final fun <get-takerBuyVolume>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.takerBuyVolume.<get-takerBuyVolume>|<get-takerBuyVolume>(){}[0]
+    final val trades // io.github.kaboom420.binance/Candle.trades|{}trades[0]
+        final fun <get-trades>(): kotlin/Long // io.github.kaboom420.binance/Candle.trades.<get-trades>|<get-trades>(){}[0]
+    final val turnover // io.github.kaboom420.binance/Candle.turnover|{}turnover[0]
+        final fun <get-turnover>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.turnover.<get-turnover>|<get-turnover>(){}[0]
+    final val volume // io.github.kaboom420.binance/Candle.volume|{}volume[0]
+        final fun <get-volume>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.volume.<get-volume>|<get-volume>(){}[0]
+
+    final fun component1(): kotlin/Long // io.github.kaboom420.binance/Candle.component1|component1(){}[0]
+    final fun component10(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.component10|component10(){}[0]
+    final fun component11(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.component11|component11(){}[0]
+    final fun component2(): kotlin/Long // io.github.kaboom420.binance/Candle.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.component3|component3(){}[0]
+    final fun component4(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.component4|component4(){}[0]
+    final fun component5(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.component5|component5(){}[0]
+    final fun component6(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.component6|component6(){}[0]
+    final fun component7(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.component7|component7(){}[0]
+    final fun component8(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Candle.component8|component8(){}[0]
+    final fun component9(): kotlin/Long // io.github.kaboom420.binance/Candle.component9|component9(){}[0]
+    final fun copy(kotlin/Long = ..., kotlin/Long = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/Long = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ...): io.github.kaboom420.binance/Candle // io.github.kaboom420.binance/Candle.copy|copy(kotlin.Long;kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Candle.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Candle.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Candle.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/CandleUpdate { // io.github.kaboom420.binance/CandleUpdate|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, kotlin/Long, io.github.kaboom420.binance/Candle, kotlin/Boolean) // io.github.kaboom420.binance/CandleUpdate.<init>|<init>(io.github.kaboom420.binance.Symbol;kotlin.Long;io.github.kaboom420.binance.Candle;kotlin.Boolean){}[0]
+
+    final val candle // io.github.kaboom420.binance/CandleUpdate.candle|{}candle[0]
+        final fun <get-candle>(): io.github.kaboom420.binance/Candle // io.github.kaboom420.binance/CandleUpdate.candle.<get-candle>|<get-candle>(){}[0]
+    final val closed // io.github.kaboom420.binance/CandleUpdate.closed|{}closed[0]
+        final fun <get-closed>(): kotlin/Boolean // io.github.kaboom420.binance/CandleUpdate.closed.<get-closed>|<get-closed>(){}[0]
+    final val eventTime // io.github.kaboom420.binance/CandleUpdate.eventTime|{}eventTime[0]
+        final fun <get-eventTime>(): kotlin/Long // io.github.kaboom420.binance/CandleUpdate.eventTime.<get-eventTime>|<get-eventTime>(){}[0]
+    final val symbol // io.github.kaboom420.binance/CandleUpdate.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/CandleUpdate.symbol.<get-symbol>|<get-symbol>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/CandleUpdate.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.kaboom420.binance/CandleUpdate.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/Candle // io.github.kaboom420.binance/CandleUpdate.component3|component3(){}[0]
+    final fun component4(): kotlin/Boolean // io.github.kaboom420.binance/CandleUpdate.component4|component4(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., kotlin/Long = ..., io.github.kaboom420.binance/Candle = ..., kotlin/Boolean = ...): io.github.kaboom420.binance/CandleUpdate // io.github.kaboom420.binance/CandleUpdate.copy|copy(io.github.kaboom420.binance.Symbol;kotlin.Long;io.github.kaboom420.binance.Candle;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/CandleUpdate.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/CandleUpdate.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/CandleUpdate.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/Contract { // io.github.kaboom420.binance/Contract|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin.collections/List<kotlinx.serialization.json/JsonObject>, kotlin/String? = ..., kotlin/String? = ...) // io.github.kaboom420.binance/Contract.<init>|<init>(io.github.kaboom420.binance.Symbol;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.collections.List<kotlinx.serialization.json.JsonObject>;kotlin.String?;kotlin.String?){}[0]
+
+    final val baseAsset // io.github.kaboom420.binance/Contract.baseAsset|{}baseAsset[0]
+        final fun <get-baseAsset>(): kotlin/String // io.github.kaboom420.binance/Contract.baseAsset.<get-baseAsset>|<get-baseAsset>(){}[0]
+    final val contractStatus // io.github.kaboom420.binance/Contract.contractStatus|{}contractStatus[0]
+        final fun <get-contractStatus>(): kotlin/String? // io.github.kaboom420.binance/Contract.contractStatus.<get-contractStatus>|<get-contractStatus>(){}[0]
+    final val contractType // io.github.kaboom420.binance/Contract.contractType|{}contractType[0]
+        final fun <get-contractType>(): kotlin/String // io.github.kaboom420.binance/Contract.contractType.<get-contractType>|<get-contractType>(){}[0]
+    final val filters // io.github.kaboom420.binance/Contract.filters|{}filters[0]
+        final fun <get-filters>(): kotlin.collections/List<kotlinx.serialization.json/JsonObject> // io.github.kaboom420.binance/Contract.filters.<get-filters>|<get-filters>(){}[0]
+    final val pair // io.github.kaboom420.binance/Contract.pair|{}pair[0]
+        final fun <get-pair>(): kotlin/String // io.github.kaboom420.binance/Contract.pair.<get-pair>|<get-pair>(){}[0]
+    final val quoteAsset // io.github.kaboom420.binance/Contract.quoteAsset|{}quoteAsset[0]
+        final fun <get-quoteAsset>(): kotlin/String // io.github.kaboom420.binance/Contract.quoteAsset.<get-quoteAsset>|<get-quoteAsset>(){}[0]
+    final val status // io.github.kaboom420.binance/Contract.status|{}status[0]
+        final fun <get-status>(): kotlin/String? // io.github.kaboom420.binance/Contract.status.<get-status>|<get-status>(){}[0]
+    final val symbol // io.github.kaboom420.binance/Contract.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/Contract.symbol.<get-symbol>|<get-symbol>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/Contract.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.kaboom420.binance/Contract.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.kaboom420.binance/Contract.component3|component3(){}[0]
+    final fun component4(): kotlin/String // io.github.kaboom420.binance/Contract.component4|component4(){}[0]
+    final fun component5(): kotlin/String // io.github.kaboom420.binance/Contract.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/List<kotlinx.serialization.json/JsonObject> // io.github.kaboom420.binance/Contract.component6|component6(){}[0]
+    final fun component7(): kotlin/String? // io.github.kaboom420.binance/Contract.component7|component7(){}[0]
+    final fun component8(): kotlin/String? // io.github.kaboom420.binance/Contract.component8|component8(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin.collections/List<kotlinx.serialization.json/JsonObject> = ..., kotlin/String? = ..., kotlin/String? = ...): io.github.kaboom420.binance/Contract // io.github.kaboom420.binance/Contract.copy|copy(io.github.kaboom420.binance.Symbol;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.collections.List<kotlinx.serialization.json.JsonObject>;kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Contract.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Contract.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Contract.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/Contract> { // io.github.kaboom420.binance/Contract.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/Contract.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/Contract.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/Contract.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/Contract // io.github.kaboom420.binance/Contract.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/Contract) // io.github.kaboom420.binance/Contract.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.Contract){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/Contract.Companion|null[0]
+        final val $childSerializers // io.github.kaboom420.binance/Contract.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/Contract> // io.github.kaboom420.binance/Contract.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/Credentials { // io.github.kaboom420.binance/Credentials|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ...) // io.github.kaboom420.binance/Credentials.<init>|<init>(kotlin.String;kotlin.String?){}[0]
+
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Credentials.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/Depth { // io.github.kaboom420.binance/Depth|null[0]
+    constructor <init>(kotlin/Long, kotlin.collections/List<io.github.kaboom420.binance/Level>, kotlin.collections/List<io.github.kaboom420.binance/Level>, kotlin/Long?, kotlin/Long?) // io.github.kaboom420.binance/Depth.<init>|<init>(kotlin.Long;kotlin.collections.List<io.github.kaboom420.binance.Level>;kotlin.collections.List<io.github.kaboom420.binance.Level>;kotlin.Long?;kotlin.Long?){}[0]
+
+    final val asks // io.github.kaboom420.binance/Depth.asks|{}asks[0]
+        final fun <get-asks>(): kotlin.collections/List<io.github.kaboom420.binance/Level> // io.github.kaboom420.binance/Depth.asks.<get-asks>|<get-asks>(){}[0]
+    final val bids // io.github.kaboom420.binance/Depth.bids|{}bids[0]
+        final fun <get-bids>(): kotlin.collections/List<io.github.kaboom420.binance/Level> // io.github.kaboom420.binance/Depth.bids.<get-bids>|<get-bids>(){}[0]
+    final val eventTime // io.github.kaboom420.binance/Depth.eventTime|{}eventTime[0]
+        final fun <get-eventTime>(): kotlin/Long? // io.github.kaboom420.binance/Depth.eventTime.<get-eventTime>|<get-eventTime>(){}[0]
+    final val lastUpdateId // io.github.kaboom420.binance/Depth.lastUpdateId|{}lastUpdateId[0]
+        final fun <get-lastUpdateId>(): kotlin/Long // io.github.kaboom420.binance/Depth.lastUpdateId.<get-lastUpdateId>|<get-lastUpdateId>(){}[0]
+    final val transactionTime // io.github.kaboom420.binance/Depth.transactionTime|{}transactionTime[0]
+        final fun <get-transactionTime>(): kotlin/Long? // io.github.kaboom420.binance/Depth.transactionTime.<get-transactionTime>|<get-transactionTime>(){}[0]
+
+    final fun component1(): kotlin/Long // io.github.kaboom420.binance/Depth.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<io.github.kaboom420.binance/Level> // io.github.kaboom420.binance/Depth.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/List<io.github.kaboom420.binance/Level> // io.github.kaboom420.binance/Depth.component3|component3(){}[0]
+    final fun component4(): kotlin/Long? // io.github.kaboom420.binance/Depth.component4|component4(){}[0]
+    final fun component5(): kotlin/Long? // io.github.kaboom420.binance/Depth.component5|component5(){}[0]
+    final fun copy(kotlin/Long = ..., kotlin.collections/List<io.github.kaboom420.binance/Level> = ..., kotlin.collections/List<io.github.kaboom420.binance/Level> = ..., kotlin/Long? = ..., kotlin/Long? = ...): io.github.kaboom420.binance/Depth // io.github.kaboom420.binance/Depth.copy|copy(kotlin.Long;kotlin.collections.List<io.github.kaboom420.binance.Level>;kotlin.collections.List<io.github.kaboom420.binance.Level>;kotlin.Long?;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Depth.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Depth.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Depth.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/DepthUpdate { // io.github.kaboom420.binance/DepthUpdate|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, kotlin/Long, kotlin/Long, kotlin/Long, kotlin.collections/List<io.github.kaboom420.binance/Level>, kotlin.collections/List<io.github.kaboom420.binance/Level>, kotlin/Long, kotlin/Long) // io.github.kaboom420.binance/DepthUpdate.<init>|<init>(io.github.kaboom420.binance.Symbol;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.collections.List<io.github.kaboom420.binance.Level>;kotlin.collections.List<io.github.kaboom420.binance.Level>;kotlin.Long;kotlin.Long){}[0]
+
+    final val asks // io.github.kaboom420.binance/DepthUpdate.asks|{}asks[0]
+        final fun <get-asks>(): kotlin.collections/List<io.github.kaboom420.binance/Level> // io.github.kaboom420.binance/DepthUpdate.asks.<get-asks>|<get-asks>(){}[0]
+    final val bids // io.github.kaboom420.binance/DepthUpdate.bids|{}bids[0]
+        final fun <get-bids>(): kotlin.collections/List<io.github.kaboom420.binance/Level> // io.github.kaboom420.binance/DepthUpdate.bids.<get-bids>|<get-bids>(){}[0]
+    final val eventTime // io.github.kaboom420.binance/DepthUpdate.eventTime|{}eventTime[0]
+        final fun <get-eventTime>(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.eventTime.<get-eventTime>|<get-eventTime>(){}[0]
+    final val finalId // io.github.kaboom420.binance/DepthUpdate.finalId|{}finalId[0]
+        final fun <get-finalId>(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.finalId.<get-finalId>|<get-finalId>(){}[0]
+    final val firstId // io.github.kaboom420.binance/DepthUpdate.firstId|{}firstId[0]
+        final fun <get-firstId>(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.firstId.<get-firstId>|<get-firstId>(){}[0]
+    final val previousId // io.github.kaboom420.binance/DepthUpdate.previousId|{}previousId[0]
+        final fun <get-previousId>(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.previousId.<get-previousId>|<get-previousId>(){}[0]
+    final val symbol // io.github.kaboom420.binance/DepthUpdate.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/DepthUpdate.symbol.<get-symbol>|<get-symbol>(){}[0]
+    final val transactionTime // io.github.kaboom420.binance/DepthUpdate.transactionTime|{}transactionTime[0]
+        final fun <get-transactionTime>(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.transactionTime.<get-transactionTime>|<get-transactionTime>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/DepthUpdate.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.component2|component2(){}[0]
+    final fun component3(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/List<io.github.kaboom420.binance/Level> // io.github.kaboom420.binance/DepthUpdate.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/List<io.github.kaboom420.binance/Level> // io.github.kaboom420.binance/DepthUpdate.component6|component6(){}[0]
+    final fun component7(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.component7|component7(){}[0]
+    final fun component8(): kotlin/Long // io.github.kaboom420.binance/DepthUpdate.component8|component8(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin.collections/List<io.github.kaboom420.binance/Level> = ..., kotlin.collections/List<io.github.kaboom420.binance/Level> = ..., kotlin/Long = ..., kotlin/Long = ...): io.github.kaboom420.binance/DepthUpdate // io.github.kaboom420.binance/DepthUpdate.copy|copy(io.github.kaboom420.binance.Symbol;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.collections.List<io.github.kaboom420.binance.Level>;kotlin.collections.List<io.github.kaboom420.binance.Level>;kotlin.Long;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/DepthUpdate.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/DepthUpdate.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/DepthUpdate.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/ExchangeInfo { // io.github.kaboom420.binance/ExchangeInfo|null[0]
+    constructor <init>(kotlin/Long, kotlin.collections/List<io.github.kaboom420.binance/Contract>) // io.github.kaboom420.binance/ExchangeInfo.<init>|<init>(kotlin.Long;kotlin.collections.List<io.github.kaboom420.binance.Contract>){}[0]
+
+    final val serverTime // io.github.kaboom420.binance/ExchangeInfo.serverTime|{}serverTime[0]
+        final fun <get-serverTime>(): kotlin/Long // io.github.kaboom420.binance/ExchangeInfo.serverTime.<get-serverTime>|<get-serverTime>(){}[0]
+    final val symbols // io.github.kaboom420.binance/ExchangeInfo.symbols|{}symbols[0]
+        final fun <get-symbols>(): kotlin.collections/List<io.github.kaboom420.binance/Contract> // io.github.kaboom420.binance/ExchangeInfo.symbols.<get-symbols>|<get-symbols>(){}[0]
+
+    final fun component1(): kotlin/Long // io.github.kaboom420.binance/ExchangeInfo.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<io.github.kaboom420.binance/Contract> // io.github.kaboom420.binance/ExchangeInfo.component2|component2(){}[0]
+    final fun copy(kotlin/Long = ..., kotlin.collections/List<io.github.kaboom420.binance/Contract> = ...): io.github.kaboom420.binance/ExchangeInfo // io.github.kaboom420.binance/ExchangeInfo.copy|copy(kotlin.Long;kotlin.collections.List<io.github.kaboom420.binance.Contract>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/ExchangeInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/ExchangeInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/ExchangeInfo.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/ExchangeInfo> { // io.github.kaboom420.binance/ExchangeInfo.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/ExchangeInfo.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/ExchangeInfo.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/ExchangeInfo.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/ExchangeInfo // io.github.kaboom420.binance/ExchangeInfo.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/ExchangeInfo) // io.github.kaboom420.binance/ExchangeInfo.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.ExchangeInfo){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/ExchangeInfo.Companion|null[0]
+        final val $childSerializers // io.github.kaboom420.binance/ExchangeInfo.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/ExchangeInfo> // io.github.kaboom420.binance/ExchangeInfo.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/FundingRate { // io.github.kaboom420.binance/FundingRate|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, kotlin/Long, io.github.kaboom420.binance/Decimal, kotlin/String? = ...) // io.github.kaboom420.binance/FundingRate.<init>|<init>(io.github.kaboom420.binance.Symbol;kotlin.Long;io.github.kaboom420.binance.Decimal;kotlin.String?){}[0]
+
+    final val fundingRate // io.github.kaboom420.binance/FundingRate.fundingRate|{}fundingRate[0]
+        final fun <get-fundingRate>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/FundingRate.fundingRate.<get-fundingRate>|<get-fundingRate>(){}[0]
+    final val fundingTime // io.github.kaboom420.binance/FundingRate.fundingTime|{}fundingTime[0]
+        final fun <get-fundingTime>(): kotlin/Long // io.github.kaboom420.binance/FundingRate.fundingTime.<get-fundingTime>|<get-fundingTime>(){}[0]
+    final val markPrice // io.github.kaboom420.binance/FundingRate.markPrice|{}markPrice[0]
+        final fun <get-markPrice>(): kotlin/String? // io.github.kaboom420.binance/FundingRate.markPrice.<get-markPrice>|<get-markPrice>(){}[0]
+    final val symbol // io.github.kaboom420.binance/FundingRate.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/FundingRate.symbol.<get-symbol>|<get-symbol>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/FundingRate.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.kaboom420.binance/FundingRate.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/FundingRate.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.kaboom420.binance/FundingRate.component4|component4(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., kotlin/Long = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/String? = ...): io.github.kaboom420.binance/FundingRate // io.github.kaboom420.binance/FundingRate.copy|copy(io.github.kaboom420.binance.Symbol;kotlin.Long;io.github.kaboom420.binance.Decimal;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/FundingRate.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/FundingRate.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/FundingRate.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/FundingRate> { // io.github.kaboom420.binance/FundingRate.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/FundingRate.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/FundingRate.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/FundingRate.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/FundingRate // io.github.kaboom420.binance/FundingRate.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/FundingRate) // io.github.kaboom420.binance/FundingRate.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.FundingRate){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/FundingRate.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/FundingRate> // io.github.kaboom420.binance/FundingRate.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/FuturesStreams { // io.github.kaboom420.binance/FuturesStreams|null[0]
+    final fun aggregateTrades(io.github.kaboom420.binance/Symbol): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/AggregateTrade> // io.github.kaboom420.binance/FuturesStreams.aggregateTrades|aggregateTrades(io.github.kaboom420.binance.Symbol){}[0]
+    final fun bookTicker(io.github.kaboom420.binance/Symbol): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/BookTicker> // io.github.kaboom420.binance/FuturesStreams.bookTicker|bookTicker(io.github.kaboom420.binance.Symbol){}[0]
+    final fun candles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Interval): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/CandleUpdate> // io.github.kaboom420.binance/FuturesStreams.candles|candles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Interval){}[0]
+    final fun combined(kotlin/Array<out io.github.kaboom420.binance/Stream>...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/StreamEvent> // io.github.kaboom420.binance/FuturesStreams.combined|combined(kotlin.Array<out|io.github.kaboom420.binance.Stream>...){}[0]
+    final fun depth(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/DepthSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/DepthUpdate> // io.github.kaboom420.binance/FuturesStreams.depth|depth(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.DepthSpeed){}[0]
+    final fun events(io.github.kaboom420.binance/Stream): kotlinx.coroutines.flow/Flow<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/FuturesStreams.events|events(io.github.kaboom420.binance.Stream){}[0]
+    final fun markPrice(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/PriceSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/MarkPriceUpdate> // io.github.kaboom420.binance/FuturesStreams.markPrice|markPrice(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.PriceSpeed){}[0]
+    final fun userData(io.github.kaboom420.binance/ListenKey): kotlinx.coroutines.flow/Flow<kotlinx.serialization.json/JsonElement> // io.github.kaboom420.binance/FuturesStreams.userData|userData(io.github.kaboom420.binance.ListenKey){}[0]
+}
+
+final class io.github.kaboom420.binance/Level { // io.github.kaboom420.binance/Level|null[0]
+    constructor <init>(io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal) // io.github.kaboom420.binance/Level.<init>|<init>(io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal){}[0]
+
+    final val price // io.github.kaboom420.binance/Level.price|{}price[0]
+        final fun <get-price>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Level.price.<get-price>|<get-price>(){}[0]
+    final val quantity // io.github.kaboom420.binance/Level.quantity|{}quantity[0]
+        final fun <get-quantity>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Level.quantity.<get-quantity>|<get-quantity>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Level.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Level.component2|component2(){}[0]
+    final fun copy(io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ...): io.github.kaboom420.binance/Level // io.github.kaboom420.binance/Level.copy|copy(io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Level.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Level.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Level.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/ListenKey { // io.github.kaboom420.binance/ListenKey|null[0]
+    constructor <init>(kotlin/String) // io.github.kaboom420.binance/ListenKey.<init>|<init>(kotlin.String){}[0]
+
+    final val value // io.github.kaboom420.binance/ListenKey.value|{}value[0]
+        final fun <get-value>(): kotlin/String // io.github.kaboom420.binance/ListenKey.value.<get-value>|<get-value>(){}[0]
+
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/ListenKey.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/MarkPrice { // io.github.kaboom420.binance/MarkPrice|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, kotlin/Long, kotlin/Long? = ..., kotlin/String? = ...) // io.github.kaboom420.binance/MarkPrice.<init>|<init>(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;kotlin.Long?;kotlin.String?){}[0]
+
+    final val indexPrice // io.github.kaboom420.binance/MarkPrice.indexPrice|{}indexPrice[0]
+        final fun <get-indexPrice>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/MarkPrice.indexPrice.<get-indexPrice>|<get-indexPrice>(){}[0]
+    final val lastFundingRate // io.github.kaboom420.binance/MarkPrice.lastFundingRate|{}lastFundingRate[0]
+        final fun <get-lastFundingRate>(): kotlin/String? // io.github.kaboom420.binance/MarkPrice.lastFundingRate.<get-lastFundingRate>|<get-lastFundingRate>(){}[0]
+    final val markPrice // io.github.kaboom420.binance/MarkPrice.markPrice|{}markPrice[0]
+        final fun <get-markPrice>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/MarkPrice.markPrice.<get-markPrice>|<get-markPrice>(){}[0]
+    final val nextFundingTime // io.github.kaboom420.binance/MarkPrice.nextFundingTime|{}nextFundingTime[0]
+        final fun <get-nextFundingTime>(): kotlin/Long? // io.github.kaboom420.binance/MarkPrice.nextFundingTime.<get-nextFundingTime>|<get-nextFundingTime>(){}[0]
+    final val symbol // io.github.kaboom420.binance/MarkPrice.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/MarkPrice.symbol.<get-symbol>|<get-symbol>(){}[0]
+    final val time // io.github.kaboom420.binance/MarkPrice.time|{}time[0]
+        final fun <get-time>(): kotlin/Long // io.github.kaboom420.binance/MarkPrice.time.<get-time>|<get-time>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/MarkPrice.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/MarkPrice.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/MarkPrice.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // io.github.kaboom420.binance/MarkPrice.component4|component4(){}[0]
+    final fun component5(): kotlin/Long? // io.github.kaboom420.binance/MarkPrice.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // io.github.kaboom420.binance/MarkPrice.component6|component6(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/Long = ..., kotlin/Long? = ..., kotlin/String? = ...): io.github.kaboom420.binance/MarkPrice // io.github.kaboom420.binance/MarkPrice.copy|copy(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;kotlin.Long?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/MarkPrice.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/MarkPrice.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/MarkPrice.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/MarkPrice> { // io.github.kaboom420.binance/MarkPrice.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/MarkPrice.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/MarkPrice.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/MarkPrice.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/MarkPrice // io.github.kaboom420.binance/MarkPrice.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/MarkPrice) // io.github.kaboom420.binance/MarkPrice.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.MarkPrice){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/MarkPrice.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/MarkPrice> // io.github.kaboom420.binance/MarkPrice.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/MarkPriceUpdate { // io.github.kaboom420.binance/MarkPriceUpdate|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, kotlin/Long, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal?, kotlin/Long?) // io.github.kaboom420.binance/MarkPriceUpdate.<init>|<init>(io.github.kaboom420.binance.Symbol;kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal?;kotlin.Long?){}[0]
+
+    final val eventTime // io.github.kaboom420.binance/MarkPriceUpdate.eventTime|{}eventTime[0]
+        final fun <get-eventTime>(): kotlin/Long // io.github.kaboom420.binance/MarkPriceUpdate.eventTime.<get-eventTime>|<get-eventTime>(){}[0]
+    final val fundingRate // io.github.kaboom420.binance/MarkPriceUpdate.fundingRate|{}fundingRate[0]
+        final fun <get-fundingRate>(): io.github.kaboom420.binance/Decimal? // io.github.kaboom420.binance/MarkPriceUpdate.fundingRate.<get-fundingRate>|<get-fundingRate>(){}[0]
+    final val indexPrice // io.github.kaboom420.binance/MarkPriceUpdate.indexPrice|{}indexPrice[0]
+        final fun <get-indexPrice>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/MarkPriceUpdate.indexPrice.<get-indexPrice>|<get-indexPrice>(){}[0]
+    final val markPrice // io.github.kaboom420.binance/MarkPriceUpdate.markPrice|{}markPrice[0]
+        final fun <get-markPrice>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/MarkPriceUpdate.markPrice.<get-markPrice>|<get-markPrice>(){}[0]
+    final val nextFundingTime // io.github.kaboom420.binance/MarkPriceUpdate.nextFundingTime|{}nextFundingTime[0]
+        final fun <get-nextFundingTime>(): kotlin/Long? // io.github.kaboom420.binance/MarkPriceUpdate.nextFundingTime.<get-nextFundingTime>|<get-nextFundingTime>(){}[0]
+    final val symbol // io.github.kaboom420.binance/MarkPriceUpdate.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/MarkPriceUpdate.symbol.<get-symbol>|<get-symbol>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/MarkPriceUpdate.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.kaboom420.binance/MarkPriceUpdate.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/MarkPriceUpdate.component3|component3(){}[0]
+    final fun component4(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/MarkPriceUpdate.component4|component4(){}[0]
+    final fun component5(): io.github.kaboom420.binance/Decimal? // io.github.kaboom420.binance/MarkPriceUpdate.component5|component5(){}[0]
+    final fun component6(): kotlin/Long? // io.github.kaboom420.binance/MarkPriceUpdate.component6|component6(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., kotlin/Long = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal? = ..., kotlin/Long? = ...): io.github.kaboom420.binance/MarkPriceUpdate // io.github.kaboom420.binance/MarkPriceUpdate.copy|copy(io.github.kaboom420.binance.Symbol;kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal?;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/MarkPriceUpdate.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/MarkPriceUpdate.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/MarkPriceUpdate.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/MarketData { // io.github.kaboom420.binance/MarketData|null[0]
+    final suspend fun aggregateTrades(io.github.kaboom420.binance/Symbol, kotlin/Int = ..., kotlin/Long? = ...): io.github.kaboom420.binance/BinanceResponse<kotlin.collections/List<io.github.kaboom420.binance/AggregateTrade>> // io.github.kaboom420.binance/MarketData.aggregateTrades|aggregateTrades(io.github.kaboom420.binance.Symbol;kotlin.Int;kotlin.Long?){}[0]
+    final suspend fun bookTicker(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/BookTicker> // io.github.kaboom420.binance/MarketData.bookTicker|bookTicker(io.github.kaboom420.binance.Symbol){}[0]
+    final suspend fun candles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Interval, kotlin/Int = ..., kotlin/Long? = ..., kotlin/Long? = ...): io.github.kaboom420.binance/BinanceResponse<kotlin.collections/List<io.github.kaboom420.binance/Candle>> // io.github.kaboom420.binance/MarketData.candles|candles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Interval;kotlin.Int;kotlin.Long?;kotlin.Long?){}[0]
+    final suspend fun depth(io.github.kaboom420.binance/Symbol, kotlin/Int = ...): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/Depth> // io.github.kaboom420.binance/MarketData.depth|depth(io.github.kaboom420.binance.Symbol;kotlin.Int){}[0]
+    final suspend fun exchangeInfo(): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/ExchangeInfo> // io.github.kaboom420.binance/MarketData.exchangeInfo|exchangeInfo(){}[0]
+    final suspend fun fundingRates(io.github.kaboom420.binance/Symbol, kotlin/Int = ..., kotlin/Long? = ..., kotlin/Long? = ...): io.github.kaboom420.binance/BinanceResponse<kotlin.collections/List<io.github.kaboom420.binance/FundingRate>> // io.github.kaboom420.binance/MarketData.fundingRates|fundingRates(io.github.kaboom420.binance.Symbol;kotlin.Int;kotlin.Long?;kotlin.Long?){}[0]
+    final suspend fun markPrice(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/MarkPrice> // io.github.kaboom420.binance/MarketData.markPrice|markPrice(io.github.kaboom420.binance.Symbol){}[0]
+    final suspend fun openInterest(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/OpenInterest> // io.github.kaboom420.binance/MarketData.openInterest|openInterest(io.github.kaboom420.binance.Symbol){}[0]
+    final suspend fun ping(): io.github.kaboom420.binance/BinanceResponse<kotlin/Unit> // io.github.kaboom420.binance/MarketData.ping|ping(){}[0]
+    final suspend fun price(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/BinanceResponse<io.github.kaboom420.binance/Price> // io.github.kaboom420.binance/MarketData.price|price(io.github.kaboom420.binance.Symbol){}[0]
+    final suspend fun serverTime(): io.github.kaboom420.binance/BinanceResponse<kotlin/Long> // io.github.kaboom420.binance/MarketData.serverTime|serverTime(){}[0]
+    final suspend fun trades(io.github.kaboom420.binance/Symbol, kotlin/Int = ...): io.github.kaboom420.binance/BinanceResponse<kotlin.collections/List<io.github.kaboom420.binance/Trade>> // io.github.kaboom420.binance/MarketData.trades|trades(io.github.kaboom420.binance.Symbol;kotlin.Int){}[0]
+}
+
+final class io.github.kaboom420.binance/OpenInterest { // io.github.kaboom420.binance/OpenInterest|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Decimal, kotlin/Long) // io.github.kaboom420.binance/OpenInterest.<init>|<init>(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Decimal;kotlin.Long){}[0]
+
+    final val openInterest // io.github.kaboom420.binance/OpenInterest.openInterest|{}openInterest[0]
+        final fun <get-openInterest>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/OpenInterest.openInterest.<get-openInterest>|<get-openInterest>(){}[0]
+    final val symbol // io.github.kaboom420.binance/OpenInterest.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/OpenInterest.symbol.<get-symbol>|<get-symbol>(){}[0]
+    final val time // io.github.kaboom420.binance/OpenInterest.time|{}time[0]
+        final fun <get-time>(): kotlin/Long // io.github.kaboom420.binance/OpenInterest.time.<get-time>|<get-time>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/OpenInterest.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/OpenInterest.component2|component2(){}[0]
+    final fun component3(): kotlin/Long // io.github.kaboom420.binance/OpenInterest.component3|component3(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/Long = ...): io.github.kaboom420.binance/OpenInterest // io.github.kaboom420.binance/OpenInterest.copy|copy(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Decimal;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/OpenInterest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/OpenInterest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/OpenInterest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/OpenInterest> { // io.github.kaboom420.binance/OpenInterest.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/OpenInterest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/OpenInterest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/OpenInterest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/OpenInterest // io.github.kaboom420.binance/OpenInterest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/OpenInterest) // io.github.kaboom420.binance/OpenInterest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.OpenInterest){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/OpenInterest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/OpenInterest> // io.github.kaboom420.binance/OpenInterest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/OrderUpdate { // io.github.kaboom420.binance/OrderUpdate|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, kotlin/Long, kotlin/String, io.github.kaboom420.binance/Side, kotlin/String, kotlin/String, kotlin/Long, kotlin/Long, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, kotlin/Long?, io.github.kaboom420.binance/Decimal?, kotlin/String?, io.github.kaboom420.binance/Decimal?, kotlin/Long?) // io.github.kaboom420.binance/OrderUpdate.<init>|<init>(io.github.kaboom420.binance.Symbol;kotlin.Long;kotlin.String;io.github.kaboom420.binance.Side;kotlin.String;kotlin.String;kotlin.Long;kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long?;io.github.kaboom420.binance.Decimal?;kotlin.String?;io.github.kaboom420.binance.Decimal?;kotlin.Long?){}[0]
+
+    final val clientOrderId // io.github.kaboom420.binance/OrderUpdate.clientOrderId|{}clientOrderId[0]
+        final fun <get-clientOrderId>(): kotlin/String // io.github.kaboom420.binance/OrderUpdate.clientOrderId.<get-clientOrderId>|<get-clientOrderId>(){}[0]
+    final val commission // io.github.kaboom420.binance/OrderUpdate.commission|{}commission[0]
+        final fun <get-commission>(): io.github.kaboom420.binance/Decimal? // io.github.kaboom420.binance/OrderUpdate.commission.<get-commission>|<get-commission>(){}[0]
+    final val commissionAsset // io.github.kaboom420.binance/OrderUpdate.commissionAsset|{}commissionAsset[0]
+        final fun <get-commissionAsset>(): kotlin/String? // io.github.kaboom420.binance/OrderUpdate.commissionAsset.<get-commissionAsset>|<get-commissionAsset>(){}[0]
+    final val eventTime // io.github.kaboom420.binance/OrderUpdate.eventTime|{}eventTime[0]
+        final fun <get-eventTime>(): kotlin/Long // io.github.kaboom420.binance/OrderUpdate.eventTime.<get-eventTime>|<get-eventTime>(){}[0]
+    final val execution // io.github.kaboom420.binance/OrderUpdate.execution|{}execution[0]
+        final fun <get-execution>(): kotlin/String // io.github.kaboom420.binance/OrderUpdate.execution.<get-execution>|<get-execution>(){}[0]
+    final val filledQuantity // io.github.kaboom420.binance/OrderUpdate.filledQuantity|{}filledQuantity[0]
+        final fun <get-filledQuantity>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/OrderUpdate.filledQuantity.<get-filledQuantity>|<get-filledQuantity>(){}[0]
+    final val lastPrice // io.github.kaboom420.binance/OrderUpdate.lastPrice|{}lastPrice[0]
+        final fun <get-lastPrice>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/OrderUpdate.lastPrice.<get-lastPrice>|<get-lastPrice>(){}[0]
+    final val lastQuantity // io.github.kaboom420.binance/OrderUpdate.lastQuantity|{}lastQuantity[0]
+        final fun <get-lastQuantity>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/OrderUpdate.lastQuantity.<get-lastQuantity>|<get-lastQuantity>(){}[0]
+    final val modifyId // io.github.kaboom420.binance/OrderUpdate.modifyId|{}modifyId[0]
+        final fun <get-modifyId>(): kotlin/Long? // io.github.kaboom420.binance/OrderUpdate.modifyId.<get-modifyId>|<get-modifyId>(){}[0]
+    final val orderId // io.github.kaboom420.binance/OrderUpdate.orderId|{}orderId[0]
+        final fun <get-orderId>(): kotlin/Long // io.github.kaboom420.binance/OrderUpdate.orderId.<get-orderId>|<get-orderId>(){}[0]
+    final val realizedProfit // io.github.kaboom420.binance/OrderUpdate.realizedProfit|{}realizedProfit[0]
+        final fun <get-realizedProfit>(): io.github.kaboom420.binance/Decimal? // io.github.kaboom420.binance/OrderUpdate.realizedProfit.<get-realizedProfit>|<get-realizedProfit>(){}[0]
+    final val side // io.github.kaboom420.binance/OrderUpdate.side|{}side[0]
+        final fun <get-side>(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/OrderUpdate.side.<get-side>|<get-side>(){}[0]
+    final val status // io.github.kaboom420.binance/OrderUpdate.status|{}status[0]
+        final fun <get-status>(): kotlin/String // io.github.kaboom420.binance/OrderUpdate.status.<get-status>|<get-status>(){}[0]
+    final val symbol // io.github.kaboom420.binance/OrderUpdate.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/OrderUpdate.symbol.<get-symbol>|<get-symbol>(){}[0]
+    final val tradeId // io.github.kaboom420.binance/OrderUpdate.tradeId|{}tradeId[0]
+        final fun <get-tradeId>(): kotlin/Long? // io.github.kaboom420.binance/OrderUpdate.tradeId.<get-tradeId>|<get-tradeId>(){}[0]
+    final val transactionTime // io.github.kaboom420.binance/OrderUpdate.transactionTime|{}transactionTime[0]
+        final fun <get-transactionTime>(): kotlin/Long // io.github.kaboom420.binance/OrderUpdate.transactionTime.<get-transactionTime>|<get-transactionTime>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/OrderUpdate.component1|component1(){}[0]
+    final fun component10(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/OrderUpdate.component10|component10(){}[0]
+    final fun component11(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/OrderUpdate.component11|component11(){}[0]
+    final fun component12(): kotlin/Long? // io.github.kaboom420.binance/OrderUpdate.component12|component12(){}[0]
+    final fun component13(): io.github.kaboom420.binance/Decimal? // io.github.kaboom420.binance/OrderUpdate.component13|component13(){}[0]
+    final fun component14(): kotlin/String? // io.github.kaboom420.binance/OrderUpdate.component14|component14(){}[0]
+    final fun component15(): io.github.kaboom420.binance/Decimal? // io.github.kaboom420.binance/OrderUpdate.component15|component15(){}[0]
+    final fun component16(): kotlin/Long? // io.github.kaboom420.binance/OrderUpdate.component16|component16(){}[0]
+    final fun component2(): kotlin/Long // io.github.kaboom420.binance/OrderUpdate.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.kaboom420.binance/OrderUpdate.component3|component3(){}[0]
+    final fun component4(): io.github.kaboom420.binance/Side // io.github.kaboom420.binance/OrderUpdate.component4|component4(){}[0]
+    final fun component5(): kotlin/String // io.github.kaboom420.binance/OrderUpdate.component5|component5(){}[0]
+    final fun component6(): kotlin/String // io.github.kaboom420.binance/OrderUpdate.component6|component6(){}[0]
+    final fun component7(): kotlin/Long // io.github.kaboom420.binance/OrderUpdate.component7|component7(){}[0]
+    final fun component8(): kotlin/Long // io.github.kaboom420.binance/OrderUpdate.component8|component8(){}[0]
+    final fun component9(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/OrderUpdate.component9|component9(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., kotlin/Long = ..., kotlin/String = ..., io.github.kaboom420.binance/Side = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Long = ..., kotlin/Long = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/Long? = ..., io.github.kaboom420.binance/Decimal? = ..., kotlin/String? = ..., io.github.kaboom420.binance/Decimal? = ..., kotlin/Long? = ...): io.github.kaboom420.binance/OrderUpdate // io.github.kaboom420.binance/OrderUpdate.copy|copy(io.github.kaboom420.binance.Symbol;kotlin.Long;kotlin.String;io.github.kaboom420.binance.Side;kotlin.String;kotlin.String;kotlin.Long;kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long?;io.github.kaboom420.binance.Decimal?;kotlin.String?;io.github.kaboom420.binance.Decimal?;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/OrderUpdate.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/OrderUpdate.hashCode|hashCode(){}[0]
+    final fun matches(io.github.kaboom420.binance/BatchItem.Acknowledged): kotlin/Boolean // io.github.kaboom420.binance/OrderUpdate.matches|matches(io.github.kaboom420.binance.BatchItem.Acknowledged){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/OrderUpdate.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/Price { // io.github.kaboom420.binance/Price|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Decimal, kotlin/Long) // io.github.kaboom420.binance/Price.<init>|<init>(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Decimal;kotlin.Long){}[0]
+
+    final val price // io.github.kaboom420.binance/Price.price|{}price[0]
+        final fun <get-price>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Price.price.<get-price>|<get-price>(){}[0]
+    final val symbol // io.github.kaboom420.binance/Price.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/Price.symbol.<get-symbol>|<get-symbol>(){}[0]
+    final val time // io.github.kaboom420.binance/Price.time|{}time[0]
+        final fun <get-time>(): kotlin/Long // io.github.kaboom420.binance/Price.time.<get-time>|<get-time>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/Price.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Price.component2|component2(){}[0]
+    final fun component3(): kotlin/Long // io.github.kaboom420.binance/Price.component3|component3(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/Long = ...): io.github.kaboom420.binance/Price // io.github.kaboom420.binance/Price.copy|copy(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Decimal;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Price.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Price.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Price.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/Price> { // io.github.kaboom420.binance/Price.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/Price.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/Price.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/Price.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/Price // io.github.kaboom420.binance/Price.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/Price) // io.github.kaboom420.binance/Price.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.Price){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/Price.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/Price> // io.github.kaboom420.binance/Price.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/Reconnect { // io.github.kaboom420.binance/Reconnect|null[0]
+    constructor <init>(kotlin/Int, kotlin.time/Duration, io.github.kaboom420.binance/BinanceException) // io.github.kaboom420.binance/Reconnect.<init>|<init>(kotlin.Int;kotlin.time.Duration;io.github.kaboom420.binance.BinanceException){}[0]
+
+    final val attempt // io.github.kaboom420.binance/Reconnect.attempt|{}attempt[0]
+        final fun <get-attempt>(): kotlin/Int // io.github.kaboom420.binance/Reconnect.attempt.<get-attempt>|<get-attempt>(){}[0]
+    final val cause // io.github.kaboom420.binance/Reconnect.cause|{}cause[0]
+        final fun <get-cause>(): io.github.kaboom420.binance/BinanceException // io.github.kaboom420.binance/Reconnect.cause.<get-cause>|<get-cause>(){}[0]
+    final val delay // io.github.kaboom420.binance/Reconnect.delay|{}delay[0]
+        final fun <get-delay>(): kotlin.time/Duration // io.github.kaboom420.binance/Reconnect.delay.<get-delay>|<get-delay>(){}[0]
+
+    final fun component1(): kotlin/Int // io.github.kaboom420.binance/Reconnect.component1|component1(){}[0]
+    final fun component2(): kotlin.time/Duration // io.github.kaboom420.binance/Reconnect.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/BinanceException // io.github.kaboom420.binance/Reconnect.component3|component3(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin.time/Duration = ..., io.github.kaboom420.binance/BinanceException = ...): io.github.kaboom420.binance/Reconnect // io.github.kaboom420.binance/Reconnect.copy|copy(kotlin.Int;kotlin.time.Duration;io.github.kaboom420.binance.BinanceException){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Reconnect.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Reconnect.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Reconnect.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/ReconnectPolicy { // io.github.kaboom420.binance/ReconnectPolicy|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin.time/Duration = ..., kotlin.time/Duration = ...) // io.github.kaboom420.binance/ReconnectPolicy.<init>|<init>(kotlin.Int;kotlin.time.Duration;kotlin.time.Duration){}[0]
+
+    final val initialDelay // io.github.kaboom420.binance/ReconnectPolicy.initialDelay|{}initialDelay[0]
+        final fun <get-initialDelay>(): kotlin.time/Duration // io.github.kaboom420.binance/ReconnectPolicy.initialDelay.<get-initialDelay>|<get-initialDelay>(){}[0]
+    final val maxAttempts // io.github.kaboom420.binance/ReconnectPolicy.maxAttempts|{}maxAttempts[0]
+        final fun <get-maxAttempts>(): kotlin/Int // io.github.kaboom420.binance/ReconnectPolicy.maxAttempts.<get-maxAttempts>|<get-maxAttempts>(){}[0]
+    final val maxDelay // io.github.kaboom420.binance/ReconnectPolicy.maxDelay|{}maxDelay[0]
+        final fun <get-maxDelay>(): kotlin.time/Duration // io.github.kaboom420.binance/ReconnectPolicy.maxDelay.<get-maxDelay>|<get-maxDelay>(){}[0]
+}
+
+final class io.github.kaboom420.binance/Stream { // io.github.kaboom420.binance/Stream|null[0]
+    final val name // io.github.kaboom420.binance/Stream.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.kaboom420.binance/Stream.name.<get-name>|<get-name>(){}[0]
+
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Stream.toString|toString(){}[0]
+
+    final object Companion { // io.github.kaboom420.binance/Stream.Companion|null[0]
+        final fun aggregateTrades(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.aggregateTrades|aggregateTrades(io.github.kaboom420.binance.Symbol){}[0]
+        final fun allBookTickers(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allBookTickers|allBookTickers(){}[0]
+        final fun allLiquidations(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allLiquidations|allLiquidations(){}[0]
+        final fun allMarkPrices(io.github.kaboom420.binance/PriceSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allMarkPrices|allMarkPrices(io.github.kaboom420.binance.PriceSpeed){}[0]
+        final fun allMiniTickers(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allMiniTickers|allMiniTickers(){}[0]
+        final fun allTickers(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.allTickers|allTickers(){}[0]
+        final fun assetIndexes(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.assetIndexes|assetIndexes(){}[0]
+        final fun bookTicker(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.bookTicker|bookTicker(io.github.kaboom420.binance.Symbol){}[0]
+        final fun candles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Interval): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.candles|candles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Interval){}[0]
+        final fun compositeIndex(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.compositeIndex|compositeIndex(io.github.kaboom420.binance.Symbol){}[0]
+        final fun continuousCandles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/ContractType, io.github.kaboom420.binance/Interval): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.continuousCandles|continuousCandles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.ContractType;io.github.kaboom420.binance.Interval){}[0]
+        final fun contractInfo(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.contractInfo|contractInfo(){}[0]
+        final fun depth(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/DepthSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.depth|depth(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.DepthSpeed){}[0]
+        final fun indexCandles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Interval): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.indexCandles|indexCandles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Interval){}[0]
+        final fun indexPrice(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/PriceSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.indexPrice|indexPrice(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.PriceSpeed){}[0]
+        final fun liquidations(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.liquidations|liquidations(io.github.kaboom420.binance.Symbol){}[0]
+        final fun markCandles(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/Interval): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.markCandles|markCandles(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.Interval){}[0]
+        final fun markPrice(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/PriceSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.markPrice|markPrice(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.PriceSpeed){}[0]
+        final fun miniTicker(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.miniTicker|miniTicker(io.github.kaboom420.binance.Symbol){}[0]
+        final fun partialDepth(io.github.kaboom420.binance/Symbol, kotlin/Int, io.github.kaboom420.binance/DepthSpeed = ...): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.partialDepth|partialDepth(io.github.kaboom420.binance.Symbol;kotlin.Int;io.github.kaboom420.binance.DepthSpeed){}[0]
+        final fun rpiDepth(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.rpiDepth|rpiDepth(io.github.kaboom420.binance.Symbol){}[0]
+        final fun ticker(io.github.kaboom420.binance/Symbol): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.ticker|ticker(io.github.kaboom420.binance.Symbol){}[0]
+        final fun tradingSession(): io.github.kaboom420.binance/Stream // io.github.kaboom420.binance/Stream.Companion.tradingSession|tradingSession(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/StreamEvent { // io.github.kaboom420.binance/StreamEvent|null[0]
+    constructor <init>(kotlin/String, kotlinx.serialization.json/JsonElement) // io.github.kaboom420.binance/StreamEvent.<init>|<init>(kotlin.String;kotlinx.serialization.json.JsonElement){}[0]
+
+    final val data // io.github.kaboom420.binance/StreamEvent.data|{}data[0]
+        final fun <get-data>(): kotlinx.serialization.json/JsonElement // io.github.kaboom420.binance/StreamEvent.data.<get-data>|<get-data>(){}[0]
+    final val stream // io.github.kaboom420.binance/StreamEvent.stream|{}stream[0]
+        final fun <get-stream>(): kotlin/String // io.github.kaboom420.binance/StreamEvent.stream.<get-stream>|<get-stream>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.kaboom420.binance/StreamEvent.component1|component1(){}[0]
+    final fun component2(): kotlinx.serialization.json/JsonElement // io.github.kaboom420.binance/StreamEvent.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlinx.serialization.json/JsonElement = ...): io.github.kaboom420.binance/StreamEvent // io.github.kaboom420.binance/StreamEvent.copy|copy(kotlin.String;kotlinx.serialization.json.JsonElement){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/StreamEvent.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/StreamEvent.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/StreamEvent.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/Trade { // io.github.kaboom420.binance/Trade|null[0]
+    constructor <init>(kotlin/Long, io.github.kaboom420.binance/Decimal, io.github.kaboom420.binance/Decimal, kotlin/Long, kotlin/Boolean) // io.github.kaboom420.binance/Trade.<init>|<init>(kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;kotlin.Boolean){}[0]
+
+    final val id // io.github.kaboom420.binance/Trade.id|{}id[0]
+        final fun <get-id>(): kotlin/Long // io.github.kaboom420.binance/Trade.id.<get-id>|<get-id>(){}[0]
+    final val isBuyerMaker // io.github.kaboom420.binance/Trade.isBuyerMaker|{}isBuyerMaker[0]
+        final fun <get-isBuyerMaker>(): kotlin/Boolean // io.github.kaboom420.binance/Trade.isBuyerMaker.<get-isBuyerMaker>|<get-isBuyerMaker>(){}[0]
+    final val price // io.github.kaboom420.binance/Trade.price|{}price[0]
+        final fun <get-price>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Trade.price.<get-price>|<get-price>(){}[0]
+    final val quantity // io.github.kaboom420.binance/Trade.quantity|{}quantity[0]
+        final fun <get-quantity>(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Trade.quantity.<get-quantity>|<get-quantity>(){}[0]
+    final val time // io.github.kaboom420.binance/Trade.time|{}time[0]
+        final fun <get-time>(): kotlin/Long // io.github.kaboom420.binance/Trade.time.<get-time>|<get-time>(){}[0]
+
+    final fun component1(): kotlin/Long // io.github.kaboom420.binance/Trade.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Trade.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Trade.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // io.github.kaboom420.binance/Trade.component4|component4(){}[0]
+    final fun component5(): kotlin/Boolean // io.github.kaboom420.binance/Trade.component5|component5(){}[0]
+    final fun copy(kotlin/Long = ..., io.github.kaboom420.binance/Decimal = ..., io.github.kaboom420.binance/Decimal = ..., kotlin/Long = ..., kotlin/Boolean = ...): io.github.kaboom420.binance/Trade // io.github.kaboom420.binance/Trade.copy|copy(kotlin.Long;io.github.kaboom420.binance.Decimal;io.github.kaboom420.binance.Decimal;kotlin.Long;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Trade.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Trade.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Trade.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/Trade> { // io.github.kaboom420.binance/Trade.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/Trade.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/Trade.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/Trade.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/Trade // io.github.kaboom420.binance/Trade.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/Trade) // io.github.kaboom420.binance/Trade.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.Trade){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/Trade.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/Trade> // io.github.kaboom420.binance/Trade.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.kaboom420.binance/TradeEvent { // io.github.kaboom420.binance/TradeEvent|null[0]
+    constructor <init>(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/AggregateTrade, io.github.kaboom420.binance/TradeSource) // io.github.kaboom420.binance/TradeEvent.<init>|<init>(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.AggregateTrade;io.github.kaboom420.binance.TradeSource){}[0]
+
+    final val source // io.github.kaboom420.binance/TradeEvent.source|{}source[0]
+        final fun <get-source>(): io.github.kaboom420.binance/TradeSource // io.github.kaboom420.binance/TradeEvent.source.<get-source>|<get-source>(){}[0]
+    final val symbol // io.github.kaboom420.binance/TradeEvent.symbol|{}symbol[0]
+        final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/TradeEvent.symbol.<get-symbol>|<get-symbol>(){}[0]
+    final val trade // io.github.kaboom420.binance/TradeEvent.trade|{}trade[0]
+        final fun <get-trade>(): io.github.kaboom420.binance/AggregateTrade // io.github.kaboom420.binance/TradeEvent.trade.<get-trade>|<get-trade>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/TradeEvent.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/AggregateTrade // io.github.kaboom420.binance/TradeEvent.component2|component2(){}[0]
+    final fun component3(): io.github.kaboom420.binance/TradeSource // io.github.kaboom420.binance/TradeEvent.component3|component3(){}[0]
+    final fun copy(io.github.kaboom420.binance/Symbol = ..., io.github.kaboom420.binance/AggregateTrade = ..., io.github.kaboom420.binance/TradeSource = ...): io.github.kaboom420.binance/TradeEvent // io.github.kaboom420.binance/TradeEvent.copy|copy(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.AggregateTrade;io.github.kaboom420.binance.TradeSource){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/TradeEvent.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/TradeEvent.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/TradeEvent.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.binance/Usage { // io.github.kaboom420.binance/Usage|null[0]
+    constructor <init>(kotlin.collections/Map<kotlin/String, kotlin/Long> = ..., kotlin.collections/Map<kotlin/String, kotlin/Long> = ..., kotlin.time/Duration? = ...) // io.github.kaboom420.binance/Usage.<init>|<init>(kotlin.collections.Map<kotlin.String,kotlin.Long>;kotlin.collections.Map<kotlin.String,kotlin.Long>;kotlin.time.Duration?){}[0]
+
+    final val orders // io.github.kaboom420.binance/Usage.orders|{}orders[0]
+        final fun <get-orders>(): kotlin.collections/Map<kotlin/String, kotlin/Long> // io.github.kaboom420.binance/Usage.orders.<get-orders>|<get-orders>(){}[0]
+    final val retryAfter // io.github.kaboom420.binance/Usage.retryAfter|{}retryAfter[0]
+        final fun <get-retryAfter>(): kotlin.time/Duration? // io.github.kaboom420.binance/Usage.retryAfter.<get-retryAfter>|<get-retryAfter>(){}[0]
+    final val weight // io.github.kaboom420.binance/Usage.weight|{}weight[0]
+        final fun <get-weight>(): kotlin.collections/Map<kotlin/String, kotlin/Long> // io.github.kaboom420.binance/Usage.weight.<get-weight>|<get-weight>(){}[0]
+
+    final fun component1(): kotlin.collections/Map<kotlin/String, kotlin/Long> // io.github.kaboom420.binance/Usage.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, kotlin/Long> // io.github.kaboom420.binance/Usage.component2|component2(){}[0]
+    final fun component3(): kotlin.time/Duration? // io.github.kaboom420.binance/Usage.component3|component3(){}[0]
+    final fun copy(kotlin.collections/Map<kotlin/String, kotlin/Long> = ..., kotlin.collections/Map<kotlin/String, kotlin/Long> = ..., kotlin.time/Duration? = ...): io.github.kaboom420.binance/Usage // io.github.kaboom420.binance/Usage.copy|copy(kotlin.collections.Map<kotlin.String,kotlin.Long>;kotlin.collections.Map<kotlin.String,kotlin.Long>;kotlin.time.Duration?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Usage.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Usage.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Usage.toString|toString(){}[0]
+}
+
+final value class io.github.kaboom420.binance/Decimal { // io.github.kaboom420.binance/Decimal|null[0]
+    constructor <init>(kotlin/String) // io.github.kaboom420.binance/Decimal.<init>|<init>(kotlin.String){}[0]
+
+    final val text // io.github.kaboom420.binance/Decimal.text|{}text[0]
+        final fun <get-text>(): kotlin/String // io.github.kaboom420.binance/Decimal.text.<get-text>|<get-text>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Decimal.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Decimal.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Decimal.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/Decimal> { // io.github.kaboom420.binance/Decimal.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/Decimal.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/Decimal.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/Decimal.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/Decimal // io.github.kaboom420.binance/Decimal.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/Decimal) // io.github.kaboom420.binance/Decimal.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.Decimal){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/Decimal.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/Decimal> // io.github.kaboom420.binance/Decimal.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final value class io.github.kaboom420.binance/Symbol { // io.github.kaboom420.binance/Symbol|null[0]
+    constructor <init>(kotlin/String) // io.github.kaboom420.binance/Symbol.<init>|<init>(kotlin.String){}[0]
+
+    final val value // io.github.kaboom420.binance/Symbol.value|{}value[0]
+        final fun <get-value>(): kotlin/String // io.github.kaboom420.binance/Symbol.value.<get-value>|<get-value>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.binance/Symbol.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.binance/Symbol.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.binance/Symbol.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kaboom420.binance/Symbol> { // io.github.kaboom420.binance/Symbol.$serializer|null[0]
+        final val descriptor // io.github.kaboom420.binance/Symbol.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kaboom420.binance/Symbol.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kaboom420.binance/Symbol.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/Symbol.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kaboom420.binance/Symbol) // io.github.kaboom420.binance/Symbol.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kaboom420.binance.Symbol){}[0]
+    }
+
+    final object Companion { // io.github.kaboom420.binance/Symbol.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kaboom420.binance/Symbol> // io.github.kaboom420.binance/Symbol.Companion.serializer|serializer(){}[0]
+    }
+}
+
+sealed class io.github.kaboom420.binance/BinanceException : kotlin/Exception { // io.github.kaboom420.binance/BinanceException|null[0]
+    final class Api : io.github.kaboom420.binance/BinanceException { // io.github.kaboom420.binance/BinanceException.Api|null[0]
+        constructor <init>(kotlin/Int, kotlin/Int?, io.github.kaboom420.binance/Usage, io.github.kaboom420.binance/Endpoint) // io.github.kaboom420.binance/BinanceException.Api.<init>|<init>(kotlin.Int;kotlin.Int?;io.github.kaboom420.binance.Usage;io.github.kaboom420.binance.Endpoint){}[0]
+
+        final val code // io.github.kaboom420.binance/BinanceException.Api.code|{}code[0]
+            final fun <get-code>(): kotlin/Int? // io.github.kaboom420.binance/BinanceException.Api.code.<get-code>|<get-code>(){}[0]
+        final val endpoint // io.github.kaboom420.binance/BinanceException.Api.endpoint|{}endpoint[0]
+            final fun <get-endpoint>(): io.github.kaboom420.binance/Endpoint // io.github.kaboom420.binance/BinanceException.Api.endpoint.<get-endpoint>|<get-endpoint>(){}[0]
+        final val status // io.github.kaboom420.binance/BinanceException.Api.status|{}status[0]
+            final fun <get-status>(): kotlin/Int // io.github.kaboom420.binance/BinanceException.Api.status.<get-status>|<get-status>(){}[0]
+        final val usage // io.github.kaboom420.binance/BinanceException.Api.usage|{}usage[0]
+            final fun <get-usage>(): io.github.kaboom420.binance/Usage // io.github.kaboom420.binance/BinanceException.Api.usage.<get-usage>|<get-usage>(){}[0]
+    }
+
+    final class BookOutOfSync : io.github.kaboom420.binance/BinanceException { // io.github.kaboom420.binance/BinanceException.BookOutOfSync|null[0]
+        final val reason // io.github.kaboom420.binance/BinanceException.BookOutOfSync.reason|{}reason[0]
+            final fun <get-reason>(): io.github.kaboom420.binance/BookIssue // io.github.kaboom420.binance/BinanceException.BookOutOfSync.reason.<get-reason>|<get-reason>(){}[0]
+        final val updateId // io.github.kaboom420.binance/BinanceException.BookOutOfSync.updateId|{}updateId[0]
+            final fun <get-updateId>(): kotlin/Long // io.github.kaboom420.binance/BinanceException.BookOutOfSync.updateId.<get-updateId>|<get-updateId>(){}[0]
+    }
+
+    final class DemoOnly : io.github.kaboom420.binance/BinanceException { // io.github.kaboom420.binance/BinanceException.DemoOnly|null[0]
+        final val endpoint // io.github.kaboom420.binance/BinanceException.DemoOnly.endpoint|{}endpoint[0]
+            final fun <get-endpoint>(): io.github.kaboom420.binance/Endpoint // io.github.kaboom420.binance/BinanceException.DemoOnly.endpoint.<get-endpoint>|<get-endpoint>(){}[0]
+    }
+
+    final class ListenKeyExpired : io.github.kaboom420.binance/BinanceException // io.github.kaboom420.binance/BinanceException.ListenKeyExpired|null[0]
+
+    final class Protocol : io.github.kaboom420.binance/BinanceException { // io.github.kaboom420.binance/BinanceException.Protocol|null[0]
+        final val code // io.github.kaboom420.binance/BinanceException.Protocol.code|{}code[0]
+            final fun <get-code>(): kotlin/Int? // io.github.kaboom420.binance/BinanceException.Protocol.code.<get-code>|<get-code>(){}[0]
+    }
+
+    final class TradeGap : io.github.kaboom420.binance/BinanceException { // io.github.kaboom420.binance/BinanceException.TradeGap|null[0]
+        final val expectedId // io.github.kaboom420.binance/BinanceException.TradeGap.expectedId|{}expectedId[0]
+            final fun <get-expectedId>(): kotlin/Long // io.github.kaboom420.binance/BinanceException.TradeGap.expectedId.<get-expectedId>|<get-expectedId>(){}[0]
+        final val observedId // io.github.kaboom420.binance/BinanceException.TradeGap.observedId|{}observedId[0]
+            final fun <get-observedId>(): kotlin/Long // io.github.kaboom420.binance/BinanceException.TradeGap.observedId.<get-observedId>|<get-observedId>(){}[0]
+        final val symbol // io.github.kaboom420.binance/BinanceException.TradeGap.symbol|{}symbol[0]
+            final fun <get-symbol>(): io.github.kaboom420.binance/Symbol // io.github.kaboom420.binance/BinanceException.TradeGap.symbol.<get-symbol>|<get-symbol>(){}[0]
+    }
+
+    final class Transport : io.github.kaboom420.binance/BinanceException // io.github.kaboom420.binance/BinanceException.Transport|null[0]
+}
+
+final fun (io.github.kaboom420.binance/BinanceFutures).io.github.kaboom420.binance/orderBook(io.github.kaboom420.binance/Symbol, kotlin/Int = ..., kotlin/Int = ..., io.github.kaboom420.binance/DepthSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/Depth> // io.github.kaboom420.binance/orderBook|orderBook@io.github.kaboom420.binance.BinanceFutures(io.github.kaboom420.binance.Symbol;kotlin.Int;kotlin.Int;io.github.kaboom420.binance.DepthSpeed){}[0]
+final fun (io.github.kaboom420.binance/BinanceFutures).io.github.kaboom420.binance/pairMarkPrices(io.github.kaboom420.binance/Symbol, io.github.kaboom420.binance/PriceSpeed = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/MarkPriceUpdate> // io.github.kaboom420.binance/pairMarkPrices|pairMarkPrices@io.github.kaboom420.binance.BinanceFutures(io.github.kaboom420.binance.Symbol;io.github.kaboom420.binance.PriceSpeed){}[0]
+final fun (io.github.kaboom420.binance/BinanceFutures).io.github.kaboom420.binance/tradeFeed(io.github.kaboom420.binance/Symbol, kotlin/Long? = ..., kotlin/Int = ..., io.github.kaboom420.binance/ReconnectPolicy = ..., kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/Reconnect, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/TradeEvent> // io.github.kaboom420.binance/tradeFeed|tradeFeed@io.github.kaboom420.binance.BinanceFutures(io.github.kaboom420.binance.Symbol;kotlin.Long?;kotlin.Int;io.github.kaboom420.binance.ReconnectPolicy;kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.Reconnect,kotlin.Unit>){}[0]
+final fun (io.github.kaboom420.binance/BinanceFutures).io.github.kaboom420.binance/watchOrderBook(io.github.kaboom420.binance/Symbol, kotlin/Int = ..., kotlin/Int = ..., io.github.kaboom420.binance/DepthSpeed = ..., io.github.kaboom420.binance/ReconnectPolicy = ..., kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/BinanceException.BookOutOfSync, kotlin/Unit> = ..., kotlin.coroutines/SuspendFunction1<io.github.kaboom420.binance/Reconnect, kotlin/Unit> = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/Depth> // io.github.kaboom420.binance/watchOrderBook|watchOrderBook@io.github.kaboom420.binance.BinanceFutures(io.github.kaboom420.binance.Symbol;kotlin.Int;kotlin.Int;io.github.kaboom420.binance.DepthSpeed;io.github.kaboom420.binance.ReconnectPolicy;kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.BinanceException.BookOutOfSync,kotlin.Unit>;kotlin.coroutines.SuspendFunction1<io.github.kaboom420.binance.Reconnect,kotlin.Unit>){}[0]
+final fun (io.github.kaboom420.binance/FuturesStreams).io.github.kaboom420.binance/orderUpdates(io.github.kaboom420.binance/ListenKey): kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/OrderUpdate> // io.github.kaboom420.binance/orderUpdates|orderUpdates@io.github.kaboom420.binance.FuturesStreams(io.github.kaboom420.binance.ListenKey){}[0]
