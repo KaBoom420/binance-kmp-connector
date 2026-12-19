@@ -1,0 +1,53 @@
+name: Connector bug
+description: Report a reproducible problem with the connector or its documentation.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Reproduce the problem with public quotes, synthetic data or demo fixtures.
+        Remove credentials, signatures, headers, listen keys, signed URLs and account information.
+        Do not post vulnerabilities or use real funds to reproduce an issue.
+  - type: input
+    id: version
+    attributes:
+      label: Connector version or commit
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target and environment
+      description: Operating system, Kotlin version, Gradle version and runtime or browser.
+      placeholder: "Linux x64, JVM 21, Kotlin 2.5.0, Gradle 9.8.1"
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Product and operation
+      placeholder: "USDⓈ-M, BTCUSDT, tradeFeed"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a small sanitized Kotlin sample or an exact test command.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed results
+      description: Include relevant UTC timestamps, public event IDs and redacted errors.
+    validations:
+      required: true
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed credentials, account information and private request data.
+          required: true

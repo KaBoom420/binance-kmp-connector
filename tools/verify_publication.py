@@ -65,6 +65,8 @@ def verify(suffix, extension, version):
         require(any(f.endswith("/BinanceFutures.kt") for f in sources.namelist()), f"Missing sources for {module}")
     with ZipFile(folder / (prefix + "-javadoc.jar")) as docs:
         require("index.html" in docs.namelist(), f"Missing documentation for {module}")
+        for notice in ("LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt", "licenses/Binance-MIT.txt"):
+            require(docs.read(notice) == (ROOT / notice).read_bytes(), f"Missing or stale {notice} in {module}")
     count = 0
     for path in folder.iterdir():
         if path.suffix not in {".jar", ".aar", ".klib", ".pom", ".module"}:

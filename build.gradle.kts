@@ -109,6 +109,26 @@ dokka {
     }
 }
 
+// The generated site contains distributed JavaScript, icons and fonts.
+val documentationNotices = listOf("LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt", "licenses/Binance-MIT.txt")
+    .map { layout.projectDirectory.file(it).asFile to it }
+val documentationFolder = layout.buildDirectory.dir("dokka/html")
+tasks.named("dokkaGeneratePublicationHtml") {
+    inputs.files(documentationNotices.map { it.first })
+    doLast {
+        for ((file, path) in documentationNotices) {
+            file.copyTo(documentationFolder.get().file(path).asFile, overwrite = true)
+        }
+    }
+}
+
+tasks.withType<Jar>().configureEach {
+    if (name == "jvmJar" || name.endsWith("SourcesJar") || name.endsWith("DokkaJavadocJar")) {
+        from(listOf("LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt")) { into("META-INF") }
+        from("licenses/Binance-MIT.txt") { into("META-INF/licenses") }
+    }
+}
+
 mavenPublishing {
     coordinates(project.group.toString(), project.name, project.version.toString())
     if (providers.gradleProperty("central").orNull == "true") {

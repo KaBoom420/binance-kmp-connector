@@ -4,6 +4,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import hashlib
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,9 +87,28 @@ def check_routes():
     return len(contracts)
 
 
+def check_assets():
+    """Require a license review whenever a redistributed documentation asset changes."""
+    for name in ("LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt", "licenses/Binance-MIT.txt"):
+        if (HTML / name).read_bytes() != (ROOT / name).read_bytes():
+            raise ValueError(f"Stale legal notice in documentation: {name}")
+    manifest = (ROOT / "tools/dokka-assets.sha256").read_text().splitlines()
+    expected = {path: digest for digest, path in (line.split("  ", 1) for line in manifest)}
+    found = {}
+    for folder in ("images", "styles", "ui-kit", "scripts"):
+        for path in (HTML / folder).rglob("*"):
+            name = path.relative_to(HTML).as_posix()
+            if path.is_file() and name not in ("scripts/pages.json", "scripts/sourceset_dependencies.js"):
+                found[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    changes = sorted(k for k in expected.keys() | found.keys() if expected.get(k) != found.get(k))
+    if changes:
+        raise ValueError(f"Review Dokka assets and update third-party notices before release: {changes}")
+
+
 def main():
     if not (HTML / "index.html").is_file():
         raise FileNotFoundError("Run ./gradlew dokkaGenerate first")
+    check_assets()
     files = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"), *HTML.rglob("*.html")]
     pages = {file: read_page(file) for file in files}
     invalid = []

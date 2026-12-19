@@ -8,6 +8,7 @@
   <a href="docs/batches.md">Batch orders</a> &nbsp;·&nbsp;
   <a href="docs/coverage.md">API coverage</a> &nbsp;·&nbsp;
   <a href="docs/testing.md">Test matrix</a> &nbsp;·&nbsp;
+  <a href="docs/beta.md">Beta testing</a> &nbsp;·&nbsp;
   <a href="https://github.com/KaBoom420/binance-kmp-connector/releases/download/v0.1.0/binance-kmp-connector-0.1.0-dokka.zip">API docs (ZIP)</a>
 </p>
 
@@ -135,4 +136,4 @@ Browser requests depend on CORS and local network access. Keep API secrets on tr
 
 This is an unofficial Futures client. Spot, Options, the request/response WebSocket trading API and live order placement are outside this release. The connector provides data and transport, with no trading strategy or background service.
 
-[Apache License 2.0](LICENSE) · [Notice and upstream attribution](NOTICE) · [Third-party license](licenses/Binance-MIT.txt)
+[Apache License 2.0](LICENSE) · [Notice and upstream attribution](NOTICE) · [Binance MIT license](licenses/Binance-MIT.txt) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
