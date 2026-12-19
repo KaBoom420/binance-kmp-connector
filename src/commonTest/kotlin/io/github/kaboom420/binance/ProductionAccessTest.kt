@@ -24,10 +24,11 @@ internal class ProductionAccessTest {
         assertFailsWith<BinanceException.DemoOnly> {
             account.demoLimitOrder(btc, Side.BUY, Decimal("1"), Decimal("2"), "test-only")
         }
-        assertFailsWith<BinanceException.DemoOnly> { account.cancelDemoOrder(btc, 123) }
-        assertFailsWith<BinanceException.DemoOnly> {
+        assertNull(assertFailsWith<BinanceException.DemoOnly> { account.cancelDemoOrder(btc, 123) }.permission)
+        val blocked = assertFailsWith<BinanceException.DemoOnly> {
             client.request(Endpoint.CHANGE_LEVERAGE, mapOf("symbol" to btc.value, "leverage" to "2"))
         }
+        assertEquals(Endpoint.CHANGE_LEVERAGE.productionPermission, blocked.permission)
         assertTrue(io.requests.isEmpty())
         account.limitOrder(btc, Side.BUY, Decimal("1.0"), Decimal("2.00"), "test-only")
         account.cancelOrder(btc, 123)

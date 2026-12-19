@@ -273,13 +273,19 @@ public sealed class BinanceException(message: String) : Exception(message) {
     ) : BinanceException("Missing aggregate trades for $symbol (expected $expectedId, received $observedId)")
 
     /**
-     * The client blocked a signed write before sending a request.
+     * The client blocked a signed write before sending a request. Despite the name, this is also
+     * thrown on production when [permission] is missing from the client's production access.
      *
      * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/quick-start) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/quick-start)
      *
      * @property endpoint Operation blocked by the current production allowlist.
+     * @property permission Missing production capability, or null for a helper that only runs on Demo.
      */
     public class DemoOnly internal constructor(
         public val endpoint: Endpoint,
-    ) : BinanceException("$endpoint requires Demo or an eligible production operation with explicit access")
+        public val permission: ProductionPermission? = null,
+    ) : BinanceException(
+        if (permission == null) "$endpoint is available only on Demo"
+        else "$endpoint requires explicit production access for $permission",
+    )
 }

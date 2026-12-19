@@ -258,6 +258,12 @@ internal class RpcTest {
         }
         client.spot.withWebSocket {
             val socket = tape.connections.last()
+            // Without a collector the newest events are kept and requests keep working.
+            repeat(300) { socket.enqueue("""{"event":{"n":$it}}""") }
+            yield()
+            assertFalse(socket.closed)
+            assertEquals(JsonPrimitive(44), session.events.first()["event"]!!.jsonObject["n"])
+            // After a collector has started, an overflow closes the connection.
             repeat(257) { socket.enqueue("""{"event":{"n":$it}}""") }
             yield()
             assertTrue(socket.closed)

@@ -1,5 +1,6 @@
 package io.github.kaboom420.binance
 
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
@@ -9,6 +10,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -46,6 +48,8 @@ public class RpcReply internal constructor(
     override fun toString(): String = "RpcReply(id=$id, status=$status)"
 }
 
+private const val EVENT_CAPACITY = 256
+
 /**
  * A single JSON WebSocket API connection. Use a product's scoped method, for example
  * [SpotApi.withWebSocket]. One reader dispatches responses by ID, so concurrent calls may finish
@@ -62,7 +66,8 @@ public class RpcSession internal constructor(
 ) {
     private val lock = Mutex()
     private val writer = Mutex()
-    private val unsolicited = EventQueue<JsonObject>(256)
+    private val unsolicited = EventQueue<JsonObject>(EVENT_CAPACITY)
+    @Volatile private var listening = false
     private val pending = mutableMapOf<String, CompletableDeferred<JsonObject>>()
     private var sequence = 0L
     private var failure: BinanceException? = null
@@ -70,11 +75,13 @@ public class RpcSession internal constructor(
     /**
      * Unsolicited envelopes such as user updates and shutdown notifications. Start one collector
      * before subscribing. Collectors share a queue, so each event reaches only one collector.
-     * A full queue terminates the connection instead of silently dropping account changes.
+     * Until the first collector starts, the queue keeps only the latest 256 events, so a session
+     * used for requests alone stays open. Once a collector has started, a full queue terminates
+     * the connection instead of silently dropping account changes.
      *
      * Binance documentation · [Spot user data](https://developers.binance.com/en/docs/products/spot/user-data-stream)
      */
-    public val events: Flow<JsonObject> = unsolicited.receiveAsFlow()
+    public val events: Flow<JsonObject> = unsolicited.receiveAsFlow().onStart { listening = true }
 
     /**
      * Send a registered RPC on this connection. The transport assigns its own ID and handles
@@ -137,7 +144,12 @@ public class RpcSession internal constructor(
                         if ("error" in envelope || "status" in envelope) {
                             throw BinanceException.Protocol(errorCode(envelope))
                         }
-                        if (!unsolicited.trySend(envelope).isSuccess) throw BinanceException.Protocol()
+                        if (!unsolicited.trySend(envelope).isSuccess) {
+                            // Nobody has asked for events yet: keep the newest ones and stay connected.
+                            if (listening) throw BinanceException.Protocol()
+                            unsolicited.tryReceive()
+                            unsolicited.trySend(envelope)
+                        }
                     }
                     id is JsonPrimitive -> lock.withLock {
                         val number = id.content.toLongOrNull() ?: throw BinanceException.Protocol()

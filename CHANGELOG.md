@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `tradeFeed` and `watchOrderBook` count consecutive reconnects. A connection that stays up for a minute restores the budget, so a long-running feed no longer ends after five outages spread over days.
+- A WebSocket API session that nobody collects `events` from keeps the newest 256 events and stays open. Once a collector starts, an overflow still closes the connection.
+- `BinanceException.DemoOnly.permission` names the missing production capability and is null for Demo-only helpers.
+
 ## [0.2.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.2.0) · 2026-12-19
 
 ### Product APIs

@@ -48,7 +48,7 @@ fun serverCredentials(): Credentials = Credentials(
 )
 ```
 
-Never package secrets in a desktop installer, web page or mobile application. Use separate key pairs for Demo and production. Keep the key's exchange permissions as narrow as possible. Signing requires an HMAC secret or an external `AsymmetricSigner`. A key alone may be used for key-only reads. The live factory rejects credentials that cannot sign.
+Never package secrets in a desktop installer, web page or mobile application. Use separate key pairs for Demo and production. Keep the key's exchange permissions as narrow as possible. Signing requires an HMAC secret or an external `AsymmetricSigner`. An HMAC secret stays in process memory as a string for the client's lifetime. The connector clears only its temporary byte copies. Use an `AsymmetricSigner` backed by a key store to keep the private key out of the process. A key alone may be used for key-only reads. The live factory rejects credentials that cannot sign.
 
 `liveTradingEnabled` reports local permission only. Binance can still reject an operation because of account permissions, product eligibility, filters, margin or geographic restrictions. The connector does not check these on construction. See Binance's [request security documentation](https://developers.binance.com/en/docs/products/spot/rest-api).
 
@@ -76,7 +76,7 @@ fun configuredFutures(keys: Credentials): BinanceFutures {
 - Recompile client code when upgrading. If you have an exhaustive `when` over `BinanceException`, handle the new `AccessDenied` and `Rejected` cases.
 - Existing constructors keep production orders disabled. Demo-only methods such as `demoLimitOrder` and `cancelDemoOrder` still reject any production host, including one created by `liveTrading`.
 - Use `account.limitOrder` and `account.cancelOrder` if a call site should follow the client's environment. A live client can submit real orders through those methods.
-- Existing `BinanceFutures` methods use `BinanceException.DemoOnly` for missing production access. Catalogue calls use `BinanceException.AccessDenied` and expose the required permission.
+- Existing `BinanceFutures` methods use `BinanceException.DemoOnly` for missing production access. Its `permission` names the missing capability and is null for Demo-only helpers. Catalogue calls use `BinanceException.AccessDenied` and expose the required permission.
 - A timeout, broken socket, cancellation or partial batch result can leave an execution outcome uncertain. Query by client order ID and reconcile before considering another submission. The connector does not retry trading requests.
 
 ## Partner credentials

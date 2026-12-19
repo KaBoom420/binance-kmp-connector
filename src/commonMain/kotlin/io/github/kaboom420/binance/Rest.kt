@@ -36,7 +36,7 @@ internal class Rest(private val config: BinanceConfig, private val transport: Tr
         val path = requireNotNull(endpoint.path(config.product)) { "Endpoint unavailable for this product" }
         val permission = endpoint.productionPermission
         if (config.environment == Environment.PRODUCTION && permission != null && permission !in config.productionAccess) {
-            throw BinanceException.DemoOnly(endpoint)
+            throw BinanceException.DemoOnly(endpoint, permission)
         }
         val params = parameters.toMutableMap()
         require(params.keys.all { PARAMETER.matches(it) && it.lowercase() !in RESERVED }) {
@@ -87,6 +87,7 @@ private val PARAMETER = Regex("[a-zA-Z][a-zA-Z0-9_]*")
 private val RESERVED = setOf("timestamp", "recvwindow", "signature", "apikey", "secret", "secretkey")
 
 internal fun sign(secret: String, payload: String): String {
+    // Clears only this temporary copy. The secret itself stays in memory as a String.
     val key = secret.encodeToByteArray()
     return try {
         HmacSHA256(key).doFinal(payload.encodeToByteArray()).toHexString()

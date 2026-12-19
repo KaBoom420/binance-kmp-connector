@@ -420,6 +420,7 @@ public final class io/github/kaboom420/binance/BinanceException$BookOutOfSync : 
 
 public final class io/github/kaboom420/binance/BinanceException$DemoOnly : io/github/kaboom420/binance/BinanceException {
 	public final fun getEndpoint ()Lio/github/kaboom420/binance/Endpoint;
+	public final fun getPermission ()Lio/github/kaboom420/binance/ProductionPermission;
 }
 
 public final class io/github/kaboom420/binance/BinanceException$ListenKeyExpired : io/github/kaboom420/binance/BinanceException {

@@ -3005,6 +3005,8 @@ sealed class io.github.kaboom420.binance/BinanceException : kotlin/Exception { /
     final class DemoOnly : io.github.kaboom420.binance/BinanceException { // io.github.kaboom420.binance/BinanceException.DemoOnly|null[0]
         final val endpoint // io.github.kaboom420.binance/BinanceException.DemoOnly.endpoint|{}endpoint[0]
             final fun <get-endpoint>(): io.github.kaboom420.binance/Endpoint // io.github.kaboom420.binance/BinanceException.DemoOnly.endpoint.<get-endpoint>|<get-endpoint>(){}[0]
+        final val permission // io.github.kaboom420.binance/BinanceException.DemoOnly.permission|{}permission[0]
+            final fun <get-permission>(): io.github.kaboom420.binance/ProductionPermission? // io.github.kaboom420.binance/BinanceException.DemoOnly.permission.<get-permission>|<get-permission>(){}[0]
     }
 
     final class ListenKeyExpired : io.github.kaboom420.binance/BinanceException // io.github.kaboom420.binance/BinanceException.ListenKeyExpired|null[0]

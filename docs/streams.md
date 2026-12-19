@@ -184,7 +184,7 @@ suspend fun renderDepth(client: BinanceFutures, symbol: Symbol, render: (Depth?)
 }
 ```
 
-`ReconnectPolicy()` allows five reconnects across one collection. The initial delay ceiling is one second. It doubles up to 30 seconds, with jitter from half the ceiling to the ceiling. An in-place refresh keeps the socket open and does not consume an attempt. A budget of zero disables both kinds of book recovery. API rejections, protocol errors, collector failures and cancellation are terminal.
+`ReconnectPolicy()` allows five consecutive reconnects. A connection that stays up for a minute and then delivers an item restores the budget, so occasional outages over days do not end a collection. The initial delay ceiling is one second. It doubles up to 30 seconds, with jitter from half the ceiling to the ceiling. An in-place refresh keeps the socket open and does not consume an attempt. A budget of zero disables both kinds of book recovery. API rejections, protocol errors, collector failures and cancellation are terminal.
 
 ## Other streams
 
