@@ -4,24 +4,29 @@ import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.flow.transform
 
 /**
  * Per-collector retry budget with exponential backoff and jitter. Wait times are randomly
  * chosen between half the current ceiling and the ceiling, with a one-millisecond minimum.
- * Set [maxAttempts] to zero to disable recovery.
+ * Set [maxAttempts] to zero to disable recovery. The budget counts consecutive failures: a
+ * connection that stays up for at least one minute and then delivers an item restores the full
+ * budget and the initial delay, so a long-running feed survives the exchange's daily disconnects.
  *
  * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect)
  *
  * @throws IllegalArgumentException For a negative budget, sub-millisecond initial delay or invalid upper bound.
  *
- * @property maxAttempts Number of reconnects allowed after the original subscription for one collection.
+ * @property maxAttempts Number of consecutive reconnects allowed without a stable connection in between.
  * @property initialDelay Upper bound before the first retry. Doubles on subsequent failures.
  * @property maxDelay Finite ceiling on each individual wait.
  */
@@ -49,7 +54,7 @@ public class ReconnectPolicy(
  *
  * Binance documentation · [USDⓈ-M](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect) · [COIN-M](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect)
  *
- * @property attempt One-based reconnect attempt within this collection.
+ * @property attempt One-based reconnect attempt since the last stable connection.
  * @property delay Selected wait before the next connection attempt.
  * @property cause Redacted transport failure or order book synchronization error.
  */
@@ -179,16 +184,27 @@ public fun BinanceFutures.watchOrderBook(
     symbol, levels, snapshotLimit, speed, onSnapshotRefresh.takeIf { reconnect.maxAttempts > 0 },
 ).recover(reconnect, onReconnect)
 
-private fun <T> Flow<T>.recover(
+// A connection that has delivered data for this long is treated as healthy again.
+internal val STABLE_CONNECTION: Duration = 60.seconds
+
+internal fun <T> Flow<T>.recover(
     policy: ReconnectPolicy,
     notify: suspend (Reconnect) -> Unit,
-): Flow<T> = onCompletion { cause ->
-    if (cause == null) throw BinanceException.Transport()
-}.retryWhen { cause, retries ->
-    if (retries >= policy.maxAttempts) return@retryWhen false
-    if (cause !is BinanceException.Transport && cause !is BinanceException.BookOutOfSync) return@retryWhen false
-    val wait = policy.backoff(retries)
-    notify(Reconnect(retries.toInt() + 1, wait, cause))
-    delay(wait)
-    true
+    clock: TimeSource = TimeSource.Monotonic,
+): Flow<T> = flow {
+    var failures = 0L
+    var connected = clock.markNow()
+    val attempts = onStart { connected = clock.markNow() }
+        .onEach { if (failures > 0 && connected.elapsedNow() >= STABLE_CONNECTION) failures = 0 }
+        .onCompletion { cause -> if (cause == null) throw BinanceException.Transport() }
+        .retryWhen { cause, _ ->
+            if (failures >= policy.maxAttempts) return@retryWhen false
+            if (cause !is BinanceException.Transport && cause !is BinanceException.BookOutOfSync) return@retryWhen false
+            val wait = policy.backoff(failures)
+            failures++
+            notify(Reconnect(failures.toInt(), wait, cause))
+            delay(wait)
+            true
+        }
+    emitAll(attempts)
 }

@@ -11,6 +11,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
@@ -178,5 +179,35 @@ class RecoveryTest {
             }
             assertTrue(released)
         }
+    }
+
+    @Test
+    fun stableConnectionRestoresTheReconnectBudget() = runTest {
+        var connections = 0
+        val upstream = flow {
+            connections++
+            delay(STABLE_CONNECTION)
+            emit(connections)
+            throw BinanceException.Transport()
+        }
+        val notifications = mutableListOf<Reconnect>()
+        val policy = ReconnectPolicy(maxAttempts = 1)
+        val items = upstream.recover(policy, { notifications += it }, testScheduler.timeSource).take(4).toList()
+        assertEquals(listOf(1, 2, 3, 4), items)
+        assertEquals(listOf(1, 1, 1), notifications.map { it.attempt })
+    }
+
+    @Test
+    fun consecutiveFailuresStillExhaustTheBudget() = runTest {
+        var connections = 0
+        val upstream = flow<Int> {
+            connections++
+            delay(1.seconds)
+            throw BinanceException.Transport()
+        }
+        assertFailsWith<BinanceException.Transport> {
+            upstream.recover(ReconnectPolicy(maxAttempts = 3), {}, testScheduler.timeSource).collect()
+        }
+        assertEquals(4, connections)
     }
 }
