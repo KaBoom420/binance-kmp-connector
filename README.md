@@ -171,6 +171,13 @@ python3 tools/verify_docs.py
 
 `check` uses local fixtures and checks the public ABI. The two network tasks use public market data without credentials. See the [verification guide](docs/testing.md), [beta checklist](docs/beta.md) and [changelog](CHANGELOG.md). To browse locally, [serve the generated documentation](docs/testing.md#build-locally).
 
+## Support the project
+
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-242938?logo=githubsponsors&logoColor=ff73ad&style=flat-square)](https://github.com/sponsors/KaBoom420)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?logo=buymeacoffee&logoColor=171717&style=flat-square)](https://buymeacoffee.com/kaboom420)
+
+Feedback, reproducible bug reports and examples help keep this project useful. Sponsorship is optional. All features remain available under the same open-source license.
+
 ## License and trademarks
 
 **BINANCE is a trademark of Binance Holdings Limited.** This project is independent. Binance does not sponsor, endorse or certify it. The name describes API compatibility. See the [trademark notice](TRADEMARKS.md), [WIPO record](https://www.wipo.int/amc/en/domains/decisions/pdf/2023/dae2023-0008.pdf#page=2) and [Binance terms](https://www.binance.com/en/terms).
